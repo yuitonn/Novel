@@ -94,7 +94,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
     <div className="min-h-screen bg-white">
       
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden px-4">
         {/* Curved bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-white" style={{
           clipPath: 'ellipse(75% 100% at 50% 100%)'
