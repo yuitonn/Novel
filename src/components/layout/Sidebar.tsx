@@ -1,7 +1,9 @@
-import { User, X, Sparkles, ChevronDown, Menu } from 'lucide-react';
+import { Home, Target, Lightbulb, BookOpen, Settings, LogOut, Menu, X, ChevronRight } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import type { Project } from '../../types';
-import logoImage from 'figma:asset/e77a4d28621bddba443cbc4aadd37153c10f6acb.png';
+
+// 画像パスを定数として定義（ローカル開発用）
+const logoImage = '/images/logo.png';
 
 interface SidebarProps {
   projects: Project[];

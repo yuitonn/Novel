@@ -1,11 +1,13 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { useState } from 'react';
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
-import projectorScreenshot from 'figma:asset/f3c743711885645a2dff4db96f4211bad0eeb3cd.png';
-import hobbitScreenshot from 'figma:asset/96d6ca4f1915a47be25bf6a7f177cc0c50cef401.png';
-import novelScreenshot from 'figma:asset/70a6f76752e639befe1ecfe36a614536255c96d5.png';
-import designScreenshot from 'figma:asset/17b8742c8bbf07dc17dc155a1d8161c49e87b6f8.png';
-import heroImage from 'figma:asset/b5705eb0bed76ddb29b1df64858959d852466086.png';
+
+// 画像パスを定数として定義（ローカル開発用）
+const logoImage = '/images/logo.png';
+const projectorScreenshot = '/images/projector.png';
+const hobbitScreenshot = '/images/hobbit.png';
+const novelScreenshot = '/images/novel.png';
+const designScreenshot = '/images/design.png';
+const heroImage = '/images/hero.png';
 
 interface LandingPageProps {
   onGetStarted: () => void;

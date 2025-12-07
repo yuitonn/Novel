@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { CreditCard, Lock, ArrowLeft, Check, Sparkles } from 'lucide-react';
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+
+// 画像パスを定数として定義（ローカル開発用）
+const logoImage = '/images/logo.png';
 
 interface CheckoutPageProps {
   plan: 'monthly' | 'lifetime';
