@@ -5,7 +5,7 @@ import { ArrowRight, Check } from 'lucide-react';
 const logoImage = '/images/logo.png';
 const projectorScreenshot = '/images/projector.png';
 const hobbitScreenshot = '/images/hobbit.png';
-const novelScreenshot = '/images/novel.png';
+const novelScreenshot = '/images/novels.png';
 const designScreenshot = '/images/design.png';
 const heroImage = '/images/hero.png';
 
@@ -96,7 +96,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
     <div className="min-h-screen bg-white">
       
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden px-4">
+      <section className="relative bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden px-6">
         {/* Curved bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-white" style={{
           clipPath: 'ellipse(75% 100% at 50% 100%)'
