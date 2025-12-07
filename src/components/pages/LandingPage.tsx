@@ -221,20 +221,24 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         <div className="container mx-auto px-4 md:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 md:mb-24">
-              <div className="inline-flex flex-col md:flex-row items-center gap-2 md:gap-4 mb-12 md:mb-20 bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-3 md:px-10 md:py-5 rounded-full shadow-lg">
-                <span className="text-white text-xs md:text-sm tracking-widest uppercase opacity-60">Based on</span>
-                <div className="hidden md:block w-px h-6 bg-white/20"></div>
-                <span className="text-white text-sm md:text-lg tracking-wide">Harvard Business Review</span>
-              </div>
+              <a href="https://hbr.org/2022/07/how-to-overcome-your-fear-of-the-unknown" target="_blank">
+                <div className="inline-flex flex-col md:flex-row items-center gap-2 md:gap-4 mb-12 md:mb-20 bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-3 md:px-10 md:py-5 rounded-full shadow-lg">
+                  <span className="text-white text-xs md:text-sm tracking-widest uppercase opacity-60">Based on</span>
+                  <div className="hidden md:block w-px h-6 bg-white/20"></div>
+                  <span className="text-white text-sm md:text-lg tracking-wide">Harvard Business Review</span>
+                </div>
+              </a>
               <h3 className="text-xl md:text-3xl text-gray-900 leading-[1.2] tracking-tight mb-4 md:mb-6">
                 <span className="text-2xl md:text-5xl pr-1">未知への恐怖</span>を克服する
               </h3>
               <h3 className="text-xl md:text-3xl text-gray-900 leading-[1.2] tracking-tight mb-3 md:mb-6">
                 4つの原則
               </h3>
-              <p className="text-gray-500 text-sm md:text-base tracking-wide">
-                Fear of the Unknown: How to Overcome It
-              </p>
+              <a href="https://hbr.org/2022/07/how-to-overcome-your-fear-of-the-unknown" target="_blank">
+                <p className="text-gray-500 text-sm md:text-base tracking-wide">
+                  Fear of the Unknown: How to Overcome It
+                </p>
+              </a>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-12 md:mb-20">
