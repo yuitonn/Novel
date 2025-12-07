@@ -7,15 +7,34 @@ import { CheckoutPage } from './components/pages/CheckoutPage';
 import { PayPayCheckoutPage } from './components/pages/PayPayCheckoutPage';
 import { TermsOfServicePage } from './components/pages/TermsOfServicePage';
 import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
-import { ProjectorPage, HobbitPage, DesignPage, NovelFeaturePage } from './components/pages/FeaturePages';
+import {
+  ProjectorPage,
+  HobbitPage,
+  DesignPage,
+  NovelFeaturePage,
+} from './components/pages/FeaturePages';
 import { MainApp } from './components/pages/MainApp';
 
-type AppState = 'landing' | 'auth' | 'pricing' | 'checkout' | 'paypay-checkout' | 'terms' | 'privacy' | 'app' | 'feature-projector' | 'feature-hobbit' | 'feature-design' | 'feature-novel';
+type AppState =
+  | 'landing'
+  | 'auth'
+  | 'pricing'
+  | 'checkout'
+  | 'paypay-checkout'
+  | 'terms'
+  | 'privacy'
+  | 'app'
+  | 'feature-projector'
+  | 'feature-hobbit'
+  | 'feature-design'
+  | 'feature-novel';
 
 export default function App() {
   const [appState, setAppState] = useState<AppState>('landing');
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'lifetime' | null>(null);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'card' | 'paypay' | null>(null);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'card' | 'paypay' | null>(
+    null
+  );
   const [isExistingUser, setIsExistingUser] = useState(false);
   const [previousState, setPreviousState] = useState<AppState>('landing');
 
@@ -124,19 +143,13 @@ export default function App() {
 
   if (appState === 'feature-hobbit') {
     return (
-      <HobbitPage
-        onBack={() => setAppState('landing')}
-        onGetStarted={() => setAppState('auth')}
-      />
+      <HobbitPage onBack={() => setAppState('landing')} onGetStarted={() => setAppState('auth')} />
     );
   }
 
   if (appState === 'feature-design') {
     return (
-      <DesignPage
-        onBack={() => setAppState('landing')}
-        onGetStarted={() => setAppState('auth')}
-      />
+      <DesignPage onBack={() => setAppState('landing')} onGetStarted={() => setAppState('auth')} />
     );
   }
 
@@ -150,19 +163,11 @@ export default function App() {
   }
 
   if (appState === 'terms') {
-    return (
-      <TermsOfServicePage
-        onBack={() => setAppState(previousState)}
-      />
-    );
+    return <TermsOfServicePage onBack={() => setAppState(previousState)} />;
   }
 
   if (appState === 'privacy') {
-    return (
-      <PrivacyPolicyPage
-        onBack={() => setAppState(previousState)}
-      />
-    );
+    return <PrivacyPolicyPage onBack={() => setAppState(previousState)} />;
   }
 
   return <MainApp onLogout={() => setAppState('landing')} />;

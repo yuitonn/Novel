@@ -59,7 +59,7 @@ export function DesignView({
       alert('少なくとも1つのDesignを作成してください');
       return;
     }
-    
+
     setIsMoveToActionModalOpen(true);
   };
 
@@ -83,14 +83,10 @@ export function DesignView({
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-8">
       <div className="mb-8">
-        <div 
-          className="bg-gradient-to-r from-pink-50 to-pink-100/50 backdrop-blur-sm border border-pink-200/50 rounded-3xl p-8 mb-8 shadow-md"
-        >
+        <div className="bg-gradient-to-r from-pink-50 to-pink-100/50 backdrop-blur-sm border border-pink-200/50 rounded-3xl p-8 mb-8 shadow-md">
           <div className="flex items-start justify-between mb-3">
             <h2 className="text-pink-900">{hobbit.title}</h2>
-            <div 
-              className="px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 text-pink-700 border border-pink-200"
-            >
+            <div className="px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 text-pink-700 border border-pink-200">
               Design
             </div>
           </div>
@@ -102,7 +98,9 @@ export function DesignView({
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-0 mb-6">
           <div>
             <h3 className="text-gray-900 mb-1">Design（タスク分解・設計）</h3>
-            <p className="text-sm md:text-base text-gray-600 tracking-wide">実行可能なタスクに分解・設計しましょう</p>
+            <p className="text-sm md:text-base text-gray-600 tracking-wide">
+              実行可能なタスクに分解・設計しましょう
+            </p>
           </div>
           <button
             onClick={() => setIsFormOpen(true)}
@@ -116,18 +114,16 @@ export function DesignView({
 
       <div className="space-y-4">
         {designs.map((design) => (
-          <DesignCard
-            key={design.id}
-            design={design}
-            onDelete={() => handleDeleteDesign(design)}
-          />
+          <DesignCard key={design.id} design={design} onDelete={() => handleDeleteDesign(design)} />
         ))}
 
         {designs.length === 0 && (
           <div className="text-center py-32 bg-gradient-to-br from-pink-50 to-white border-2 border-dashed border-pink-300 rounded-3xl">
             <PenTool className="w-16 h-16 text-pink-400 mx-auto mb-4" />
             <p className="text-gray-500 mb-2 tracking-wide">まだDesignがありません</p>
-            <p className="text-sm text-gray-400 tracking-wide">タスクを分解・設計して実行可能にしましょう</p>
+            <p className="text-sm text-gray-400 tracking-wide">
+              タスクを分解・設計して実行可能にしましょう
+            </p>
           </div>
         )}
       </div>
@@ -155,12 +151,7 @@ export function DesignView({
         </div>
       )}
 
-      {isFormOpen && (
-        <DesignForm
-          onSubmit={handleCreate}
-          onCancel={() => setIsFormOpen(false)}
-        />
-      )}
+      {isFormOpen && <DesignForm onSubmit={handleCreate} onCancel={() => setIsFormOpen(false)} />}
 
       {isDeleteModalOpen && designToDelete && (
         <DeleteConfirmModal

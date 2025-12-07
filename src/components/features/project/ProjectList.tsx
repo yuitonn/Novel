@@ -30,9 +30,7 @@ export function ProjectList({
     <div className="p-10">
       <div className="max-w-6xl mx-auto">
         {/* Main Container */}
-        <div 
-          className="h-[100vh] bg-white/90 backdrop-blur-sm p-20 rounded-3xl shadow-xl border border-white/60 relative"
-        >
+        <div className="h-[100vh] bg-white/90 backdrop-blur-sm p-20 rounded-3xl shadow-xl border border-white/60 relative">
           {/* Logo watermark */}
           <div className="absolute bottom-4 right-12">
             <div className="px-6 py-3 rounded-full bg-white/80 backdrop-blur-sm shadow-sm border border-gray-200/50">

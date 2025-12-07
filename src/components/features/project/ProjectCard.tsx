@@ -36,7 +36,7 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
     return (
       <div className="p-10 bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg border border-white/60">
         <div className="flex items-start gap-8 mb-8">
-          <div 
+          <div
             className="w-24 h-24 flex-shrink-0 rounded-2xl shadow-md"
             style={{ backgroundColor: color.bg }}
           />
@@ -95,7 +95,7 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
           >
             <MoreVertical className="w-5 h-5 text-gray-500" />
           </button>
-          
+
           {showMenu && (
             <div className="absolute right-0 mt-3 w-48 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/60 overflow-hidden z-10">
               <button
@@ -129,7 +129,7 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
         {/* Content */}
         <div className="flex items-start gap-8">
           {/* Icon */}
-          <div 
+          <div
             className="w-24 h-24 flex-shrink-0 rounded-2xl shadow-md"
             style={{ backgroundColor: color.bg }}
           />

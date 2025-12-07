@@ -22,6 +22,7 @@ GitHubからプルした後、画像が表示されない問題が発生して�
 8. ✅ `/components/layout/Sidebar.tsx`
 
 **変更内容：**
+
 - `import xxx from 'figma:asset/xxx.png'` → `const xxx = '/images/xxx.png'`
 
 ---
@@ -61,6 +62,7 @@ EOF
 ```
 
 簡易的なロゴSVG:
+
 ```bash
 # public/images/logo.svg として保存
 cat > public/images/logo.svg << 'EOF'
@@ -73,6 +75,7 @@ EOF
 ```
 
 その後、コードで `.png` を `.svg` に変更：
+
 ```typescript
 const logoImage = '/images/logo.svg';
 ```
@@ -127,6 +130,7 @@ http://localhost:3000 を開く
 ### 問題1: 画像が表示されない
 
 **確認事項：**
+
 ```bash
 # 1. publicディレクトリの確認
 ls -la public/images/
@@ -144,6 +148,7 @@ npm run dev
 ### 問題2: エラーが出る
 
 **Module not found エラー:**
+
 ```bash
 # node_modulesを削除して再インストール
 rm -rf node_modules package-lock.json
@@ -151,6 +156,7 @@ npm install
 ```
 
 **TypeScriptエラー:**
+
 ```bash
 # 型定義を確認
 npm run type-check

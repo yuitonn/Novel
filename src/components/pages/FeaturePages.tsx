@@ -27,7 +27,9 @@ export function ProjectorPage({ onBack, onGetStarted }: FeaturePageProps) {
               <span className="text-3xl text-white">📽️</span>
             </div>
             <h1 className="text-5xl mb-6 text-gray-900">Projector</h1>
-            <p className="text-2xl text-gray-700">プロジェクト単位で全容を把握し、常にミライ像を映し出して意識する</p>
+            <p className="text-2xl text-gray-700">
+              プロジェクト単位で全容を把握し、常にミライ像を映し出して意識する
+            </p>
           </div>
 
           <div className="bg-white rounded-3xl p-12 shadow-lg border border-blue-100 mb-12">
@@ -80,7 +82,9 @@ export function HobbitPage({ onBack, onGetStarted }: FeaturePageProps) {
               <span className="text-3xl text-white">🎯</span>
             </div>
             <h1 className="text-5xl mb-6 text-gray-900">Hobbit</h1>
-            <p className="text-2xl text-gray-700">習慣のための習慣。アイゼンハワーマトリックスで整理し、「趣味」のように習慣化する</p>
+            <p className="text-2xl text-gray-700">
+              習慣のための習慣。アイゼンハワーマトリックスで整理し、「趣味」のように習慣化する
+            </p>
           </div>
 
           <div className="bg-white rounded-3xl p-12 shadow-lg border border-green-100 mb-12">
@@ -159,14 +163,12 @@ export function DesignPage({ onBack, onGetStarted }: FeaturePageProps) {
                 <p>疑問や不明点はあるのか</p>
               </div>
             </div>
-            
+
             <div className="bg-yellow-50 border-l-4 border-yellow-400 p-8 rounded-r-2xl">
               <p className="text-xl text-gray-800 mb-2">
                 行動する際に何をやればいいかわからない...
               </p>
-              <p className="text-2xl text-yellow-600">
-                ↓ ミライに向けて設計する！
-              </p>
+              <p className="text-2xl text-yellow-600">↓ ミライに向けて設計する！</p>
             </div>
           </div>
 
@@ -208,7 +210,8 @@ export function NovelFeaturePage({ onBack, onGetStarted }: FeaturePageProps) {
           <div className="bg-white rounded-3xl p-12 shadow-lg border border-purple-100 mb-12">
             <h2 className="text-3xl mb-8 text-gray-900">レジリエンスを強化する</h2>
             <p className="text-xl text-gray-700 mb-8">
-              成功には「不確実性がもたらす意欲を低減する『レジリエンス』を強化する」必要がある。<br />
+              成功には「不確実性がもたらす意欲を低減する『レジリエンス』を強化する」必要がある。
+              <br />
               「物事の捉え方を変えるためのレンズ」を意図的に使い分ける。
             </p>
 
@@ -235,12 +238,8 @@ export function NovelFeaturePage({ onBack, onGetStarted }: FeaturePageProps) {
             </div>
 
             <div className="bg-yellow-50 border-l-4 border-yellow-400 p-8 rounded-r-2xl">
-              <p className="text-xl text-gray-800 mb-2">
-                失敗にストレスを感じるのではなく...
-              </p>
-              <p className="text-2xl text-yellow-600">
-                ↓ 新しい形のラベリングで向き合う
-              </p>
+              <p className="text-xl text-gray-800 mb-2">失敗にストレスを感じるのではなく...</p>
+              <p className="text-2xl text-yellow-600">↓ 新しい形のラベリングで向き合う</p>
             </div>
           </div>
 

@@ -13,16 +13,16 @@ interface ConfirmModalProps {
   onCancel: () => void;
 }
 
-export function ConfirmModal({ 
-  title, 
-  message, 
+export function ConfirmModal({
+  title,
+  message,
   icon: Icon,
   iconColor = 'text-blue-600',
   iconBgColor = 'from-blue-100 to-blue-50',
   confirmText,
   confirmButtonClass = 'bg-gradient-to-r from-blue-500 to-blue-400',
-  onConfirm, 
-  onCancel 
+  onConfirm,
+  onCancel,
 }: ConfirmModalProps) {
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[2000]">
@@ -32,7 +32,9 @@ export function ConfirmModal({
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               {Icon && (
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${iconBgColor} flex items-center justify-center`}>
+                <div
+                  className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${iconBgColor} flex items-center justify-center`}
+                >
                   <Icon className={`w-6 h-6 ${iconColor}`} />
                 </div>
               )}
@@ -51,9 +53,7 @@ export function ConfirmModal({
 
         {/* Content */}
         <div className="px-8 py-6">
-          <p className="text-gray-700 tracking-wide leading-relaxed">
-            {message}
-          </p>
+          <p className="text-gray-700 tracking-wide leading-relaxed">{message}</p>
         </div>
 
         {/* Actions */}

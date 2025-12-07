@@ -8,7 +8,12 @@ interface DeleteConfirmModalProps {
   onCancel: () => void;
 }
 
-export function DeleteConfirmModal({ title, message, onConfirm, onCancel }: DeleteConfirmModalProps) {
+export function DeleteConfirmModal({
+  title,
+  message,
+  onConfirm,
+  onCancel,
+}: DeleteConfirmModalProps) {
   return (
     <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[2000]">
       <div className="bg-white/98 rounded-3xl shadow-2xl border border-white/60 w-full max-w-md mx-4 overflow-hidden">
@@ -39,9 +44,7 @@ export function DeleteConfirmModal({ title, message, onConfirm, onCancel }: Dele
             <span className="text-gray-900">&quot;{title}&quot;</span>を削除しますか？
           </p>
           {message && (
-            <p className="text-sm text-gray-600 mt-3 tracking-wide leading-relaxed">
-              {message}
-            </p>
+            <p className="text-sm text-gray-600 mt-3 tracking-wide leading-relaxed">{message}</p>
           )}
         </div>
 

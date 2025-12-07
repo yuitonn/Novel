@@ -17,7 +17,9 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showPasswordChange, setShowPasswordChange] = useState(false);
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
-  const [subscriptionType, setSubscriptionType] = useState<'monthly' | 'lifetime' | 'trial'>('trial'); // trial, monthly, lifetime
+  const [subscriptionType, setSubscriptionType] = useState<'monthly' | 'lifetime' | 'trial'>(
+    'trial'
+  ); // trial, monthly, lifetime
   const [trialDaysLeft, setTrialDaysLeft] = useState(10); // 残りの試用日数
 
   const handleSave = () => {
@@ -88,7 +90,9 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
 
               {/* Email */}
               <div>
-                <label className="block text-sm md:text-base text-gray-700 mb-2">メールアドレス</label>
+                <label className="block text-sm md:text-base text-gray-700 mb-2">
+                  メールアドレス
+                </label>
                 <input
                   type="email"
                   value={email}
@@ -143,7 +147,9 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
             {showPasswordChange ? (
               <div className="space-y-4 md:space-y-5">
                 <div>
-                  <label className="block text-sm md:text-base text-gray-700 mb-2">現在のパスワード</label>
+                  <label className="block text-sm md:text-base text-gray-700 mb-2">
+                    現在のパスワード
+                  </label>
                   <input
                     type="password"
                     value={currentPassword}
@@ -154,7 +160,9 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-sm md:text-base text-gray-700 mb-2">新しいパスワード</label>
+                  <label className="block text-sm md:text-base text-gray-700 mb-2">
+                    新しいパスワード
+                  </label>
                   <input
                     type="password"
                     value={newPassword}
@@ -165,7 +173,9 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
                 </div>
 
                 <div>
-                  <label className="block text-sm md:text-base text-gray-700 mb-2">新しいパスワード（確認）</label>
+                  <label className="block text-sm md:text-base text-gray-700 mb-2">
+                    新しいパスワード（確認）
+                  </label>
                   <input
                     type="password"
                     value={confirmPassword}
@@ -224,7 +234,7 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
                 <p className="text-sm md:text-base text-gray-600">
                   トライアル期間終了後も引き続きご利用いただくには、サブスクリプションをご購入ください。
                 </p>
-                
+
                 {!showCancelConfirm ? (
                   <button
                     onClick={() => setShowCancelConfirm(true)}
@@ -259,11 +269,9 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
                   <p className="text-sm md:text-base text-blue-900">
                     <span className="font-semibold">月額プラン</span> - ¥200/月
                   </p>
-                  <p className="text-xs md:text-sm text-blue-700 mt-1">
-                    次回更新日: 2025年1月7日
-                  </p>
+                  <p className="text-xs md:text-sm text-blue-700 mt-1">次回更新日: 2025年1月7日</p>
                 </div>
-                
+
                 {!showCancelConfirm ? (
                   <button
                     onClick={() => setShowCancelConfirm(true)}
@@ -331,16 +339,18 @@ export function UserSettingsPage({ onBack, onLogout }: UserSettingsPageProps) {
                     <Trash2 className="w-4 h-4 text-gray-500" />
                     <span className="text-sm text-gray-600">アカウント削除</span>
                   </div>
-                  <span className="text-gray-400 group-open:rotate-180 transition-transform">▼</span>
+                  <span className="text-gray-400 group-open:rotate-180 transition-transform">
+                    ▼
+                  </span>
                 </div>
               </div>
             </summary>
-            
+
             <div className="mt-3 bg-red-50/60 backdrop-blur-sm rounded-xl p-4 md:p-5 border border-red-200">
               <p className="text-xs md:text-sm text-red-700 mb-3">
                 アカウントを削除すると、すべてのデータが完全に削除され、復元できません。
               </p>
-              
+
               {!showDeleteConfirm ? (
                 <button
                   onClick={() => setShowDeleteConfirm(true)}

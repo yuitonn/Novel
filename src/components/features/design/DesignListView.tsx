@@ -10,7 +10,7 @@ interface DesignListViewProps {
 
 export function DesignListView({ projectId, hobbits, onSelectHobbit }: DesignListViewProps) {
   // Design象限のHobbitのみ表示
-  const designHobbits = hobbits.filter(h => h.projectId === projectId && h.quadrant === 'design');
+  const designHobbits = hobbits.filter((h) => h.projectId === projectId && h.quadrant === 'design');
 
   return (
     <div className="max-w-5xl mx-auto p-12">
@@ -26,7 +26,9 @@ export function DesignListView({ projectId, hobbits, onSelectHobbit }: DesignLis
         <div className="text-center py-32 bg-gradient-to-br from-pink-50 to-white border-2 border-dashed border-pink-300 rounded-3xl">
           <PenTool className="w-16 h-16 text-pink-400 mx-auto mb-4" />
           <p className="text-gray-500 mb-2 tracking-wide">まだ設計中のHobbitがありません</p>
-          <p className="text-sm text-gray-400 tracking-wide">Hobbitマトリクスから設計を開始しましょう</p>
+          <p className="text-sm text-gray-400 tracking-wide">
+            Hobbitマトリクスから設計を開始しましょう
+          </p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -44,7 +46,9 @@ export function DesignListView({ projectId, hobbits, onSelectHobbit }: DesignLis
                   </div>
                 </div>
                 {hobbit.description && (
-                  <p className="text-pink-700 leading-relaxed tracking-wide">{hobbit.description}</p>
+                  <p className="text-pink-700 leading-relaxed tracking-wide">
+                    {hobbit.description}
+                  </p>
                 )}
               </div>
             </button>

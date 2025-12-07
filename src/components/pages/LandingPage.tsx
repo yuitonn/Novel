@@ -17,7 +17,13 @@ interface LandingPageProps {
   onViewPrivacy?: () => void;
 }
 
-export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms, onViewPrivacy }: LandingPageProps) {
+export function LandingPage({
+  onGetStarted,
+  onLogin,
+  onViewFeature,
+  onViewTerms,
+  onViewPrivacy,
+}: LandingPageProps) {
   const [selectedPrinciple, setSelectedPrinciple] = useState<number | null>(0);
   const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
 
@@ -36,8 +42,8 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         'エンジニアとして成長したい',
         '参加している開発案件に貢献したい',
         '運営をやりこなせるように全体を見たい',
-        'ミライのために勉強を頑張りたい'
-      ]
+        'ミライのために勉強を頑張りたい',
+      ],
     },
     {
       num: '02',
@@ -53,8 +59,8 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         '同じ服を何着も持っている',
         'ある側面の不確実性を減らすことで、他の側面での不確実性を許容できる"余裕"を持つ',
         '実際に何をする必要があるのか？',
-        'アイゼンハワーマトリックスで整理'
-      ]
+        'アイゼンハワーマトリックスで整理',
+      ],
     },
     {
       num: '03',
@@ -70,8 +76,8 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         '次に何をすべきか明確にする',
         '着手しやすい状態を作る',
         'ステップバイステップで進める',
-        '進捗を可視化する'
-      ]
+        '進捗を可視化する',
+      ],
     },
     {
       num: '04',
@@ -87,20 +93,22 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         '学んだことを言語化',
         '挑戦を称賛する',
         '失敗から学ぶ',
-        '成長を実感する'
-      ]
-    }
+        '成長を実感する',
+      ],
+    },
   ];
 
   return (
     <div className="min-h-screen bg-white">
-      
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden px-6">
         {/* Curved bottom */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-white" style={{
-          clipPath: 'ellipse(75% 100% at 50% 100%)'
-        }}></div>
+        <div
+          className="absolute bottom-0 left-0 right-0 h-32 bg-white"
+          style={{
+            clipPath: 'ellipse(75% 100% at 50% 100%)',
+          }}
+        ></div>
 
         {/* Hero Image - Background (behind content) */}
         <div className="absolute right-0 top-0 bottom-0 w-[60%] hidden lg:block pointer-events-none z-0">
@@ -108,11 +116,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
             <div className="relative w-full max-w-3xl">
               <div className="absolute -inset-8 bg-purple-200/30 rounded-[4rem] blur-3xl"></div>
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-purple-200/40 backdrop-blur-sm opacity-85">
-                <img 
-                  src={heroImage} 
-                  alt="Novel App Interface" 
-                  className="w-full h-auto"
-                />
+                <img src={heroImage} alt="Novel App Interface" className="w-full h-auto" />
               </div>
             </div>
           </div>
@@ -121,9 +125,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         <div className="container mx-auto px-4 md:px-8 pt-8 pb-32 md:pb-56 max-w-8xl relative z-10">
           <nav className="flex items-center justify-between mb-20 md:mb-40">
             <div className="flex items-center gap-3">
-              <img 
-                src={logoImage} 
-                alt="Novel Logo" 
+              <img
+                src={logoImage}
+                alt="Novel Logo"
                 className="h-10 md:h-16 w-auto object-contain"
               />
             </div>
@@ -146,7 +150,11 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                   既知の安心に。
                 </h1>
                 <p className="textxl text-gray-700 mb-12 max-w-3xl leading-relaxed tracking-wide">
-                  学生やフリーランスのための<br className="md:hidden" />新時代の<br className="hidden md:inline" />タスク管理アプリ
+                  学生やフリーランスのための
+                  <br className="md:hidden" />
+                  新時代の
+                  <br className="hidden md:inline" />
+                  タスク管理アプリ
                 </p>
                 <button
                   onClick={onGetStarted}
@@ -166,18 +174,29 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         <div className="container mx-auto px-4 md:px-8 max-w-5xl">
           <div className="text-center mb-12 md:mb-20">
             <h2 className="text-3xl md:text-6xl mb-8 md:mb-16 text-gray-900 leading-[1.15] tracking-tight">
-              こんな悩み、<br />ありませんか？
+              こんな悩み、
+              <br />
+              ありませんか？
             </h2>
           </div>
-          
-      
+
           <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-6 md:p-14 text-center max-w-3xl mx-auto">
-            <p className="text-sm md:text-base text-purple-500 mb-6 md:mb-8 tracking-wide uppercase">よくあるモヤモヤ</p>
+            <p className="text-sm md:text-base text-purple-500 mb-6 md:mb-8 tracking-wide uppercase">
+              よくあるモヤモヤ
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 text-base md:text-xl text-gray-800">
-              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">何すればいいかわからない</div>
-              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">やる気にならない...</div>
-              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">他のことで気が逸れる</div>
-              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">何やったっけ</div>
+              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">
+                何すればいいかわからない
+              </div>
+              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">
+                やる気にならない...
+              </div>
+              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">
+                他のことで気が逸れる
+              </div>
+              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 md:p-6">
+                何やったっけ
+              </div>
             </div>
           </div>
         </div>
@@ -186,35 +205,49 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
       {/* Section: Core Problem */}
       <section className="relative py-20 md:py-40 bg-gray-900 overflow-hidden">
         {/* Curved top and bottom */}
-        <div className="absolute top-0 left-0 right-0 h-16 md:h-32 bg-white" style={{
-          clipPath: 'ellipse(75% 100% at 50% 0%)'
-        }}></div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 md:h-32 bg-pink-50" style={{
-          clipPath: 'ellipse(75% 100% at 50% 100%)'
-        }}></div>
+        <div
+          className="absolute top-0 left-0 right-0 h-16 md:h-32 bg-white"
+          style={{
+            clipPath: 'ellipse(75% 100% at 50% 0%)',
+          }}
+        ></div>
+        <div
+          className="absolute bottom-0 left-0 right-0 h-16 md:h-32 bg-pink-50"
+          style={{
+            clipPath: 'ellipse(75% 100% at 50% 100%)',
+          }}
+        ></div>
 
         <div className="container mx-auto px-4 md:px-8 py-12 md:py-24">
           <div className="text-center max-w-5xl mx-auto">
-            <p className="text-lg md:text-3xl text-gray-400 mb-8 md:mb-16 tracking-wide">つまるところ、</p>
+            <p className="text-lg md:text-3xl text-gray-400 mb-8 md:mb-16 tracking-wide">
+              つまるところ、
+            </p>
             <div className="inline-block bg-white/10 px-6 py-3 md:px-14 md:py-7 rounded-2xl md:rounded-3xl mb-12 md:mb-24 backdrop-blur-sm">
               <p className="text-2xl md:text-5xl text-white tracking-tight">なんかやる気が出ない</p>
             </div>
 
             <div className="mb-12 md:mb-24">
-              <h2 className="text-5xl md:text-8xl lg:text-9xl mb-8 md:mb-16 leading-none tracking-tighter" style={{
-                background: 'linear-gradient(135deg, #A855F7 0%, #EC4899 50%, #F97316 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text'
-              }}>
+              <h2
+                className="text-5xl md:text-8xl lg:text-9xl mb-8 md:mb-16 leading-none tracking-tighter"
+                style={{
+                  background: 'linear-gradient(135deg, #A855F7 0%, #EC4899 50%, #F97316 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
                 未知への恐怖
               </h2>
             </div>
 
             <p className="text-lg md:text-3xl text-gray-300 leading-[1.6] max-w-3xl mx-auto tracking-wide px-4">
-              やることの全容が見えない。<br />
-              だから後回しにしたくなる。<br />
-              けど、それが気がかりで...<br />
+              やることの全容が見えない。
+              <br />
+              だから後回しにしたくなる。
+              <br />
+              けど、それが気がかりで...
+              <br />
               他のやることにも影響する。
             </p>
           </div>
@@ -226,11 +259,18 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         <div className="container mx-auto px-4 md:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 md:mb-24">
-              <a href="https://hbr.org/2022/07/how-to-overcome-your-fear-of-the-unknown" target="_blank">
+              <a
+                href="https://hbr.org/2022/07/how-to-overcome-your-fear-of-the-unknown"
+                target="_blank"
+              >
                 <div className="inline-flex flex-col md:flex-row items-center gap-2 md:gap-4 mb-12 md:mb-20 bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-3 md:px-10 md:py-5 rounded-full shadow-lg">
-                  <span className="text-white text-xs md:text-sm tracking-widest uppercase opacity-60">Based on</span>
+                  <span className="text-white text-xs md:text-sm tracking-widest uppercase opacity-60">
+                    Based on
+                  </span>
                   <div className="hidden md:block w-px h-6 bg-white/20"></div>
-                  <span className="text-white text-sm md:text-lg tracking-wide">Harvard Business Review</span>
+                  <span className="text-white text-sm md:text-lg tracking-wide">
+                    Harvard Business Review
+                  </span>
                 </div>
               </a>
               <h3 className="text-xl md:text-3xl text-gray-900 leading-[1.2] tracking-tight mb-4 md:mb-6">
@@ -239,7 +279,10 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
               <h3 className="text-xl md:text-3xl text-gray-900 leading-[1.2] tracking-tight mb-3 md:mb-6">
                 4つの原則
               </h3>
-              <a href="https://hbr.org/2022/07/how-to-overcome-your-fear-of-the-unknown" target="_blank">
+              <a
+                href="https://hbr.org/2022/07/how-to-overcome-your-fear-of-the-unknown"
+                target="_blank"
+              >
                 <p className="text-gray-500 text-sm md:text-base tracking-wide">
                   Fear of the Unknown: How to Overcome It
                 </p>
@@ -253,18 +296,26 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                   className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-12 border-2 border-gray-100 hover:shadow-xl transition-all duration-300"
                 >
                   <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
-                    <div className={`${item.color} text-white text-sm md:text-base px-3 py-1 md:px-4 md:py-2 rounded-full`}>
+                    <div
+                      className={`${item.color} text-white text-sm md:text-base px-3 py-1 md:px-4 md:py-2 rounded-full`}
+                    >
                       {item.num}
                     </div>
-                    <span className="text-xs md:text-sm text-gray-500 uppercase tracking-wider">{item.en}</span>
+                    <span className="text-xs md:text-sm text-gray-500 uppercase tracking-wider">
+                      {item.en}
+                    </span>
                   </div>
-                  <p className="text-xl md:text-3xl text-gray-900 leading-tight tracking-tight">{item.text}</p>
+                  <p className="text-xl md:text-3xl text-gray-900 leading-tight tracking-tight">
+                    {item.text}
+                  </p>
                 </div>
               ))}
             </div>
 
             <div className="text-center mt-16 md:mt-32">
-              <p className="text-2xl md:text-4xl text-gray-900 mb-12 md:mb-24 tracking-tight">これを実現するアプリが</p>
+              <p className="text-2xl md:text-4xl text-gray-900 mb-12 md:mb-24 tracking-tight">
+                これを実現するアプリが
+              </p>
               <div className="inline-block bg-white rounded-3xl px-12 py-10 md:px-24 md:py-20 shadow-2xl">
                 <img src={logoImage} alt="Novel" className="h-16 md:h-28" />
               </div>
@@ -278,8 +329,12 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         <div className="container mx-auto px-4 md:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 md:mb-32">
-              <h3 className="text-3xl md:text-7xl text-gray-900 mb-4 md:mb-6 tracking-tight leading-tight">実際の画面</h3>
-              <p className="text-lg md:text-2xl text-gray-600 tracking-wide">直感的で使いやすいインターフェース</p>
+              <h3 className="text-3xl md:text-7xl text-gray-900 mb-4 md:mb-6 tracking-tight leading-tight">
+                実際の画面
+              </h3>
+              <p className="text-lg md:text-2xl text-gray-600 tracking-wide">
+                直感的で使いやすいインターフェース
+              </p>
             </div>
 
             <div className="space-y-24 md:space-y-48">
@@ -291,7 +346,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center">
                       <div className="md:col-span-2 text-white">
                         <div className="text-4xl md:text-6xl mb-4 md:mb-6">📽️</div>
-                        <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 leading-tight tracking-tight">Projector</h4>
+                        <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 leading-tight tracking-tight">
+                          Projector
+                        </h4>
                         <p className="text-base md:text-2xl leading-relaxed mb-6 md:mb-10 text-blue-50">
                           プロジェクトの全体像を把握し、目標達成までの道のりを明確に。
                         </p>
@@ -334,7 +391,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                   </div>
                   <div>
                     <div className="text-4xl md:text-6xl mb-4 md:mb-6">🎯</div>
-                    <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 text-gray-900 leading-tight tracking-tight">Hobbit</h4>
+                    <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 text-gray-900 leading-tight tracking-tight">
+                      Hobbit
+                    </h4>
                     <p className="text-base md:text-2xl text-gray-700 leading-relaxed mb-6 md:mb-10">
                       4象限マトリックスでタスクを整理。ドラッグ&ドロップで直感的に移動できます。
                     </p>
@@ -378,7 +437,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                       </div>
                       <div className="md:col-span-2 text-white order-1 md:order-2">
                         <div className="text-4xl md:text-6xl mb-4 md:mb-6">💡</div>
-                        <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 leading-tight tracking-tight">Design</h4>
+                        <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 leading-tight tracking-tight">
+                          Design
+                        </h4>
                         <p className="text-base md:text-2xl leading-relaxed mb-6 md:mb-10 text-pink-50">
                           やることの粒度を小さくして、ミライに向けて設計する
                         </p>
@@ -407,7 +468,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center max-w-7xl mx-auto">
                   <div className="order-2 md:order-1">
                     <div className="text-4xl md:text-6xl mb-4 md:mb-6">📖</div>
-                    <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 text-gray-900 leading-tight tracking-tight">Novel</h4>
+                    <h4 className="text-3xl md:text-6xl mb-4 md:mb-8 text-gray-900 leading-tight tracking-tight">
+                      Novel
+                    </h4>
                     <p className="text-base md:text-2xl text-gray-700 leading-relaxed mb-6 md:mb-10">
                       完了したアクションを記事として振り返り。Zenn風のMarkdownエディタで学びを記録。
                     </p>
@@ -449,8 +512,10 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
       <section className="pt-32 md:pt-56 pb-12 md:pb-16 bg-gray-50">
         <div className="container mx-auto px-4 md:px-8">
           <div className="max-w-7xl mx-auto">
-            <h3 className="text-3xl md:text-6xl text-gray-900 mb-12 md:mb-24 text-center tracking-tight">4つの原則を機能で</h3>
-            
+            <h3 className="text-3xl md:text-6xl text-gray-900 mb-12 md:mb-24 text-center tracking-tight">
+              4つの原則を機能で
+            </h3>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-12 md:mb-16">
               {principles.map((principle, index) => (
                 <button
@@ -463,12 +528,18 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                   onClick={() => setSelectedFeature(selectedFeature === index ? null : index)}
                 >
                   <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
-                    <div className={`${principle.color} text-white text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2 rounded-full`}>
+                    <div
+                      className={`${principle.color} text-white text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2 rounded-full`}
+                    >
                       {principle.num}
                     </div>
-                    <span className="text-xs md:text-sm text-gray-500 uppercase tracking-wider">{principle.en}</span>
+                    <span className="text-xs md:text-sm text-gray-500 uppercase tracking-wider">
+                      {principle.en}
+                    </span>
                   </div>
-                  <p className="text-xl md:text-3xl text-gray-900 leading-tight tracking-tight mb-0">{principle.text}</p>
+                  <p className="text-xl md:text-3xl text-gray-900 leading-tight tracking-tight mb-0">
+                    {principle.text}
+                  </p>
                 </button>
               ))}
             </div>
@@ -479,7 +550,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                 <div className="max-w-5xl mx-auto">
                   {/* Header */}
                   <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6 mb-8 md:mb-12 pb-6 md:pb-8 border-b-2 border-gray-100">
-                    <div className="text-5xl md:text-7xl">{principles[selectedFeature].featureEmoji}</div>
+                    <div className="text-5xl md:text-7xl">
+                      {principles[selectedFeature].featureEmoji}
+                    </div>
                     <div>
                       <div className="text-xs md:text-sm text-gray-500 uppercase tracking-wider mb-1 md:mb-2">
                         {principles[selectedFeature].en} → Solution
@@ -531,7 +604,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                         </ul>
                         <p className="leading-relaxed">{principles[selectedFeature].details[2]}</p>
                         <p className="text-xl mt-4">{principles[selectedFeature].details[3]}</p>
-                        <p className="text-xl text-pink-600">→ {principles[selectedFeature].details[4]}</p>
+                        <p className="text-xl text-pink-600">
+                          → {principles[selectedFeature].details[4]}
+                        </p>
                       </div>
                       <div className="mt-10 bg-pink-50 border-2 border-pink-200 rounded-3xl p-8">
                         <p className="text-2xl text-gray-900 text-center leading-relaxed">
@@ -606,7 +681,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                           "やったこと"に対するラベリング
                         </p>
                       </div>
-                      <p className="text-xl text-gray-700 mb-6 text-center">ポジティブになるための仕組み</p>
+                      <p className="text-xl text-gray-700 mb-6 text-center">
+                        ポジティブになるための仕組み
+                      </p>
                       <div className="bg-white border-2 border-gray-300 rounded-3xl p-8 mb-10">
                         <div className="grid grid-cols-3 gap-4 text-center">
                           <div className="bg-gray-50 rounded-xl py-4 px-3 border border-gray-200">
@@ -629,14 +706,16 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                           </div>
                         </div>
                       </div>
-                      
+
                       {/* 記事として蓄積 */}
                       <div className="bg-gradient-to-r from-orange-50 to-pink-50 rounded-3xl p-10 mb-8 border-2 border-orange-100">
                         <div className="flex items-center gap-4 mb-6">
                           <div className="text-4xl">📖</div>
                           <div>
                             <p className="text-2xl text-gray-900 mb-2">学びを記事として蓄積</p>
-                            <p className="text-lg text-gray-600">Zenn風のMarkdownエディタで振り返りを記</p>
+                            <p className="text-lg text-gray-600">
+                              Zenn風のMarkdownエディタで振り返りを記
+                            </p>
                           </div>
                         </div>
                         <ul className="space-y-3 text-lg text-gray-700">
@@ -654,7 +733,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                           </li>
                         </ul>
                       </div>
-                      
+
                       <div className="bg-orange-50 border-2 border-orange-200 rounded-3xl p-8">
                         <p className="text-2xl text-gray-900 text-center leading-relaxed">
                           {principles[selectedFeature].solution}
@@ -679,7 +758,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
       <section className="relative py-20 md:py-32 overflow-hidden">
         {/* Gradient Background - smooth transition from white to pastel */}
         <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 via-purple-50/70 to-pink-50"></div>
-        
+
         {/* Decorative elements */}
         <div className="absolute inset-0 opacity-20">
           <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-300 rounded-full blur-3xl"></div>
@@ -690,9 +769,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
           <div className="max-w-6xl mx-auto">
             {/* Header */}
             <div className="text-center mb-12 md:mb-20">
-              <h3 className="text-3xl md:text-6xl text-gray-900 mb-6 tracking-tight">
-                料金プラン
-              </h3>
+              <h3 className="text-3xl md:text-6xl text-gray-900 mb-6 tracking-tight">料金プラン</h3>
               <p className="text-lg md:text-2xl text-gray-600 mb-4">
                 月に飲み物1つ分の料金で、目標達成をサポート
               </p>
@@ -709,16 +786,12 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                   <div className="inline-block bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-full text-sm md:text-base mb-6">
                     人気プラン
                   </div>
-                  <h4 className="text-2xl md:text-3xl text-gray-900 mb-4">
-                    月額プラン
-                  </h4>
+                  <h4 className="text-2xl md:text-3xl text-gray-900 mb-4">月額プラン</h4>
                   <div className="flex items-end justify-center gap-2 mb-4">
                     <span className="text-5xl md:text-7xl text-gray-900">¥200</span>
                     <span className="text-xl md:text-2xl text-gray-500 mb-2">/月</span>
                   </div>
-                  <p className="text-sm md:text-base text-gray-600">
-                    コーヒー1杯分で始められる
-                  </p>
+                  <p className="text-sm md:text-base text-gray-600">コーヒー1杯分で始められる</p>
                 </div>
                 <ul className="space-y-4 mb-8">
                   <li className="flex items-start gap-3 text-gray-700">
@@ -746,9 +819,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
                   <div className="inline-block bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-full text-sm md:text-base mb-6">
                     お得プラン
                   </div>
-                  <h4 className="text-2xl md:text-3xl text-gray-900 mb-4">
-                    買い切りプラン
-                  </h4>
+                  <h4 className="text-2xl md:text-3xl text-gray-900 mb-4">買い切りプラン</h4>
                   <div className="flex items-end justify-center gap-2 mb-4">
                     <span className="text-5xl md:text-7xl text-gray-900">¥3,500</span>
                   </div>
@@ -780,7 +851,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
             {/* Bottom Note */}
             <div className="text-center bg-white/60 backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-8 border border-gray-200">
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                💡 どちらのプランも<span className="text-purple-600">2ヶ月無料</span>でお試しいただけます。<br className="hidden md:inline" />
+                💡 どちらのプランも<span className="text-purple-600">2ヶ月無料</span>
+                でお試しいただけます。
+                <br className="hidden md:inline" />
                 トライアル期間中はいつでもキャンセル可能で、料金は一切かかりません。
               </p>
             </div>
@@ -798,7 +871,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
 
         <div className="container mx-auto px-8 text-center relative z-10">
           <h2 className="text-3xl md:text-7xl text-white mb-6 md:mb-10 leading-[1.15] tracking-tight">
-            未知への恐怖を、<br />既知の安心に
+            未知への恐怖を、
+            <br />
+            既知の安心に
           </h2>
           <p className="text-base md:text-2xl text-purple-100 mb-12 md:mb-20 max-w-2xl mx-auto leading-relaxed tracking-wide px-4">
             学生やフリーランスのための、新時代のタスク管理アプリ
@@ -828,9 +903,9 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
                 {/* Logo & Tagline */}
                 <div className="md:col-span-2">
-                  <img 
-                    src={logoImage} 
-                    alt="Novel Logo" 
+                  <img
+                    src={logoImage}
+                    alt="Novel Logo"
                     className="h-10 md:h-12 w-auto object-contain mb-4"
                   />
                   <p className="text-lg md:text-xl text-white mb-3 leading-relaxed">
@@ -872,9 +947,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
 
             {/* Copyright */}
             <div className="text-center">
-              <p className="text-sm text-purple-100">
-                © 2025 Novel. All rights reserved.
-              </p>
+              <p className="text-sm text-purple-100">© 2025 Novel. All rights reserved.</p>
             </div>
           </div>
         </div>

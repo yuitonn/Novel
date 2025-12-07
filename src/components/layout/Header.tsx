@@ -9,12 +9,7 @@ interface HeaderProps {
   onAddClick?: () => void;
 }
 
-export function Header({
-  currentView,
-  selectedProject,
-  selectedHobbit,
-  onAddClick,
-}: HeaderProps) {
+export function Header({ currentView, selectedProject, selectedHobbit, onAddClick }: HeaderProps) {
   const getSectionInfo = () => {
     switch (currentView) {
       case 'project':
@@ -83,10 +78,12 @@ export function Header({
         {/* Section Info with Icon */}
         <div className="flex items-center gap-4">
           {/* Icon */}
-          <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${sectionInfo.color} flex items-center justify-center shadow-lg border ${sectionInfo.borderColor}`}>
+          <div
+            className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${sectionInfo.color} flex items-center justify-center shadow-lg border ${sectionInfo.borderColor}`}
+          >
             <Icon className={`w-7 h-7 ${sectionInfo.iconColor}`} />
           </div>
-          
+
           {/* Title and Description */}
           <div className="flex flex-col">
             <h1 className="text-gray-900 tracking-wide">{sectionInfo.title}</h1>

@@ -27,7 +27,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const validItems = items.filter(item => item.trim());
+    const validItems = items.filter((item) => item.trim());
     if (title.trim() && validItems.length > 0) {
       onSubmit({
         title: title.trim(),
@@ -91,7 +91,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
                 <span>具体的な todo を追加</span>
               </button>
             </div>
-            
+
             <div className="space-y-3">
               {items.map((item, index) => (
                 <div key={index} className="flex items-center gap-3">

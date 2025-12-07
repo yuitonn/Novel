@@ -9,7 +9,13 @@ interface PayPayCheckoutPageProps {
   onViewPrivacy?: () => void;
 }
 
-export function PayPayCheckoutPage({ plan, onBack, onComplete, onViewTerms, onViewPrivacy }: PayPayCheckoutPageProps) {
+export function PayPayCheckoutPage({
+  plan,
+  onBack,
+  onComplete,
+  onViewTerms,
+  onViewPrivacy,
+}: PayPayCheckoutPageProps) {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [password, setPassword] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
@@ -31,7 +37,7 @@ export function PayPayCheckoutPage({ plan, onBack, onComplete, onViewTerms, onVi
 
   const handlePayment = () => {
     setIsProcessing(true);
-    
+
     // Simulate payment processing
     setTimeout(() => {
       setIsProcessing(false);
@@ -72,11 +78,11 @@ export function PayPayCheckoutPage({ plan, onBack, onComplete, onViewTerms, onVi
               <div className="bg-gray-50 rounded-2xl p-4 md:p-6 space-y-3">
                 <div className="flex justify-between items-center">
                   <span className="text-sm md:text-base text-gray-700">{selectedPlan.name}</span>
-                  <span className="font-semibold text-lg md:text-xl text-gray-900">¥{selectedPlan.price.toLocaleString()}</span>
+                  <span className="font-semibold text-lg md:text-xl text-gray-900">
+                    ¥{selectedPlan.price.toLocaleString()}
+                  </span>
                 </div>
-                <div className="text-xs md:text-sm text-gray-500">
-                  {selectedPlan.description}
-                </div>
+                <div className="text-xs md:text-sm text-gray-500">{selectedPlan.description}</div>
               </div>
             </div>
 
@@ -96,9 +102,7 @@ export function PayPayCheckoutPage({ plan, onBack, onComplete, onViewTerms, onVi
               </div>
 
               <div>
-                <label className="block text-sm md:text-base text-gray-700 mb-2">
-                  パスワード
-                </label>
+                <label className="block text-sm md:text-base text-gray-700 mb-2">パスワード</label>
                 <input
                   type="password"
                   value={password}
@@ -122,8 +126,7 @@ export function PayPayCheckoutPage({ plan, onBack, onComplete, onViewTerms, onVi
                 </>
               ) : (
                 <>
-                  <Check className="w-5 h-5" />
-                  ¥{selectedPlan.price.toLocaleString()}を支払う
+                  <Check className="w-5 h-5" />¥{selectedPlan.price.toLocaleString()}を支払う
                 </>
               )}
             </button>
