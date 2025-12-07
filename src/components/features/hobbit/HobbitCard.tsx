@@ -27,9 +27,10 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const showBadge = quadrant.badge && 
-    ((quadrant.id === 'design' && !hobbit.hasDesign) || 
-     (quadrant.id === 'leave_action' && !hobbit.isLeft));
+  const showBadge =
+    quadrant.badge &&
+    ((quadrant.id === 'design' && !hobbit.hasDesign) ||
+      (quadrant.id === 'leave_action' && !hobbit.isLeft));
 
   const handleMoveQuadrant = (newQuadrant: QuadrantType) => {
     onUpdate({ quadrant: newQuadrant });
@@ -38,9 +39,7 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
   };
 
   return (
-    <div 
-      className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow cursor-pointer relative group"
-    >
+    <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow cursor-pointer relative group">
       <div className="absolute top-2 right-2" ref={menuRef}>
         <button
           onClick={(e) => {
@@ -51,7 +50,7 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
         >
           <MoreVertical className="w-4 h-4 text-gray-500" />
         </button>
-        
+
         {showMenu && (
           <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
             <button
@@ -63,17 +62,18 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
             </button>
             {showQuadrantMenu && (
               <div className="border-t">
-                {Object.values(QUADRANTS).map((q) => (
-                  q.id !== hobbit.quadrant && (
-                    <button
-                      key={q.id}
-                      onClick={() => handleMoveQuadrant(q.id)}
-                      className={`w-full text-left px-8 py-2 text-sm ${q.textColor} hover:bg-gray-50`}
-                    >
-                      {q.label}
-                    </button>
-                  )
-                ))}
+                {Object.values(QUADRANTS).map(
+                  (q) =>
+                    q.id !== hobbit.quadrant && (
+                      <button
+                        key={q.id}
+                        onClick={() => handleMoveQuadrant(q.id)}
+                        className={`w-full text-left px-8 py-2 text-sm ${q.textColor} hover:bg-gray-50`}
+                      >
+                        {q.label}
+                      </button>
+                    )
+                )}
               </div>
             )}
             <button
@@ -96,12 +96,14 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
       <div onClick={onSelect}>
         {showBadge && (
           <div className="mb-2">
-            <span className={`inline-block px-2 py-1 ${quadrant.badgeColor} text-white text-xs rounded`}>
+            <span
+              className={`inline-block px-2 py-1 ${quadrant.badgeColor} text-white text-xs rounded`}
+            >
               {quadrant.badge}
             </span>
           </div>
         )}
-        
+
         <div className="flex items-start gap-2 pr-6">
           {hobbit.quadrant === 'design' && (
             <button
@@ -118,7 +120,7 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
               )}
             </button>
           )}
-          
+
           {hobbit.quadrant === 'leave_action' && (
             <button
               onClick={(e) => {
@@ -134,12 +136,10 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
               )}
             </button>
           )}
-          
+
           <div className="flex-1">
             <h4 className="text-gray-900 mb-1">{hobbit.title}</h4>
-            {hobbit.description && (
-              <p className="text-sm text-gray-600">{hobbit.description}</p>
-            )}
+            {hobbit.description && <p className="text-sm text-gray-600">{hobbit.description}</p>}
           </div>
         </div>
       </div>

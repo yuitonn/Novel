@@ -12,7 +12,13 @@ interface CheckoutPageProps {
   onViewPrivacy?: () => void;
 }
 
-export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPrivacy }: CheckoutPageProps) {
+export function CheckoutPage({
+  plan,
+  onComplete,
+  onBack,
+  onViewTerms,
+  onViewPrivacy,
+}: CheckoutPageProps) {
   const [cardNumber, setCardNumber] = useState('');
   const [expiryDate, setExpiryDate] = useState('');
   const [cvc, setCvc] = useState('');
@@ -26,15 +32,15 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
       price: '¥200',
       period: '/月',
       description: 'いつでも解約可能',
-      trialText: '2ヶ月無料、その後¥200/月'
+      trialText: '2ヶ月無料、その後¥200/月',
     },
     lifetime: {
       name: '買い切りプラン',
       price: '¥3,500',
       period: '',
       description: '永久ライセンス',
-      trialText: '2ヶ月無料、その後¥3,500の一括払い'
-    }
+      trialText: '2ヶ月無料、その後¥3,500の一括払い',
+    },
   };
 
   const currentPlan = plans[plan];
@@ -58,7 +64,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
     setIsProcessing(true);
 
     // Simulate payment processing
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
     // In production, this would call Stripe API
     console.log('Processing payment with Stripe...', {
@@ -70,7 +76,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
     onComplete();
   };
 
-  const isFormValid = 
+  const isFormValid =
     cardNumber.replace(/\s/g, '').length === 16 &&
     expiryDate.length === 5 &&
     cvc.length >= 3 &&
@@ -89,11 +95,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
             <ArrowLeft className="w-4 h-4" />
             <span className="hidden md:inline">戻る</span>
           </button>
-          <img 
-            src={logoImage} 
-            alt="for Do Logo" 
-            className="h-10 md:h-14 w-auto object-contain"
-          />
+          <img src={logoImage} alt="for Do Logo" className="h-10 md:h-14 w-auto object-contain" />
           <div className="w-20 md:w-32"></div>
         </div>
       </div>
@@ -168,9 +170,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
                     />
                   </div>
                   <div>
-                    <label className="block text-sm md:text-base text-gray-700 mb-2">
-                      CVC
-                    </label>
+                    <label className="block text-sm md:text-base text-gray-700 mb-2">CVC</label>
                     <input
                       type="text"
                       value={cvc}
@@ -202,9 +202,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
                 <div className="bg-blue-50 border border-blue-200 rounded-xl md:rounded-2xl p-4 md:p-5 flex items-start gap-3">
                   <Lock className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs md:text-sm text-blue-900 mb-1">
-                      安全な決済
-                    </p>
+                    <p className="text-xs md:text-sm text-blue-900 mb-1">安全な決済</p>
                     <p className="text-xs text-blue-700">
                       お支払い情報は暗号化され、Stripeによって安全に処理されます。当社はカード情報を保存しません。
                     </p>
@@ -236,9 +234,9 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
 
                 <p className="text-xs md:text-sm text-gray-500 text-center">
                   登録することで、
-                  <a 
-                    href="#" 
-                    className="text-purple-600 hover:underline" 
+                  <a
+                    href="#"
+                    className="text-purple-600 hover:underline"
                     onClick={(e) => {
                       e.preventDefault();
                       if (onViewTerms) onViewTerms();
@@ -247,9 +245,9 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
                     利用規約
                   </a>
                   および
-                  <a 
-                    href="#" 
-                    className="text-purple-600 hover:underline" 
+                  <a
+                    href="#"
+                    className="text-purple-600 hover:underline"
                     onClick={(e) => {
                       e.preventDefault();
                       if (onViewPrivacy) onViewPrivacy();
@@ -277,7 +275,9 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
                   <div className="text-right">
                     <p className="text-lg md:text-xl text-gray-900">
                       {currentPlan.price}
-                      <span className="text-sm md:text-base text-gray-500">{currentPlan.period}</span>
+                      <span className="text-sm md:text-base text-gray-500">
+                        {currentPlan.period}
+                      </span>
                     </p>
                   </div>
                 </div>
@@ -297,9 +297,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
                     <span className="text-gray-700">今日のお支払い</span>
                     <span className="text-xl md:text-2xl text-green-600">¥0</span>
                   </div>
-                  <p className="text-xs md:text-sm text-gray-500">
-                    2ヶ月の無料トライアル
-                  </p>
+                  <p className="text-xs md:text-sm text-gray-500">2ヶ月の無料トライアル</p>
                 </div>
               </div>
 
@@ -314,14 +312,14 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
                 </div>
                 <div className="flex items-start gap-2">
                   <Check className="w-4 h-4 md:w-5 md:h-5 text-purple-600 flex-shrink-0 mt-0.5" />
-                  <p className="text-xs md:text-sm text-gray-700">キャンセル時は料金が発生しません</p>
+                  <p className="text-xs md:text-sm text-gray-700">
+                    キャンセル時は料金が発生しません
+                  </p>
                 </div>
               </div>
 
               <div className="mt-6 pt-6 border-t border-gray-200">
-                <p className="text-xs text-gray-500 text-center">
-                  🔒 256ビットSSL暗号化通信
-                </p>
+                <p className="text-xs text-gray-500 text-center">🔒 256ビットSSL暗号化通信</p>
               </div>
             </div>
           </div>
@@ -329,9 +327,7 @@ export function CheckoutPage({ plan, onComplete, onBack, onViewTerms, onViewPriv
 
         {/* Development Notice */}
         <div className="mt-8 bg-yellow-50 border-2 border-yellow-300 rounded-2xl md:rounded-3xl p-4 md:p-6 text-center">
-          <p className="text-sm md:text-base text-yellow-800 mb-2">
-            ⚠️ デモ版のお知らせ
-          </p>
+          <p className="text-sm md:text-base text-yellow-800 mb-2">⚠️ デモ版のお知らせ</p>
           <p className="text-xs md:text-sm text-yellow-700">
             これはデモ画面です。実際の決済は行われません。テストカード番号: 4242 4242 4242 4242
           </p>

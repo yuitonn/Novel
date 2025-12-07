@@ -11,44 +11,65 @@ interface NovelViewProps {
   onDeleteNovel: (novelId: string) => void;
 }
 
-export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, onDeleteNovel }: NovelViewProps) {
+export function NovelView({
+  projectId,
+  hobbits,
+  designs,
+  novels,
+  onSelectNovel,
+  onDeleteNovel,
+}: NovelViewProps) {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
-  
+
   // 完了したHobbitのみ表示
-  const completedHobbits = hobbits.filter(h => h.projectId === projectId && h.status === 'completed');
+  const completedHobbits = hobbits.filter(
+    (h) => h.projectId === projectId && h.status === 'completed'
+  );
 
   const getHobbitNovels = (hobbitId: string) => {
-    return novels.filter(n => n.hobbitId === hobbitId);
+    return novels.filter((n) => n.hobbitId === hobbitId);
   };
 
   const getQuadrantColor = (quadrant: string) => {
     switch (quadrant) {
-      case 'design': return { bg: '#FCE4EC', border: '#F8BBD0', text: '#C2185B' };
-      case 'action': return { bg: '#E3F2FD', border: '#90CAF9', text: '#1976D2' };
-      case 'hold_delete': return { bg: '#F3E5F5', border: '#CE93D8', text: '#7B1FA2' };
-      case 'leave_action': return { bg: '#FFF9C4', border: '#FFF59D', text: '#F57C00' };
-      default: return { bg: '#F5F5F5', border: '#E0E0E0', text: '#666' };
+      case 'design':
+        return { bg: '#FCE4EC', border: '#F8BBD0', text: '#C2185B' };
+      case 'action':
+        return { bg: '#E3F2FD', border: '#90CAF9', text: '#1976D2' };
+      case 'hold_delete':
+        return { bg: '#F3E5F5', border: '#CE93D8', text: '#7B1FA2' };
+      case 'leave_action':
+        return { bg: '#FFF9C4', border: '#FFF59D', text: '#F57C00' };
+      default:
+        return { bg: '#F5F5F5', border: '#E0E0E0', text: '#666' };
     }
   };
 
   const getLabelColor = (label: string): { bg: string; border: string; text: string } => {
     switch (label) {
-      case '学んだ': return { bg: '#E8F5E9', border: '#A5D6A7', text: '#2E7D32' };
-      case '挑戦': return { bg: '#FFF3E0', border: '#FFCC80', text: '#E65100' };
-      case 'リトライ': return { bg: '#FCE4EC', border: '#F48FB1', text: '#C2185B' };
-      case '分析': return { bg: '#E1F5FE', border: '#81D4FA', text: '#0277BD' };
-      case '達成': return { bg: '#F3E5F5', border: '#CE93D8', text: '#6A1B9A' };
-      case '感謝': return { bg: '#FFF9C4', border: '#FFF59D', text: '#F57F17' };
-      default: return { bg: '#F5F5F5', border: '#E0E0E0', text: '#666' };
+      case '学んだ':
+        return { bg: '#E8F5E9', border: '#A5D6A7', text: '#2E7D32' };
+      case '挑戦':
+        return { bg: '#FFF3E0', border: '#FFCC80', text: '#E65100' };
+      case 'リトライ':
+        return { bg: '#FCE4EC', border: '#F48FB1', text: '#C2185B' };
+      case '分析':
+        return { bg: '#E1F5FE', border: '#81D4FA', text: '#0277BD' };
+      case '達成':
+        return { bg: '#F3E5F5', border: '#CE93D8', text: '#6A1B9A' };
+      case '感謝':
+        return { bg: '#FFF9C4', border: '#FFF59D', text: '#F57F17' };
+      default:
+        return { bg: '#F5F5F5', border: '#E0E0E0', text: '#666' };
     }
   };
 
   const formatDate = (timestamp: number) => {
     const date = new Date(timestamp);
-    return date.toLocaleDateString('ja-JP', { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
+    return date.toLocaleDateString('ja-JP', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
     });
   };
 
@@ -66,7 +87,9 @@ export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, 
         <div className="text-center py-32 bg-gradient-to-br from-purple-50 to-white border-2 border-dashed border-purple-300 rounded-3xl">
           <Sparkles className="w-16 h-16 text-purple-400 mx-auto mb-4" />
           <p className="text-gray-500 mb-2 tracking-wide">まだ完了したHobbitがありません</p>
-          <p className="text-sm text-gray-400 tracking-wide">タスクを完了させて、成長の記録を残しましょう</p>
+          <p className="text-sm text-gray-400 tracking-wide">
+            タスクを完了させて、成長の記録を残しましょう
+          </p>
         </div>
       ) : (
         <div className="space-y-6">
@@ -75,14 +98,14 @@ export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, 
             const quadrantColor = getQuadrantColor(hobbit.quadrant);
 
             return (
-              <div 
+              <div
                 key={hobbit.id}
                 className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-lg border border-white/60 overflow-hidden hover:shadow-xl transition-all duration-300"
               >
                 {/* Hobbit Header */}
-                <div 
+                <div
                   className="p-6 border-b border-gray-200/50"
-                  style={{ 
+                  style={{
                     backgroundColor: `${quadrantColor.bg}40`,
                   }}
                 >
@@ -90,7 +113,7 @@ export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, 
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <h3 className="text-gray-900">{hobbit.title}</h3>
-                        <span 
+                        <span
                           className="px-3 py-1 rounded-full text-sm tracking-wide"
                           style={{
                             backgroundColor: quadrantColor.bg,
@@ -98,13 +121,19 @@ export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, 
                             border: `1px solid ${quadrantColor.border}`,
                           }}
                         >
-                          {hobbit.quadrant === 'design' ? 'Design' : 
-                           hobbit.quadrant === 'action' ? 'Action' : 
-                           hobbit.quadrant === 'hold_delete' ? 'Hold or delete' : 'Leave or Action'}
+                          {hobbit.quadrant === 'design'
+                            ? 'Design'
+                            : hobbit.quadrant === 'action'
+                              ? 'Action'
+                              : hobbit.quadrant === 'hold_delete'
+                                ? 'Hold or delete'
+                                : 'Leave or Action'}
                         </span>
                       </div>
                       {hobbit.description && (
-                        <p className="text-gray-600 leading-relaxed tracking-wide">{hobbit.description}</p>
+                        <p className="text-gray-600 leading-relaxed tracking-wide">
+                          {hobbit.description}
+                        </p>
                       )}
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-500">
@@ -125,11 +154,12 @@ export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, 
                       {hobbitNovels.map((novel) => {
                         const labelColor = getLabelColor(novel.label);
                         // 部分表示用にnoteを切り詰める（100文字まで）
-                        const truncatedNote = novel.note && novel.note.length > 100 
-                          ? novel.note.substring(0, 100) + '...' 
-                          : novel.note;
+                        const truncatedNote =
+                          novel.note && novel.note.length > 100
+                            ? novel.note.substring(0, 100) + '...'
+                            : novel.note;
                         return (
-                          <div 
+                          <div
                             key={novel.id}
                             className="w-full bg-gradient-to-r from-white to-gray-50/50 rounded-xl p-4 border border-gray-200/50 hover:border-purple-300 hover:bg-purple-50/30 transition-all duration-300 hover:shadow-md group relative"
                           >
@@ -138,7 +168,7 @@ export function NovelView({ projectId, hobbits, designs, novels, onSelectNovel, 
                                 className="flex items-start gap-3 flex-1 min-w-0 text-left"
                                 onClick={() => onSelectNovel(novel.id)}
                               >
-                                <span 
+                                <span
                                   className="px-3 py-1 rounded-full text-sm tracking-wide whitespace-nowrap flex-shrink-0"
                                   style={{
                                     backgroundColor: labelColor.bg,

@@ -25,6 +25,7 @@ npm run dev
 ## 📦 必要なアカウント・サービス
 
 ### 必須（ベータ版公開まで）
+
 - [x] **GitHub**（コード管理）
 - [x] **Convex**（バックエンド・データベース）
 - [x] **Vercel**（ホスティング）
@@ -32,6 +33,7 @@ npm run dev
 - [x] **Resend**（メール送信）
 
 ### オプション（有料化・本番運用時）
+
 - [ ] **独自ドメイン**（Google Domains、お名前.com等）
 - [ ] **Sentry**（エラートラッキング）
 - [ ] **Vercel Pro**（チーム機能・分析）
@@ -43,6 +45,7 @@ npm run dev
 ### ステップ1: Convexセットアップ
 
 #### 1-1. アカウント作成
+
 ```bash
 # Convex公式サイト
 https://www.convex.dev/
@@ -51,11 +54,13 @@ https://www.convex.dev/
 ```
 
 #### 1-2. Convex CLIインストール
+
 ```bash
 npm install -g convex
 ```
 
 #### 1-3. プロジェクト初期化
+
 ```bash
 # プロジェクトルートで実行
 npx convex dev
@@ -67,6 +72,7 @@ npx convex dev
 ```
 
 #### 1-4. 環境変数取得
+
 ```bash
 # コマンド実行後、以下が表示される:
 ✔ Convex URL: https://xxxxx.convex.cloud
@@ -78,6 +84,7 @@ CONVEX_DEPLOYMENT=dev:xxxxx
 ```
 
 #### 1-5. Convexディレクトリ作成
+
 ```bash
 mkdir -p convex/functions
 touch convex/schema.ts
@@ -85,47 +92,45 @@ touch convex/auth.config.ts
 ```
 
 #### 1-6. スキーマ定義
+
 ```typescript
 // convex/schema.ts
-import { defineSchema, defineTable } from "convex/server";
-import { v } from "convex/values";
+import { defineSchema, defineTable } from 'convex/server';
+import { v } from 'convex/values';
 
 export default defineSchema({
   users: defineTable({
     email: v.string(),
     name: v.string(),
     subscriptionType: v.union(
-      v.literal("trial"),
-      v.literal("monthly"),
-      v.literal("lifetime"),
-      v.literal("none")
+      v.literal('trial'),
+      v.literal('monthly'),
+      v.literal('lifetime'),
+      v.literal('none')
     ),
-    subscriptionStatus: v.union(
-      v.literal("active"),
-      v.literal("canceled"),
-      v.literal("expired")
-    ),
+    subscriptionStatus: v.union(v.literal('active'), v.literal('canceled'), v.literal('expired')),
     trialEndsAt: v.optional(v.number()),
     subscriptionEndsAt: v.optional(v.number()),
     stripeCustomerId: v.optional(v.string()),
     stripeSubscriptionId: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_email", ["email"]),
+  }).index('by_email', ['email']),
 
   projects: defineTable({
-    userId: v.id("users"),
+    userId: v.id('users'),
     name: v.string(),
     description: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_user", ["userId"]),
+  }).index('by_user', ['userId']),
 
   // 他のテーブルも同様に定義...
 });
 ```
 
 #### 1-7. 認証設定
+
 ```bash
 # Convex Auth パッケージインストール
 npm install @convex-dev/auth @auth/core
@@ -133,8 +138,8 @@ npm install @convex-dev/auth @auth/core
 
 ```typescript
 // convex/auth.config.ts
-import { Password } from "@convex-dev/auth/providers/Password";
-import { defineAuth } from "@convex-dev/auth/server";
+import { Password } from '@convex-dev/auth/providers/Password';
+import { defineAuth } from '@convex-dev/auth/server';
 
 export default defineAuth({
   providers: [
@@ -151,6 +156,7 @@ export default defineAuth({
 ```
 
 #### 1-8. Convexダッシュボードで確認
+
 ```bash
 # ブラウザで開く
 https://dashboard.convex.dev/
@@ -164,6 +170,7 @@ https://dashboard.convex.dev/
 ### ステップ2: Stripeセットアップ
 
 #### 2-1. アカウント作成
+
 ```bash
 https://dashboard.stripe.com/register
 
@@ -172,11 +179,13 @@ https://dashboard.stripe.com/register
 ```
 
 #### 2-2. テストモードに設定
+
 ```bash
 # Stripe Dashboard 左上の「テストモード」トグルをON
 ```
 
 #### 2-3. APIキー取得
+
 ```bash
 # Stripe Dashboard > Developers > API keys
 
@@ -190,6 +199,7 @@ sk_test_xxxxx
 ```
 
 #### 2-4. 商品・料金作成
+
 ```bash
 # Stripe Dashboard > Products > Create product
 
@@ -213,6 +223,7 @@ Currency: JPY
 ```
 
 #### 2-5. 環境変数に追加
+
 ```bash
 # .env.local
 NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_xxxxx
@@ -222,6 +233,7 @@ STRIPE_PRICE_ID_LIFETIME=price_yyyyy
 ```
 
 #### 2-6. Webhook設定（デプロイ後）
+
 ```bash
 # Vercelデプロイ後に実施
 # Stripe Dashboard > Developers > Webhooks > Add endpoint
@@ -245,6 +257,7 @@ Events to send:
 ### ステップ3: Resend（メール送信）セットアップ
 
 #### 3-1. アカウント作成
+
 ```bash
 https://resend.com/signup
 
@@ -252,6 +265,7 @@ https://resend.com/signup
 ```
 
 #### 3-2. APIキー作成
+
 ```bash
 # Resend Dashboard > API Keys > Create API Key
 
@@ -262,17 +276,20 @@ Permission: Full Access
 ```
 
 #### 3-3. 環境変数に追加
+
 ```bash
 # .env.local
 RESEND_API_KEY=re_xxxxx
 ```
 
 #### 3-4. React Emailインストール
+
 ```bash
 npm install resend react-email @react-email/components
 ```
 
 #### 3-5. メールテンプレート作成
+
 ```bash
 mkdir emails
 touch emails/welcome.tsx
@@ -280,39 +297,38 @@ touch emails/welcome.tsx
 
 ```tsx
 // emails/welcome.tsx
-import { Html, Text, Button } from "@react-email/components";
+import { Html, Text, Button } from '@react-email/components';
 
 export default function WelcomeEmail({ name }: { name: string }) {
   return (
     <Html>
       <Text>こんにちは、{name}さん！</Text>
       <Text>Novelへようこそ🎉</Text>
-      <Button href="https://your-app.com/app">
-        今すぐはじめる
-      </Button>
+      <Button href="https://your-app.com/app">今すぐはじめる</Button>
     </Html>
   );
 }
 ```
 
 #### 3-6. メール送信関数作成
+
 ```typescript
 // lib/email.ts
-import { Resend } from "resend";
-import WelcomeEmail from "@/emails/welcome";
+import { Resend } from 'resend';
+import WelcomeEmail from '@/emails/welcome';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendWelcomeEmail(to: string, name: string) {
   const { data, error } = await resend.emails.send({
-    from: "Novel <noreply@resend.dev>", // 独自ドメイン設定後は変更
+    from: 'Novel <noreply@resend.dev>', // 独自ドメイン設定後は変更
     to: [to],
-    subject: "Novelへようこそ🎉",
+    subject: 'Novelへようこそ🎉',
     react: WelcomeEmail({ name }),
   });
 
   if (error) {
-    console.error("Failed to send email:", error);
+    console.error('Failed to send email:', error);
     return { success: false, error };
   }
 
@@ -321,6 +337,7 @@ export async function sendWelcomeEmail(to: string, name: string) {
 ```
 
 #### 3-7. テスト送信
+
 ```bash
 # Resend Dashboard > Emails > Send Test Email
 
@@ -335,6 +352,7 @@ Template: Welcome Email
 ### ステップ4: Vercelデプロイ
 
 #### 4-1. GitHubリポジトリ作成
+
 ```bash
 # GitHub で新規リポジトリ作成
 https://github.com/new
@@ -352,6 +370,7 @@ git push -u origin main
 ```
 
 #### 4-2. Vercelアカウント作成
+
 ```bash
 https://vercel.com/signup
 
@@ -359,6 +378,7 @@ https://vercel.com/signup
 ```
 
 #### 4-3. プロジェクトインポート
+
 ```bash
 # Vercel Dashboard > New Project
 
@@ -387,6 +407,7 @@ https://vercel.com/signup
 ```
 
 #### 4-4. デプロイ完了確認
+
 ```bash
 # デプロイ完了後、URLが発行される
 https://novel-app.vercel.app
@@ -398,6 +419,7 @@ https://novel-app.vercel.app
 ```
 
 #### 4-5. Convexを本番モードに設定
+
 ```bash
 # Convexダッシュボード
 https://dashboard.convex.dev/
@@ -413,6 +435,7 @@ CONVEX_DEPLOYMENT=prod:xxxxx
 ```
 
 #### 4-6. Webhook URLをStripeに設定
+
 ```bash
 # Stripe Dashboard > Developers > Webhooks
 # Endpoint URL: https://your-app.vercel.app/api/webhooks/stripe
@@ -423,6 +446,7 @@ CONVEX_DEPLOYMENT=prod:xxxxx
 ### ステップ5: 独自ドメイン設定（オプション）
 
 #### 5-1. ドメイン購入
+
 ```bash
 # おすすめサービス:
 - Google Domains (https://domains.google/)
@@ -433,6 +457,7 @@ CONVEX_DEPLOYMENT=prod:xxxxx
 ```
 
 #### 5-2. Vercelにドメイン追加
+
 ```bash
 # Vercel Dashboard > Project Settings > Domains
 # Add Domain: novel-app.com
@@ -441,6 +466,7 @@ CONVEX_DEPLOYMENT=prod:xxxxx
 ```
 
 #### 5-3. DNS設定
+
 ```bash
 # ドメイン管理画面（Google Domains等）でDNS設定
 
@@ -458,6 +484,7 @@ TTL: 3600
 ```
 
 #### 5-4. SSL証明書発行
+
 ```bash
 # Vercelが自動でSSL証明書を発行（数分〜数時間）
 # HTTPSアクセスが可能になるまで待つ
@@ -466,6 +493,7 @@ https://novel-app.com
 ```
 
 #### 5-5. Resendでドメイン認証
+
 ```bash
 # Resend Dashboard > Domains > Add Domain
 # Domain: novel-app.com
@@ -482,6 +510,7 @@ from: "Novel <noreply@novel-app.com>"
 ## 🔐 環境変数一覧
 
 ### .env.local（ローカル開発）
+
 ```bash
 # Convex
 NEXT_PUBLIC_CONVEX_URL=https://xxxxx.convex.cloud
@@ -502,6 +531,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
 ### Vercel Production
+
 ```bash
 # Convex（本番）
 NEXT_PUBLIC_CONVEX_URL=https://xxxxx.convex.cloud
@@ -532,12 +562,14 @@ NEXT_PUBLIC_APP_URL=https://novel-app.vercel.app
 ## ✅ デプロイ前チェックリスト
 
 ### コード品質
+
 - [ ] `npm run build` が成功する
 - [ ] TypeScriptエラーがない
 - [ ] ESLintエラーがない
 - [ ] コンソールエラーがない
 
 ### 機能動作確認
+
 - [ ] 新規登録ができる
 - [ ] ログインができる
 - [ ] プロジェクト作成ができる
@@ -546,11 +578,13 @@ NEXT_PUBLIC_APP_URL=https://novel-app.vercel.app
 - [ ] ログアウトができる
 
 ### セキュリティ
+
 - [ ] 環境変数が .gitignore に含まれている
 - [ ] APIキーが公開されていない
 - [ ] 認証が正常に動作する
 
 ### 外部サービス
+
 - [ ] Convexが接続できる
 - [ ] Stripeが接続できる（テストモード）
 - [ ] Resendが接続できる
@@ -560,6 +594,7 @@ NEXT_PUBLIC_APP_URL=https://novel-app.vercel.app
 ## 🐛 トラブルシューティング
 
 ### Convex接続エラー
+
 ```bash
 Error: Failed to connect to Convex
 
@@ -574,6 +609,7 @@ Error: Failed to connect to Convex
 ```
 
 ### Stripeチェックアウトエラー
+
 ```bash
 Error: Invalid API Key
 
@@ -588,6 +624,7 @@ Error: Invalid API Key
 ```
 
 ### メール送信エラー
+
 ```bash
 Error: Resend API Error
 
@@ -602,6 +639,7 @@ Error: Resend API Error
 ```
 
 ### Vercelデプロイエラー
+
 ```bash
 Build failed
 
@@ -621,6 +659,7 @@ Build failed
 ## 📚 参考資料
 
 ### 公式ドキュメント
+
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Convex Documentation](https://docs.convex.dev/)
 - [Stripe Documentation](https://stripe.com/docs)
@@ -628,11 +667,13 @@ Build failed
 - [Vercel Documentation](https://vercel.com/docs)
 
 ### チュートリアル
+
 - [Convex + Next.js クイックスタート](https://docs.convex.dev/quickstart/nextjs)
 - [Stripe Checkout ガイド](https://stripe.com/docs/checkout/quickstart)
 - [React Email 入門](https://react.email/docs/introduction)
 
 ### コミュニティ
+
 - [Convex Discord](https://www.convex.dev/community)
 - [Next.js Discord](https://nextjs.org/discord)
 
@@ -641,6 +682,7 @@ Build failed
 ## 🎯 次のステップ
 
 ### ベータ版公開まで（2週間）
+
 1. Week 1: バックエンド実装
    - Convex functions実装
    - 認証フロー実装
@@ -653,6 +695,7 @@ Build failed
    - デプロイ・テスト
 
 ### 有料化まで（1ヶ月）
+
 1. ベータ版公開（無料）
 2. ユーザーフィードバック収集
 3. バグ修正・改善

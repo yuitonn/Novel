@@ -50,9 +50,7 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
           {/* Logo */}
           <div className="text-center mb-12">
             <img src={logoImage} alt="Novel" className="h-16 mx-auto mb-6" />
-            <p className="text-xl text-gray-700">
-              {isLogin ? 'おかえりなさい' : 'はじめまして！'}
-            </p>
+            <p className="text-xl text-gray-700">{isLogin ? 'おかえりなさい' : 'はじめまして！'}</p>
           </div>
 
           {/* Toggle */}
@@ -60,9 +58,7 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
             <button
               onClick={() => setIsLogin(true)}
               className={`flex-1 py-3 rounded-full transition-all duration-300 ${
-                isLogin
-                  ? 'bg-white shadow-sm text-gray-900'
-                  : 'text-gray-600 hover:text-gray-900'
+                isLogin ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               ログイン
@@ -70,9 +66,7 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
             <button
               onClick={() => setIsLogin(false)}
               className={`flex-1 py-3 rounded-full transition-all duration-300 ${
-                !isLogin
-                  ? 'bg-white shadow-sm text-gray-900'
-                  : 'text-gray-600 hover:text-gray-900'
+                !isLogin ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               新規登録
@@ -153,20 +147,14 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
           {isLogin ? (
             <>
               アカウントをお持ちでない方は{' '}
-              <button
-                onClick={() => setIsLogin(false)}
-                className="text-gray-900 hover:underline"
-              >
+              <button onClick={() => setIsLogin(false)} className="text-gray-900 hover:underline">
                 新規登録
               </button>
             </>
           ) : (
             <>
               すでにアカウントをお持ちの方は{' '}
-              <button
-                onClick={() => setIsLogin(true)}
-                className="text-gray-900 hover:underline"
-              >
+              <button onClick={() => setIsLogin(true)} className="text-gray-900 hover:underline">
                 ログイン
               </button>
             </>

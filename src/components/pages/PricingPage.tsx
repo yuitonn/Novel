@@ -11,7 +11,9 @@ interface PricingPageProps {
 
 export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'lifetime' | null>(null);
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'card' | 'paypay' | null>(null);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<'card' | 'paypay' | null>(
+    null
+  );
 
   const features = [
     'プロジェクト管理（Projector）',
@@ -21,7 +23,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
     'ドラッグ&ドロップ対応',
     'Markdownエディタ',
     'データ無制限保存',
-    '全機能アクセス'
+    '全機能アクセス',
   ];
 
   return (
@@ -35,11 +37,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
           >
             ← 戻る
           </button>
-          <img 
-            src={logoImage} 
-            alt="for Do Logo" 
-            className="h-10 md:h-14 w-auto object-contain"
-          />
+          <img src={logoImage} alt="for Do Logo" className="h-10 md:h-14 w-auto object-contain" />
           <div className="w-20"></div>
         </div>
       </div>
@@ -185,7 +183,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
             <h3 className="text-xl md:text-2xl text-gray-900 mb-6 md:mb-8 text-center">
               お支払い方法を選択
             </h3>
-            
+
             {selectedPlan === 'monthly' ? (
               // Monthly plan: Credit card only
               <div className="max-w-md mx-auto">
@@ -249,7 +247,9 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
                 {/* PayPay */}
                 <button
                   onClick={() => {
-                    alert('PayPay決済は準備中です。現在はクレジットカードのみご利用いただけます。\n\n※ Stripe経由のPayPay決済を実装予定です。');
+                    alert(
+                      'PayPay決済は準備中です。現在はクレジットカードのみご利用いただけます。\n\n※ Stripe経由のPayPay決済を実装予定です。'
+                    );
                   }}
                   className="relative bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-xl md:rounded-2xl p-6 md:p-8 transition-all duration-300 hover:scale-[1.02] shadow-lg hover:shadow-xl group opacity-60 cursor-not-allowed"
                 >
@@ -257,7 +257,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
                   <div className="absolute -top-2 -right-2 bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-semibold shadow-lg">
                     準備中
                   </div>
-                  
+
                   <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
                     <div className="w-10 h-10 md:w-12 md:h-12 bg-white/20 rounded-xl md:rounded-2xl flex items-center justify-center">
                       <Smartphone className="w-5 h-5 md:w-6 md:h-6" />

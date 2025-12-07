@@ -76,19 +76,19 @@ export function ActionView({
   if (!config) return null;
 
   const handleToggleItem = (designId: string, itemId: string) => {
-    const design = designs.find(d => d.id === designId);
+    const design = designs.find((d) => d.id === designId);
     if (!design) return;
 
-    const updatedItems = design.items.map(item =>
+    const updatedItems = design.items.map((item) =>
       item.id === itemId ? { ...item, completed: !item.completed } : item
     );
-    
+
     onUpdateDesign(designId, { items: updatedItems });
   };
 
   const handleComplete = () => {
-    const allCompleted = designs.every(d => 
-      d.items.length > 0 && d.items.every(item => item.completed)
+    const allCompleted = designs.every(
+      (d) => d.items.length > 0 && d.items.every((item) => item.completed)
     );
 
     if (!allCompleted) {
@@ -126,28 +126,35 @@ export function ActionView({
     onUpdateHobbit({ status: 'completed' });
   };
 
-  const allCompleted = designs.every(d => 
-    d.items.length > 0 && d.items.every(item => item.completed)
+  const allCompleted = designs.every(
+    (d) => d.items.length > 0 && d.items.every((item) => item.completed)
   );
 
-  const completedCount = designs.reduce((sum, d) => 
-    sum + d.items.filter(item => item.completed).length, 0
+  const completedCount = designs.reduce(
+    (sum, d) => sum + d.items.filter((item) => item.completed).length,
+    0
   );
   const totalCount = designs.reduce((sum, d) => sum + d.items.length, 0);
 
   return (
     <div className="max-w-4xl mx-auto p-8">
       <div className="mb-8">
-        <div className={`bg-gradient-to-r ${config.gradient} backdrop-blur-sm border ${config.border} rounded-3xl p-8 mb-8 shadow-md`}>
+        <div
+          className={`bg-gradient-to-r ${config.gradient} backdrop-blur-sm border ${config.border} rounded-3xl p-8 mb-8 shadow-md`}
+        >
           <div className="flex items-start justify-between mb-3">
             <h2 className={config.text}>{hobbit.title}</h2>
-            <div className={`px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 ${config.badge} border`}>
+            <div
+              className={`px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 ${config.badge} border`}
+            >
               {config.label}
               {hobbit.status === 'released' && ' (リリース済)'}
             </div>
           </div>
           {hobbit.description && (
-            <p className={`${config.subtext} leading-relaxed tracking-wide`}>{hobbit.description}</p>
+            <p className={`${config.subtext} leading-relaxed tracking-wide`}>
+              {hobbit.description}
+            </p>
           )}
         </div>
 
@@ -155,7 +162,9 @@ export function ActionView({
           <h3 className="text-gray-900 mb-1">{config.title}</h3>
           <p className="text-gray-600 tracking-wide">{config.description}</p>
           <div className="mt-4 flex items-center gap-4 text-sm">
-            <span className="text-gray-700">進捗: {completedCount} / {totalCount}</span>
+            <span className="text-gray-700">
+              進捗: {completedCount} / {totalCount}
+            </span>
             <div className="flex-1 max-w-xs bg-gray-200/50 rounded-full h-2.5 overflow-hidden shadow-inner">
               <div
                 className={`h-2.5 rounded-full transition-all duration-500 bg-gradient-to-r ${config.button}`}
@@ -171,19 +180,25 @@ export function ActionView({
 
       <div className="space-y-6">
         {designs.map((design) => {
-          const designCompleted = design.items.every(item => item.completed);
+          const designCompleted = design.items.every((item) => item.completed);
           return (
-            <div 
+            <div
               key={design.id}
               className={`bg-white/95 backdrop-blur-sm border-2 rounded-3xl p-6 transition-all duration-300 shadow-md hover:shadow-xl ${
-                designCompleted ? 'border-green-300/50 bg-gradient-to-br from-green-50 to-emerald-50/50' : 'border-gray-200/50'
+                designCompleted
+                  ? 'border-green-300/50 bg-gradient-to-br from-green-50 to-emerald-50/50'
+                  : 'border-gray-200/50'
               }`}
             >
-              <h4 className={`mb-4 tracking-wide ${designCompleted ? 'text-green-900' : 'text-gray-900'}`}>
+              <h4
+                className={`mb-4 tracking-wide ${designCompleted ? 'text-green-900' : 'text-gray-900'}`}
+              >
                 {design.title}
               </h4>
               {design.description && (
-                <p className={`text-sm mb-4 tracking-wide ${designCompleted ? 'text-green-700' : 'text-gray-600'}`}>
+                <p
+                  className={`text-sm mb-4 tracking-wide ${designCompleted ? 'text-green-700' : 'text-gray-600'}`}
+                >
                   {design.description}
                 </p>
               )}
@@ -199,7 +214,9 @@ export function ActionView({
                     ) : (
                       <Circle className="w-5 h-5 text-gray-400 flex-shrink-0 mt-0.5" />
                     )}
-                    <span className={`flex-1 tracking-wide ${item.completed ? 'text-gray-500 line-through' : 'text-gray-900'}`}>
+                    <span
+                      className={`flex-1 tracking-wide ${item.completed ? 'text-gray-500 line-through' : 'text-gray-900'}`}
+                    >
                       {item.title}
                     </span>
                   </button>
@@ -211,16 +228,17 @@ export function ActionView({
       </div>
 
       {allCompleted && (
-        <div className={`mt-8 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200/50 rounded-3xl p-8 text-center shadow-md`}>
+        <div
+          className={`mt-8 bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200/50 rounded-3xl p-8 text-center shadow-md`}
+        >
           <div className="flex items-center justify-center gap-3 text-green-700 mb-4">
             <Sparkles className="w-7 h-7" />
             <h3>すべてのタスクが完了しました!</h3>
           </div>
           <p className="text-green-600 tracking-wide mb-6">
-            {hobbit.status === 'released' 
+            {hobbit.status === 'released'
               ? '素晴らしい！完全完了して振り返りを記録しましょう。'
-              : '素晴らしい！完了して次のステップに進みましょう。'
-            }
+              : '素晴らしい！完了して次のステップに進みましょう。'}
           </p>
           <button
             onClick={handleComplete}

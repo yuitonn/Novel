@@ -59,12 +59,12 @@ export function HobbitCheckView({
   if (!config) return null;
 
   const checkItems = hobbit.checkItems || [];
-  const completedCount = checkItems.filter(item => item.completed).length;
+  const completedCount = checkItems.filter((item) => item.completed).length;
   const totalCount = checkItems.length;
   const allCompleted = totalCount > 0 && completedCount === totalCount;
 
   const handleToggleItem = (itemId: string) => {
-    const updatedItems = checkItems.map(item =>
+    const updatedItems = checkItems.map((item) =>
       item.id === itemId ? { ...item, completed: !item.completed } : item
     );
     onUpdateHobbit({ checkItems: updatedItems });
@@ -72,20 +72,20 @@ export function HobbitCheckView({
 
   const handleAddItem = () => {
     if (!newItemTitle.trim()) return;
-    
+
     const newItem: HobbitCheckItem = {
       id: Date.now().toString(),
       title: newItemTitle.trim(),
       completed: false,
       createdAt: Date.now(),
     };
-    
+
     onUpdateHobbit({ checkItems: [...checkItems, newItem] });
     setNewItemTitle('');
   };
 
   const handleDeleteItem = (itemId: string) => {
-    onUpdateHobbit({ checkItems: checkItems.filter(item => item.id !== itemId) });
+    onUpdateHobbit({ checkItems: checkItems.filter((item) => item.id !== itemId) });
   };
 
   const handleComplete = () => {
@@ -127,16 +127,22 @@ export function HobbitCheckView({
   return (
     <div className="max-w-4xl mx-auto p-8">
       <div className="mb-8">
-        <div className={`bg-gradient-to-r ${config.gradient} backdrop-blur-sm border ${config.border} rounded-3xl p-8 mb-8 shadow-md`}>
+        <div
+          className={`bg-gradient-to-r ${config.gradient} backdrop-blur-sm border ${config.border} rounded-3xl p-8 mb-8 shadow-md`}
+        >
           <div className="flex items-start justify-between mb-3">
             <h2 className={config.text}>{hobbit.title}</h2>
-            <div className={`px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 ${config.badge} border`}>
+            <div
+              className={`px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 ${config.badge} border`}
+            >
               {config.label}
               {hobbit.status === 'released' && ' (リリース済)'}
             </div>
           </div>
           {hobbit.description && (
-            <p className={`${config.subtext} leading-relaxed tracking-wide`}>{hobbit.description}</p>
+            <p className={`${config.subtext} leading-relaxed tracking-wide`}>
+              {hobbit.description}
+            </p>
           )}
         </div>
 
@@ -145,7 +151,9 @@ export function HobbitCheckView({
           <p className="text-gray-600 tracking-wide">{config.description}</p>
           {totalCount > 0 && (
             <div className="mt-4 flex items-center gap-4 text-sm">
-              <span className="text-gray-700">進捗: {completedCount} / {totalCount}</span>
+              <span className="text-gray-700">
+                進捗: {completedCount} / {totalCount}
+              </span>
               <div className="flex-1 max-w-xs bg-gray-200/50 rounded-full h-2.5 overflow-hidden shadow-inner">
                 <div
                   className={`h-2.5 rounded-full transition-all duration-500 bg-gradient-to-r ${config.button}`}
@@ -163,7 +171,7 @@ export function HobbitCheckView({
       {/* チェックリスト */}
       <div className="bg-white/95 backdrop-blur-sm border-2 border-gray-200/50 rounded-3xl p-8 shadow-md mb-6">
         <h4 className="text-gray-900 mb-6 tracking-wide">タスク</h4>
-        
+
         <div className="space-y-3 mb-6">
           {checkItems.map((item) => (
             <div
@@ -179,7 +187,9 @@ export function HobbitCheckView({
                 ) : (
                   <Circle className="w-5 h-5 text-gray-400 flex-shrink-0" />
                 )}
-                <span className={`tracking-wide ${item.completed ? 'text-gray-500 line-through' : 'text-gray-900'}`}>
+                <span
+                  className={`tracking-wide ${item.completed ? 'text-gray-500 line-through' : 'text-gray-900'}`}
+                >
                   {item.title}
                 </span>
               </button>
@@ -235,19 +245,17 @@ export function HobbitCheckView({
           <div className="flex items-center justify-center gap-3 text-green-700 mb-4">
             <Sparkles className="w-7 h-7" />
             <h3>
-              {totalCount === 0 
+              {totalCount === 0
                 ? 'タスクを追加するか、完了してください'
-                : 'すべてのタスクが完了しました!'
-              }
+                : 'すべてのタスクが完了しました!'}
             </h3>
           </div>
           <p className="text-green-600 tracking-wide mb-6">
-            {hobbit.status === 'released' 
+            {hobbit.status === 'released'
               ? '素晴らしい！完全完了して振り返りを記録しましょう。'
               : totalCount === 0
-              ? 'タスクがなくても完了できます。'
-              : '素晴らしい！完了して次のステップに進みましょう。'
-            }
+                ? 'タスクがなくても完了できます。'
+                : '素晴らしい！完了して次のステップに進みましょう。'}
           </p>
           <button
             onClick={handleComplete}
@@ -274,8 +282,10 @@ export function HobbitCheckView({
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl">
             <h3 className="text-gray-900 mb-4 text-center">このタスクをどうしますか？</h3>
-            <p className="text-gray-600 mb-8 text-center">リリースするか、削除するか選択してください</p>
-            
+            <p className="text-gray-600 mb-8 text-center">
+              リリースするか、削除するか選択してください
+            </p>
+
             <div className="space-y-4">
               <button
                 onClick={() => handleActionSelect('release')}
@@ -283,14 +293,14 @@ export function HobbitCheckView({
               >
                 リリース完了
               </button>
-              
+
               <button
                 onClick={() => handleActionSelect('delete')}
                 className="w-full px-6 py-4 bg-gradient-to-r from-red-500 to-red-400 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
               >
                 削除する
               </button>
-              
+
               <button
                 onClick={() => setIsActionSelectModalOpen(false)}
                 className="w-full px-6 py-4 bg-gray-200 text-gray-700 rounded-2xl hover:bg-gray-300 transition-all duration-300"

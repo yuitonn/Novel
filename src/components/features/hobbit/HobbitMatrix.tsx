@@ -57,9 +57,7 @@ export function HobbitMatrix({
       {/* Matrix Grid */}
       <div className="relative">
         {/* Axis Labels */}
-        <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-orange-500">
-          important
-        </div>
+        <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-orange-500">important</div>
         <div className="absolute -right-12 top-1/2 -translate-y-1/2 text-yellow-500 [writing-mode:vertical-lr]">
           do quickly
         </div>
@@ -67,8 +65,8 @@ export function HobbitMatrix({
         {/* Grid */}
         <div className="grid grid-cols-2 gap-4">
           {QUADRANT_LAYOUT.map(({ quadrant }) => {
-            const quadrantHobbits = hobbits.filter(h => h.quadrant === quadrant.id);
-            
+            const quadrantHobbits = hobbits.filter((h) => h.quadrant === quadrant.id);
+
             return (
               <QuadrantGrid
                 key={quadrant.id}

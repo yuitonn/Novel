@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import { Edit, Save, Eye, EyeOff, Share2, Calendar, Tag, ChevronLeft, Globe, Trash2 } from 'lucide-react';
+import {
+  Edit,
+  Save,
+  Eye,
+  EyeOff,
+  Share2,
+  Calendar,
+  Tag,
+  ChevronLeft,
+  Globe,
+  Trash2,
+} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Novel, Hobbit, Design } from '../../../types';
@@ -13,7 +24,14 @@ interface NovelDetailProps {
   onBack: () => void;
 }
 
-export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack }: NovelDetailProps) {
+export function NovelDetail({
+  novel,
+  hobbit,
+  design,
+  onUpdate,
+  onDelete,
+  onBack,
+}: NovelDetailProps) {
   const [isEditing, setIsEditing] = useState(false);
   const [content, setContent] = useState(novel.content || '');
   const [showPreview, setShowPreview] = useState(false);
@@ -21,31 +39,38 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
 
   const getLabelColor = (label: string): { bg: string; border: string; text: string } => {
     switch (label) {
-      case '学んだ': return { bg: '#E8F5E9', border: '#A5D6A7', text: '#2E7D32' };
-      case '挑戦': return { bg: '#FFF3E0', border: '#FFCC80', text: '#E65100' };
-      case 'リトライ': return { bg: '#FCE4EC', border: '#F48FB1', text: '#C2185B' };
-      case '分析': return { bg: '#E1F5FE', border: '#81D4FA', text: '#0277BD' };
-      case '達成': return { bg: '#F3E5F5', border: '#CE93D8', text: '#6A1B9A' };
-      case '感謝': return { bg: '#FFF9C4', border: '#FFF59D', text: '#F57F17' };
-      default: return { bg: '#F5F5F5', border: '#E0E0E0', text: '#666' };
+      case '学んだ':
+        return { bg: '#E8F5E9', border: '#A5D6A7', text: '#2E7D32' };
+      case '挑戦':
+        return { bg: '#FFF3E0', border: '#FFCC80', text: '#E65100' };
+      case 'リトライ':
+        return { bg: '#FCE4EC', border: '#F48FB1', text: '#C2185B' };
+      case '分析':
+        return { bg: '#E1F5FE', border: '#81D4FA', text: '#0277BD' };
+      case '達成':
+        return { bg: '#F3E5F5', border: '#CE93D8', text: '#6A1B9A' };
+      case '感謝':
+        return { bg: '#FFF9C4', border: '#FFF59D', text: '#F57F17' };
+      default:
+        return { bg: '#F5F5F5', border: '#E0E0E0', text: '#666' };
     }
   };
 
   const formatDate = (timestamp: number) => {
     const date = new Date(timestamp);
-    return date.toLocaleDateString('ja-JP', { 
-      year: 'numeric', 
-      month: 'short', 
+    return date.toLocaleDateString('ja-JP', {
+      year: 'numeric',
+      month: 'short',
       day: 'numeric',
       hour: '2-digit',
-      minute: '2-digit'
+      minute: '2-digit',
     });
   };
 
   const handleSave = () => {
-    onUpdate(novel.id, { 
+    onUpdate(novel.id, {
       content,
-      updatedAt: Date.now()
+      updatedAt: Date.now(),
     });
     setIsEditing(false);
   };
@@ -54,7 +79,7 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
     onUpdate(novel.id, {
       isPublished: !novel.isPublished,
       publishedAt: !novel.isPublished ? Date.now() : novel.publishedAt,
-      updatedAt: Date.now()
+      updatedAt: Date.now(),
     });
   };
 
@@ -77,7 +102,7 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
             <div className="flex-1">
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-3 mb-2 md:mb-3">
                 <h1 className="text-gray-900 text-xl md:text-3xl">{hobbit.title}</h1>
-                <span 
+                <span
                   className="px-3 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm tracking-wide inline-block w-fit"
                   style={{
                     backgroundColor: labelColor.bg,
@@ -90,7 +115,9 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
               </div>
               <h2 className="text-gray-700 mb-2 text-base md:text-xl">{design?.title}</h2>
               {hobbit.description && (
-                <p className="text-sm md:text-base text-gray-600 leading-relaxed tracking-wide">{hobbit.description}</p>
+                <p className="text-sm md:text-base text-gray-600 leading-relaxed tracking-wide">
+                  {hobbit.description}
+                </p>
               )}
             </div>
           </div>
@@ -135,7 +162,9 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
                 }`}
               >
                 <Globe className="w-4 h-4 md:w-5 md:h-5" />
-                <span className="tracking-wide whitespace-nowrap">{novel.isPublished ? '非公開' : '公開'}</span>
+                <span className="tracking-wide whitespace-nowrap">
+                  {novel.isPublished ? '非公開' : '公開'}
+                </span>
               </button>
               <button
                 onClick={() => setShowDeleteConfirm(true)}
@@ -167,8 +196,14 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
                 onClick={() => setShowPreview(!showPreview)}
                 className="flex items-center gap-1.5 md:gap-2.5 px-4 md:px-6 py-2.5 md:py-3.5 bg-gradient-to-r from-purple-500 to-purple-400 text-white rounded-xl md:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-sm md:text-base"
               >
-                {showPreview ? <EyeOff className="w-4 h-4 md:w-5 md:h-5" /> : <Eye className="w-4 h-4 md:w-5 md:h-5" />}
-                <span className="tracking-wide whitespace-nowrap">{showPreview ? 'エディタ' : 'プレビュー'}</span>
+                {showPreview ? (
+                  <EyeOff className="w-4 h-4 md:w-5 md:h-5" />
+                ) : (
+                  <Eye className="w-4 h-4 md:w-5 md:h-5" />
+                )}
+                <span className="tracking-wide whitespace-nowrap">
+                  {showPreview ? 'エディタ' : 'プレビュー'}
+                </span>
               </button>
             </>
           )}
@@ -194,9 +229,7 @@ export function NovelDetail({ novel, hobbit, design, onUpdate, onDelete, onBack 
             <div className="space-y-4">
               {showPreview ? (
                 <div className="prose prose-lg max-w-none">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {content}
-                  </ReactMarkdown>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
                 </div>
               ) : (
                 <>
@@ -247,14 +280,14 @@ const example = "コードブロック";
           ) : (
             <div className="prose prose-lg max-w-none">
               {content ? (
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {content}
-                </ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
               ) : (
                 <div className="text-center py-20 text-gray-400">
                   <Edit className="w-16 h-16 mx-auto mb-4 text-gray-300" />
                   <p className="tracking-wide">まだ記事が作成されていません</p>
-                  <p className="text-sm tracking-wide mt-2">「編集」ボタンから記事を書き始めましょう</p>
+                  <p className="text-sm tracking-wide mt-2">
+                    「編集」ボタンから記事を書き始めましょう
+                  </p>
                 </div>
               )}
             </div>

@@ -31,7 +31,9 @@ export function QuadrantGrid({
   onDeleteHobbit,
 }: QuadrantGridProps) {
   return (
-    <div className={`${quadrant.color} border-2 ${quadrant.borderColor} rounded-lg p-6 min-h-[400px]`}>
+    <div
+      className={`${quadrant.color} border-2 ${quadrant.borderColor} rounded-lg p-6 min-h-[400px]`}
+    >
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
           <h3 className={`${quadrant.textColor}`}>{quadrant.label}</h3>
@@ -56,7 +58,7 @@ export function QuadrantGrid({
             onDelete={() => onDeleteHobbit(hobbit.id)}
           />
         ))}
-        
+
         {hobbits.length === 0 && (
           <div className="text-center py-8 text-gray-400">
             <p className="text-sm">まだHobbitがありません</p>

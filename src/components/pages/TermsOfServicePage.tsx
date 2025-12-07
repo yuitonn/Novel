@@ -21,11 +21,7 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <ArrowLeft className="w-4 h-4" />
             <span>戻る</span>
           </button>
-          <img 
-            src={logoImage} 
-            alt="for Do Logo" 
-            className="h-10 md:h-14 w-auto object-contain"
-          />
+          <img src={logoImage} alt="for Do Logo" className="h-10 md:h-14 w-auto object-contain" />
           <div className="w-20 md:w-32"></div>
         </div>
       </div>
@@ -34,15 +30,23 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
       <div className="container mx-auto px-4 md:px-8 py-8 md:py-12 max-w-4xl">
         <div className="bg-white/80 backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-12 border border-gray-200 shadow-xl">
           <h1 className="text-3xl md:text-4xl text-gray-900 mb-4 md:mb-6">利用規約</h1>
-          <p className="text-sm md:text-base text-gray-500 mb-8 md:mb-12">最終更新日: 2025年12月7日</p>
+          <p className="text-sm md:text-base text-gray-500 mb-8 md:mb-12">
+            最終更新日: 2025年12月7日
+          </p>
 
           <div className="space-y-8 md:space-y-10 text-gray-700">
             {/* 第1条 */}
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第1条（適用）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>1. 本規約は、本サービスの提供条件及び本サービスの利用に関する運営者とユーザーとの間の権利義務関係を定めることを目的とし、ユーザーと運営者との間の本サービスの利用に関わる一切の関係に適用されます。</p>
-                <p>2. ユーザーは、本サービスを利用することにより、本規約の全ての記載内容について同意したものとみなされます。</p>
+                <p>
+                  1.
+                  本規約は、本サービスの提供条件及び本サービスの利用に関する運営者とユーザーとの間の権利義務関係を定めることを目的とし、ユーザーと運営者との間の本サービスの利用に関わる一切の関係に適用されます。
+                </p>
+                <p>
+                  2.
+                  ユーザーは、本サービスを利用することにより、本規約の全ての記載内容について同意したものとみなされます。
+                </p>
               </div>
             </section>
 
@@ -50,12 +54,20 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第2条（定義）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>本規約において使用する以下の用語は、各々以下に定める意味を有するものとします。</p>
+                <p>
+                  本規約において使用する以下の用語は、各々以下に定める意味を有するものとします。
+                </p>
                 <ul className="list-disc pl-6 space-y-2">
-                  <li>「本サービス」とは、「Novel」という名称のタスク管理アプリケーション及び関連するサービスを意味します。</li>
-                  <li>「ユーザー」とは、本規約に同意の上、本サービスを利用する全ての方を意味します。</li>
+                  <li>
+                    「本サービス」とは、「Novel」という名称のタスク管理アプリケーション及び関連するサービスを意味します。
+                  </li>
+                  <li>
+                    「ユーザー」とは、本規約に同意の上、本サービスを利用する全ての方を意味します。
+                  </li>
                   <li>「運営者」とは、本サービスを運営する個人事業者を意味します。</li>
-                  <li>「ユーザーデータ」とは、ユーザーが本サービスを利用して登録、送信するあらゆる情報を意味します。</li>
+                  <li>
+                    「ユーザーデータ」とは、ユーザーが本サービスを利用して登録、送信するあらゆる情報を意味します。
+                  </li>
                 </ul>
               </div>
             </section>
@@ -64,9 +76,18 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第3条（アカウント登録）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>1. ユーザーは、本サービスを利用するにあたり、正確かつ最新の情報を提供するものとします。</p>
-                <p>2. ユーザーは、自己の責任において、本サービスのアカウント情報を管理するものとします。</p>
-                <p>3. ユーザーは、いかなる場合にも、アカウントを第三者に譲渡または貸与することはできません。</p>
+                <p>
+                  1.
+                  ユーザーは、本サービスを利用するにあたり、正確かつ最新の情報を提供するものとします。
+                </p>
+                <p>
+                  2.
+                  ユーザーは、自己の責任において、本サービスのアカウント情報を管理するものとします。
+                </p>
+                <p>
+                  3.
+                  ユーザーは、いかなる場合にも、アカウントを第三者に譲渡または貸与することはできません。
+                </p>
               </div>
             </section>
 
@@ -74,8 +95,13 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第4条（料金及び支払い）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>1. 本サービスは、月額プラン（¥200/月）及び買い切りプラン（¥3,500）を提供します。</p>
-                <p>2. 新規ユーザーには2ヶ月の無料トライアル期間が提供されます。トライアル期間中にキャンセルした場合、料金は発生しません。</p>
+                <p>
+                  1. 本サービスは、月額プラン（¥200/月）及び買い切りプラン（¥3,500）を提供します。
+                </p>
+                <p>
+                  2.
+                  新規ユーザーには2ヶ月の無料トライアル期間が提供されます。トライアル期間中にキャンセルした場合、料金は発生しません。
+                </p>
                 <p>3. 月額プランは、トライアル期間終了後、毎月自動的に課金されます。</p>
                 <p>4. 買い切りプランは、トライアル期間終了後、一括で課金されます。</p>
                 <p>5. 決済はStripeを通じて安全に処理されます。</p>
@@ -118,10 +144,14 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第7条（サービスの停止等）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>運営者は、以下のいずれかの事由があると判断した場合、ユーザーに事前に通知することなく本サービスの全部または一部の提供を停止または中断することができるものとします。</p>
+                <p>
+                  運営者は、以下のいずれかの事由があると判断した場合、ユーザーに事前に通知することなく本サービスの全部または一部の提供を停止または中断することができるものとします。
+                </p>
                 <ul className="list-disc pl-6 space-y-2">
                   <li>本サービスにかかるコンピュータシステムの保守点検または更新を行う場合</li>
-                  <li>地震、落雷、火災、停電または天災などの不可抗力により、本サービスの提供が困難となった場合</li>
+                  <li>
+                    地震、落雷、火災、停電または天災などの不可抗力により、本サービスの提供が困難となった場合
+                  </li>
                   <li>コンピュータまたは通信回線等が事故により停止した場合</li>
                   <li>その他、運営者が本サービスの提供が困難と判断した場合</li>
                 </ul>
@@ -132,9 +162,18 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第8条（免責事項）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>1. 運営者は、本サービスに事実上または法律上の瑕疵（安全性、信頼性、正確性、完全性、有効性、特定の目的への適合性、セキュリティなどに関する欠陥、エラーやバグ、権利侵害などを含みます。）がないことを保証するものではありません。</p>
-                <p>2. 運営者は、本サービスに起因してユーザーに生じたあらゆる損害について一切の責任を負いません。</p>
-                <p>3. 本サービスは「現状有姿」で提供され、明示または黙示を問わず、いかなる保証も伴わないものとします。</p>
+                <p>
+                  1.
+                  運営者は、本サービスに事実上または法律上の瑕疵（安全性、信頼性、正確性、完全性、有効性、特定の目的への適合性、セキュリティなどに関する欠陥、エラーやバグ、権利侵害などを含みます。）がないことを保証するものではありません。
+                </p>
+                <p>
+                  2.
+                  運営者は、本サービスに起因してユーザーに生じたあらゆる損害について一切の責任を負いません。
+                </p>
+                <p>
+                  3.
+                  本サービスは「現状有姿」で提供され、明示または黙示を問わず、いかなる保証も伴わないものとします。
+                </p>
               </div>
             </section>
 
@@ -142,9 +181,15 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
             <section>
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第9条（利用規約の変更）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
-                <p>1. 運営者は、必要と判断した場合には、ユーザーに通知することなくいつでも本規約を変更することができるものとします。</p>
+                <p>
+                  1.
+                  運営者は、必要と判断した場合には、ユーザーに通知することなくいつでも本規約を変更することができるものとします。
+                </p>
                 <p>2. 変更後の本規約は、本サービス上に表示した時点より効力を生じるものとします。</p>
-                <p>3. 本規約の変更後、本サービスの利用を開始した場合には、当該ユーザーは変更後の規約に同意したものとみなします。</p>
+                <p>
+                  3.
+                  本規約の変更後、本サービスの利用を開始した場合には、当該ユーザーは変更後の規約に同意したものとみなします。
+                </p>
               </div>
             </section>
 
@@ -153,7 +198,10 @@ export function TermsOfServicePage({ onBack }: TermsOfServicePageProps) {
               <h2 className="text-xl md:text-2xl text-gray-900 mb-4">第10条（準拠法・裁判管轄）</h2>
               <div className="space-y-3 text-sm md:text-base leading-relaxed">
                 <p>1. 本規約の解釈にあたっては、日本法を準拠法とします。</p>
-                <p>2. 本サービスに関して紛争が生じた場合には、運営者の本店所在地を管轄する裁判所を専属的合意管轄とします。</p>
+                <p>
+                  2.
+                  本サービスに関して紛争が生じた場合には、運営者の本店所在地を管轄する裁判所を専属的合意管轄とします。
+                </p>
               </div>
             </section>
 

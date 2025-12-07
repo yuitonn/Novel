@@ -27,14 +27,14 @@ mkdir -p public/images
 
 以下の画像ファイルを `/public/images/` に配置してください：
 
-| ファイル名 | 用途 | 推奨サイズ |
-|----------|------|----------|
-| `logo.png` | Novelロゴ | 400×120px |
-| `hero.png` | Hero背景画像 | 1920×1080px |
-| `projector.png` | Projectorスクリーンショット | 1200×800px |
-| `hobbit.png` | Hobbitスクリーンショット | 1200×800px |
-| `design.png` | Designスクリーンショット | 1200×800px |
-| `novel.png` | Novelスクリーンショット | 1200×800px |
+| ファイル名      | 用途                        | 推奨サイズ  |
+| --------------- | --------------------------- | ----------- |
+| `logo.png`      | Novelロゴ                   | 400×120px   |
+| `hero.png`      | Hero背景画像                | 1920×1080px |
+| `projector.png` | Projectorスクリーンショット | 1200×800px  |
+| `hobbit.png`    | Hobbitスクリーンショット    | 1200×800px  |
+| `design.png`    | Designスクリーンショット    | 1200×800px  |
+| `novel.png`     | Novelスクリーンショット     | 1200×800px  |
 
 ---
 
@@ -43,6 +43,7 @@ mkdir -p public/images
 ### 1. `/components/pages/LandingPage.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 import projectorScreenshot from 'figma:asset/f3c743711885645a2dff4db96f4211bad0eeb3cd.png';
@@ -53,6 +54,7 @@ import heroImage from 'figma:asset/b5705eb0bed76ddb29b1df64858959d852466086.png'
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 const projectorScreenshot = '/images/projector.png';
@@ -65,11 +67,13 @@ const heroImage = '/images/hero.png';
 ### 2. `/components/pages/AuthPage.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -77,11 +81,13 @@ const logoImage = '/images/logo.png';
 ### 3. `/components/pages/CheckoutPage.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -89,11 +95,13 @@ const logoImage = '/images/logo.png';
 ### 4. `/components/pages/FeaturePages.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -101,11 +109,13 @@ const logoImage = '/images/logo.png';
 ### 5. `/components/pages/PricingPage.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -113,11 +123,13 @@ const logoImage = '/images/logo.png';
 ### 6. `/components/pages/PrivacyPolicyPage.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -125,11 +137,13 @@ const logoImage = '/images/logo.png';
 ### 7. `/components/pages/TermsOfServicePage.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -137,11 +151,13 @@ const logoImage = '/images/logo.png';
 ### 8. `/components/layout/Sidebar.tsx`
 
 **変更前：**
+
 ```typescript
 import logoImage from 'figma:asset/e77a4d28621bddba443cbc4aadd37153c10f6acb.png';
 ```
 
 **変更後：**
+
 ```typescript
 const logoImage = '/images/logo.png';
 ```
@@ -182,6 +198,7 @@ http://localhost:3000 を開き、画像が表示されることを確認
 ### 画像が表示されない
 
 **原因1: ファイルパスが間違っている**
+
 ```typescript
 // ❌ 間違い
 const logoImage = 'images/logo.png';
@@ -192,6 +209,7 @@ const logoImage = '/images/logo.png';
 ```
 
 **原因2: ファイル名が違う**
+
 ```bash
 # 確認
 ls public/images/logo.png
@@ -201,6 +219,7 @@ ls public/images/logo.png
 ```
 
 **原因3: publicディレクトリがない**
+
 ```bash
 # プロジェクトルートに作成
 mkdir -p public/images
@@ -213,8 +232,8 @@ Next.jsでは `next/image` の使用が推奨されます：
 ```typescript
 import Image from 'next/image';
 
-<Image 
-  src="/images/logo.png" 
+<Image
+  src="/images/logo.png"
   alt="Novel Logo"
   width={200}
   height={60}
@@ -230,11 +249,11 @@ import Image from 'next/image';
 
 ### 推奨サイズ
 
-| 画像 | 推奨サイズ | 形式 |
-|-----|----------|------|
-| ロゴ | 400×120px | PNG（透過） |
-| Hero画像 | 1920×1080px | PNG/JPG |
-| スクリーンショット | 1200×800px | PNG/JPG |
+| 画像               | 推奨サイズ  | 形式        |
+| ------------------ | ----------- | ----------- |
+| ロゴ               | 400×120px   | PNG（透過） |
+| Hero画像           | 1920×1080px | PNG/JPG     |
+| スクリーンショット | 1200×800px  | PNG/JPG     |
 
 ### 圧縮ツール
 

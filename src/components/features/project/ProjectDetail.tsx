@@ -10,7 +10,13 @@ interface ProjectDetailProps {
   onDeleteProject: (id: string) => void;
 }
 
-export function ProjectDetail({ project, hobbits, novels, onUpdateProject, onDeleteProject }: ProjectDetailProps) {
+export function ProjectDetail({
+  project,
+  hobbits,
+  novels,
+  onUpdateProject,
+  onDeleteProject,
+}: ProjectDetailProps) {
   const [isEditingGoal, setIsEditingGoal] = useState(false);
   const [editedGoal, setEditedGoal] = useState('');
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -47,10 +53,10 @@ export function ProjectDetail({ project, hobbits, novels, onUpdateProject, onDel
   };
 
   // 統計情報の計算
-  const activeHobbits = hobbits.filter(h => h.status === 'active' || h.status === 'released');
-  const completedHobbits = hobbits.filter(h => h.status === 'completed');
-  const designQuadrantHobbits = activeHobbits.filter(h => h.quadrant === 'design');
-  const actionQuadrantHobbits = activeHobbits.filter(h => h.quadrant === 'action');
+  const activeHobbits = hobbits.filter((h) => h.status === 'active' || h.status === 'released');
+  const completedHobbits = hobbits.filter((h) => h.status === 'completed');
+  const designQuadrantHobbits = activeHobbits.filter((h) => h.quadrant === 'design');
+  const actionQuadrantHobbits = activeHobbits.filter((h) => h.quadrant === 'action');
 
   const formatDate = (timestamp: number) => {
     const date = new Date(timestamp);
@@ -132,7 +138,9 @@ export function ProjectDetail({ project, hobbits, novels, onUpdateProject, onDel
           <div className="grid grid-cols-2 gap-4 md:gap-6">
             {/* Active Hobbits */}
             <div className="p-4 md:p-6 bg-gradient-to-br from-blue-50 to-blue-50/50 rounded-2xl border border-blue-200/30">
-              <div className="text-xs md:text-sm text-blue-700 tracking-wide mb-2">進行中のHobbit</div>
+              <div className="text-xs md:text-sm text-blue-700 tracking-wide mb-2">
+                進行中のHobbit
+              </div>
               <div className="text-2xl md:text-3xl text-blue-900">{activeHobbits.length}</div>
               <div className="mt-2 md:mt-3 text-xs text-blue-600 space-y-1">
                 <div>Design: {designQuadrantHobbits.length}個</div>
@@ -142,16 +150,26 @@ export function ProjectDetail({ project, hobbits, novels, onUpdateProject, onDel
 
             {/* Completed Hobbits */}
             <div className="p-4 md:p-6 bg-gradient-to-br from-green-50 to-green-50/50 rounded-2xl border border-green-200/30">
-              <div className="text-xs md:text-sm text-green-700 tracking-wide mb-2">完了したHobbit</div>
+              <div className="text-xs md:text-sm text-green-700 tracking-wide mb-2">
+                完了したHobbit
+              </div>
               <div className="text-2xl md:text-3xl text-green-900">{completedHobbits.length}</div>
               <div className="mt-2 md:mt-3 text-xs text-green-600">
-                <div>達成率: {hobbits.length > 0 ? Math.round((completedHobbits.length / hobbits.length) * 100) : 0}%</div>
+                <div>
+                  達成率:{' '}
+                  {hobbits.length > 0
+                    ? Math.round((completedHobbits.length / hobbits.length) * 100)
+                    : 0}
+                  %
+                </div>
               </div>
             </div>
 
             {/* Total Novels */}
             <div className="p-4 md:p-6 bg-gradient-to-br from-yellow-50 to-yellow-50/50 rounded-2xl border border-yellow-200/30">
-              <div className="text-xs md:text-sm text-yellow-700 tracking-wide mb-2 italic">Novel記録数</div>
+              <div className="text-xs md:text-sm text-yellow-700 tracking-wide mb-2 italic">
+                Novel記録数
+              </div>
               <div className="text-2xl md:text-3xl text-yellow-900">{novels.length}</div>
               <div className="mt-2 md:mt-3 text-xs text-yellow-600">
                 <div>成長の記録</div>
@@ -162,7 +180,7 @@ export function ProjectDetail({ project, hobbits, novels, onUpdateProject, onDel
             <div className="p-4 md:p-6 bg-gradient-to-br from-pink-50 to-pink-50/50 rounded-2xl border border-pink-200/30">
               <div className="text-xs md:text-sm text-pink-700 tracking-wide mb-2">Design数</div>
               <div className="text-2xl md:text-3xl text-pink-900">
-                {hobbits.filter(h => h.hasDesign).length}
+                {hobbits.filter((h) => h.hasDesign).length}
               </div>
               <div className="mt-2 md:mt-3 text-xs text-pink-600">
                 <div>詳細設計済み</div>
@@ -184,8 +202,12 @@ export function ProjectDetail({ project, hobbits, novels, onUpdateProject, onDel
           {showDeleteConfirm && (
             <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
               <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl max-w-md w-full">
-                <h3 className="text-xl text-gray-900 tracking-wide mb-4">プロジェクトを削除しますか？</h3>
-                <p className="text-sm text-gray-600 mb-6">この操作は取り消せません。プロジェクトに紐づくすべてのHobbit、Design、Novelも削除されます。</p>
+                <h3 className="text-xl text-gray-900 tracking-wide mb-4">
+                  プロジェクトを削除しますか？
+                </h3>
+                <p className="text-sm text-gray-600 mb-6">
+                  この操作は取り消せません。プロジェクトに紐づくすべてのHobbit、Design、Novelも削除されます。
+                </p>
                 <div className="flex justify-end gap-3">
                   <button
                     onClick={() => setShowDeleteConfirm(false)}
