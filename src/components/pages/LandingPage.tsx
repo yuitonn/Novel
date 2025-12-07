@@ -94,7 +94,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
     <div className="min-h-screen bg-white">
       
       {/* Hero Section */}
-      <section className="relative bg-purple-600 overflow-hidden">
+      <section className="relative bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 overflow-hidden">
         {/* Curved bottom */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-white" style={{
           clipPath: 'ellipse(75% 100% at 50% 100%)'
@@ -104,8 +104,8 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
         <div className="absolute right-0 top-0 bottom-0 w-[60%] hidden lg:block pointer-events-none z-0">
           <div className="relative h-full flex items-start justify-end pr-8 pt-40">
             <div className="relative w-full max-w-3xl">
-              <div className="absolute -inset-8 bg-white/10 rounded-[4rem] blur-3xl"></div>
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white/30 backdrop-blur-sm opacity-85">
+              <div className="absolute -inset-8 bg-purple-200/30 rounded-[4rem] blur-3xl"></div>
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-purple-200/40 backdrop-blur-sm opacity-85">
                 <img 
                   src={heroImage} 
                   alt="Novel App Interface" 
@@ -127,7 +127,7 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
             </div>
             <button
               onClick={onLogin}
-              className="bg-white/10 backdrop-blur-sm text-white px-4 md:px-8 py-2 md:py-4 rounded-full text-sm md:text-xl border-2 border-white/20 hover:bg-white/20 transition-all tracking-wide"
+              className="bg-white/80 backdrop-blur-sm text-purple-600 px-4 md:px-8 py-2 md:py-4 rounded-full text-sm md:text-xl border-2 border-purple-200 hover:bg-white transition-all tracking-wide shadow-sm hover:shadow-md"
             >
               ログイン
             </button>
@@ -137,15 +137,18 @@ export function LandingPage({ onGetStarted, onLogin, onViewFeature, onViewTerms,
             <div>
               {/* Left: Text Content */}
               <div>
-                <h1 className="text-3xl md:text-6xl text-white mb-6 md:mb-12 leading-[1.2] md:leading-[1.2] tracking-tight max-w-5xl">
-                  未知への恐怖を、<br />既知の安心に。
+                <h1 className="text-4xl text-gray-900 mb-1 leading-[1.2] tracking-tight max-w-5xl">
+                  未知への恐怖を、
                 </h1>
-                <p className="text-base md:text-2xl text-purple-100 mb-8 md:mb-12 max-w-3xl leading-relaxed tracking-wide">
+                <h1 className="text-5xl text-gray-900 mb-6 leading-[1.2] tracking-tight max-w-5xl">
+                  既知の安心に。
+                </h1>
+                <p className="textxl text-gray-700 mb-12 max-w-3xl leading-relaxed tracking-wide">
                   学生やフリーランスのための<br className="md:hidden" />新時代の<br className="hidden md:inline" />タスク管理アプリ
                 </p>
                 <button
                   onClick={onGetStarted}
-                  className="bg-white text-purple-600 px-8 md:px-16 py-3 md:py-6 rounded-full text-base md:text-xl hover:shadow-2xl transition-all hover:scale-105 inline-flex items-center gap-2 md:gap-3 tracking-wide"
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 md:px-16 py-3 md:py-6 rounded-full text-base md:text-xl hover:shadow-2xl transition-all hover:scale-105 inline-flex items-center gap-2 md:gap-3 tracking-wide shadow-lg"
                 >
                   今すぐはじめる
                   <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
