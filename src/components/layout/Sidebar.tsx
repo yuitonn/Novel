@@ -26,17 +26,29 @@ interface SidebarProps {
   onNavigate: (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => void;
 }
 
-export function Sidebar({
+interface SidebarContentProps {
+  projects: Project[];
+  selectedProjectId: string | null;
+  selectedProject: Project | undefined;
+  isDropdownOpen: boolean;
+  setIsDropdownOpen: (open: boolean) => void;
+  currentView: 'project' | 'hobbit' | 'design' | 'novel' | 'settings';
+  dropdownRef: React.RefObject<HTMLDivElement | null>;
+  handleSelectProject: (projectId: string) => void;
+  handleNavigate: (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => void;
+}
+
+const SidebarContent: React.FC<SidebarContentProps> = ({
   projects,
   selectedProjectId,
-  onSelectProject,
+  selectedProject,
+  isDropdownOpen,
+  setIsDropdownOpen,
   currentView,
-  onNavigate,
-}: SidebarProps) {
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
+  dropdownRef,
+  handleSelectProject,
+  handleNavigate,
+}) => {
   const menuItems = [
     { id: 'project' as const, label: 'Projector', color: 'from-blue-100 to-blue-50' },
     { id: 'hobbit' as const, label: 'Hobbit', color: 'from-purple-100 to-purple-50' },
@@ -44,32 +56,7 @@ export function Sidebar({
     { id: 'novel' as const, label: 'Novel', color: 'from-yellow-100 to-yellow-50', italic: true },
   ];
 
-  const selectedProject = projects.find((p) => p.id === selectedProjectId);
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const handleSelectProject = (projectId: string) => {
-    onSelectProject(projectId);
-    setIsDropdownOpen(false);
-    setIsMobileOpen(false);
-  };
-
-  const handleNavigate = (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => {
-    onNavigate(view);
-    setIsMobileOpen(false);
-  };
-
-  const SidebarContent = () => (
+  return (
     <>
       {/* Logo / Brand */}
       <div className="mb-6 flex-shrink-0">
@@ -162,6 +149,55 @@ export function Sidebar({
       </div>
     </>
   );
+};
+
+export function Sidebar({
+  projects,
+  selectedProjectId,
+  onSelectProject,
+  currentView,
+  onNavigate,
+}: SidebarProps) {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const selectedProject = projects.find((p) => p.id === selectedProjectId);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleSelectProject = (projectId: string) => {
+    onSelectProject(projectId);
+    setIsDropdownOpen(false);
+    setIsMobileOpen(false);
+  };
+
+  const handleNavigate = (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => {
+    onNavigate(view);
+    setIsMobileOpen(false);
+  };
+
+  const sidebarContentProps = {
+    projects,
+    selectedProjectId,
+    selectedProject,
+    isDropdownOpen,
+    setIsDropdownOpen,
+    currentView,
+    dropdownRef,
+    handleSelectProject,
+    handleNavigate,
+  };
 
   return (
     <>
@@ -175,7 +211,7 @@ export function Sidebar({
 
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex w-72 bg-white/80 backdrop-blur-sm flex-col m-8 px-6 py-6 rounded-3xl shadow-xl border border-white/60 overflow-hidden relative z-10">
-        <SidebarContent />
+        <SidebarContent {...sidebarContentProps} />
       </aside>
 
       {/* Mobile Drawer */}
@@ -205,7 +241,7 @@ export function Sidebar({
 
               {/* Content */}
               <div className="px-6 py-4 overflow-y-auto flex-1">
-                <SidebarContent />
+                <SidebarContent {...sidebarContentProps} />
               </div>
             </div>
           </div>

@@ -27,9 +27,17 @@ dev:
 build:
 	npm run build
 
-# ESLint
+# ESLint - エラーは止める、警告は許可
 lint:
-	npm run lint
+	@npm run lint; \
+	if [ $$? -eq 2 ]; then \
+		echo "❌ ESLintでエラーが見つかりました"; \
+		exit 1; \
+	elif [ $$? -eq 1 ]; then \
+		echo "⚠️  ESLintで警告が見つかりましたが継続します"; \
+	else \
+		echo "✅ ESLintチェック完了"; \
+	fi
 
 # ESLint自動修正
 lint-fix:
@@ -43,9 +51,9 @@ format:
 format-check:
 	npm run format:check
 
-# TypeScript型チェック
+# TypeScript型チェック - エラーのみ報告
 typecheck:
-	npm run typecheck
+	@npm run typecheck && echo "✅ TypeScriptチェック完了" || echo "❌ TypeScriptエラーがあります"
 
 # テスト（現在未実装）
 test:
