@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, Circle, Sparkles } from 'lucide-react';
 import { NovelLabelModal } from '../novel/NovelLabelModal';
 import type { Design, Hobbit, Novel } from '../../../types';

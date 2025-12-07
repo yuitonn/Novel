@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 
 interface PayPayCheckoutPageProps {

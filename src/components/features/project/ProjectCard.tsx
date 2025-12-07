@@ -1,5 +1,5 @@
+import React, { useState, useRef, useEffect } from 'react';
 import { ArrowRight, MoreVertical, Pencil, Trash2 } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
 import type { Project } from '../../../types';
 
 interface ProjectCardProps {

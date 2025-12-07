@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Plus, ArrowRight, CheckCircle, PenTool } from 'lucide-react';
 import { DesignForm } from './DesignForm';
 import { DesignCard } from './DesignCard';
 import { DeleteConfirmModal } from '../../common/DeleteConfirmModal';
 import { ConfirmModal } from '../../common/ConfirmModal';
-import type { Hobbit, Design } from '../../../types';
+import type { Hobbit, Design, Novel } from '../../../types';
 
 interface DesignViewProps {
   hobbitId: string;
@@ -25,6 +25,7 @@ export function DesignView({
   onUpdateDesign,
   onDeleteDesign,
   onUpdateHobbit,
+  onCreateNovel,
 }: DesignViewProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);

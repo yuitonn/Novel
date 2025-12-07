@@ -1,5 +1,5 @@
-import { CheckCircle2, Circle, MoreVertical, Pencil, Trash2, MoveRight } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { CheckCircle2, Circle, MoreVertical, Trash2, MoveRight } from 'lucide-react';
 import type { Hobbit, QuadrantType } from '../../../types';
 import { QUADRANTS } from '../../../constants/quadrants';
 

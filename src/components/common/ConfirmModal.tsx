@@ -1,3 +1,4 @@
+import React from 'react';
 import { X, LucideIcon } from 'lucide-react';
 
 interface ConfirmModalProps {

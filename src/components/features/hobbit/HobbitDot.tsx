@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Eye, Trash2, Sparkles } from 'lucide-react';
 import { NovelLabelModal } from '../novel/NovelLabelModal';

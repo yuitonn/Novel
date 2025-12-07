@@ -1,3 +1,4 @@
+import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 // 画像パスを定数として定義（ローカル開発用）

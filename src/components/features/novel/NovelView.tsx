@@ -1,5 +1,5 @@
+import React, { useState } from 'react';
 import { BookOpen, Calendar, Tag, Sparkles, ChevronRight, Trash2 } from 'lucide-react';
-import { useState } from 'react';
 import type { Hobbit, Design, Novel } from '../../../types';
 
 interface NovelViewProps {

@@ -1,3 +1,4 @@
+import React from 'react';
 import { PenTool } from 'lucide-react';
 import type { Hobbit } from '../../../types';
 

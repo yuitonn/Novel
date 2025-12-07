@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState } from 'react';
 import { LandingPage } from './components/pages/LandingPage';
 import { AuthPage } from './components/pages/AuthPage';

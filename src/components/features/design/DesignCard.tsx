@@ -1,3 +1,4 @@
+import React from 'react';
 import { Trash2, FileText } from 'lucide-react';
 import type { Design } from '../../../types';
 

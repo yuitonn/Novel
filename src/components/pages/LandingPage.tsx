@@ -1,5 +1,5 @@
+import React, { useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
-import { useState } from 'react';
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = '/images/logo.png';

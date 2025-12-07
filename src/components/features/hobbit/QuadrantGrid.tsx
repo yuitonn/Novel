@@ -1,3 +1,4 @@
+import React from 'react';
 import { Plus } from 'lucide-react';
 import { HobbitCard } from './HobbitCard';
 import type { Hobbit } from '../../../types';

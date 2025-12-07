@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Check, CreditCard, Smartphone, ArrowRight, Sparkles, Zap, Crown } from 'lucide-react';
 
 // 画像パスを定数として定義（ローカル開発用）

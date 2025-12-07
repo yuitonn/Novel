@@ -1,4 +1,5 @@
-import { Home, Target, Lightbulb, BookOpen, Settings, LogOut, Menu, X, ChevronRight } from 'lucide-react';
+import React from 'react';
+import { Home, Target, Lightbulb, BookOpen, Settings, LogOut, Menu, X, ChevronRight, ChevronDown, User } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import type { Project } from '../../types';
 

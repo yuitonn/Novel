@@ -1,3 +1,4 @@
+import React from 'react';
 import { Plus, Projector, ListChecks, PenTool, Sparkles, Settings } from 'lucide-react';
 import type { Project, Hobbit } from '../../types';
 

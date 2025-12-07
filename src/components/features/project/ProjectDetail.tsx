@@ -1,5 +1,5 @@
+import React, { useState } from 'react';
 import { Folder, Calendar, Edit2, TrendingUp, Trash2 } from 'lucide-react';
-import { useState } from 'react';
 import type { Project, Hobbit, Novel } from '../../../types';
 
 interface ProjectDetailProps {

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUp, ArrowRight } from 'lucide-react';
 import type { Hobbit, QuadrantType, Novel } from '../../../types';
 import { HobbitDot } from './HobbitDot';

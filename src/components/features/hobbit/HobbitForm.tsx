@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { X, Plus, Trash2 } from 'lucide-react';
 import { QUADRANTS } from '../../../constants/quadrants';
 import type { QuadrantType } from '../../../types';
@@ -132,7 +132,7 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
           <div className="mb-8">
             <label className="block text-sm text-gray-700 mb-4 tracking-wide">象限</label>
             <div className="grid grid-cols-2 gap-4">
-              {Object.values(QUADRANTS).map((q) => (
+              {Object.values(QUADRANTS).map((q: any) => (
                 <button
                   key={q.id}
                   type="button"
@@ -144,7 +144,6 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
                   style={{
                     backgroundColor: quadrant === q.id ? q.bgColor : 'white',
                     borderColor: q.borderColor,
-                    color: q.textColor,
                   }}
                 >
                   <span className="text-base tracking-wide">{q.label}</span>

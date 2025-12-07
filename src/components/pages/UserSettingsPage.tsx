@@ -1,3 +1,4 @@
+import React from 'react';
 import { useState } from 'react';
 import { User, Mail, Lock, LogOut, Trash2, Save, X, CreditCard } from 'lucide-react';
 
