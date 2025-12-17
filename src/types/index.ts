@@ -1,5 +1,11 @@
-export type QuadrantType = 'design' | 'action' | 'hold_delete' | 'leave_action';
-export type NovelLabelType = '学んだ' | '挑戦' | 'リトライ' | '分析' | '達成' | '感謝';
+export type QuadrantType = "design" | "action" | "hold_delete" | "leave_action";
+export type NovelLabelType =
+  | "学んだ"
+  | "挑戦"
+  | "リトライ"
+  | "分析"
+  | "達成"
+  | "感謝";
 
 export interface Project {
   id: string;
@@ -18,7 +24,7 @@ export interface Hobbit {
   hasDesign: boolean;
   isLeft: boolean;
   leftToNote?: string;
-  status: 'active' | 'completed' | 'deleted' | 'released'; // 'released'はLeave or Actionの第1段階完了
+  status: "active" | "completed" | "deleted" | "released"; // 'released'はLeave or Actionの第1段階完了
   position?: { x: number; y: number };
   checkItems?: HobbitCheckItem[]; // Hold or deleteとLeave or Action用のシンプルなチェックリスト
   createdAt: number;

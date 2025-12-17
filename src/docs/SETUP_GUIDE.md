@@ -95,35 +95,30 @@ touch convex/auth.config.ts
 
 ```typescript
 // convex/schema.ts
-import { defineSchema, defineTable } from 'convex/server';
-import { v } from 'convex/values';
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
 
 export default defineSchema({
   users: defineTable({
     email: v.string(),
     name: v.string(),
-    subscriptionType: v.union(
-      v.literal('trial'),
-      v.literal('monthly'),
-      v.literal('lifetime'),
-      v.literal('none')
-    ),
-    subscriptionStatus: v.union(v.literal('active'), v.literal('canceled'), v.literal('expired')),
+    subscriptionType: v.union(v.literal("trial"), v.literal("monthly"), v.literal("lifetime"), v.literal("none")),
+    subscriptionStatus: v.union(v.literal("active"), v.literal("canceled"), v.literal("expired")),
     trialEndsAt: v.optional(v.number()),
     subscriptionEndsAt: v.optional(v.number()),
     stripeCustomerId: v.optional(v.string()),
     stripeSubscriptionId: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index('by_email', ['email']),
+  }).index("by_email", ["email"]),
 
   projects: defineTable({
-    userId: v.id('users'),
+    userId: v.id("users"),
     name: v.string(),
     description: v.optional(v.string()),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index('by_user', ['userId']),
+  }).index("by_user", ["userId"]),
 
   // 他のテーブルも同様に定義...
 });
@@ -138,8 +133,8 @@ npm install @convex-dev/auth @auth/core
 
 ```typescript
 // convex/auth.config.ts
-import { Password } from '@convex-dev/auth/providers/Password';
-import { defineAuth } from '@convex-dev/auth/server';
+import { Password } from "@convex-dev/auth/providers/Password";
+import { defineAuth } from "@convex-dev/auth/server";
 
 export default defineAuth({
   providers: [
@@ -297,7 +292,7 @@ touch emails/welcome.tsx
 
 ```tsx
 // emails/welcome.tsx
-import { Html, Text, Button } from '@react-email/components';
+import { Html, Text, Button } from "@react-email/components";
 
 export default function WelcomeEmail({ name }: { name: string }) {
   return (
@@ -314,21 +309,21 @@ export default function WelcomeEmail({ name }: { name: string }) {
 
 ```typescript
 // lib/email.ts
-import { Resend } from 'resend';
-import WelcomeEmail from '@/emails/welcome';
+import { Resend } from "resend";
+import WelcomeEmail from "@/emails/welcome";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function sendWelcomeEmail(to: string, name: string) {
   const { data, error } = await resend.emails.send({
-    from: 'Novel <noreply@resend.dev>', // 独自ドメイン設定後は変更
+    from: "Novel <noreply@resend.dev>", // 独自ドメイン設定後は変更
     to: [to],
-    subject: 'Novelへようこそ🎉',
+    subject: "Novelへようこそ🎉",
     react: WelcomeEmail({ name }),
   });
 
   if (error) {
-    console.error('Failed to send email:', error);
+    console.error("Failed to send email:", error);
     return { success: false, error };
   }
 

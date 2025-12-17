@@ -1,6 +1,6 @@
-import React from 'react';
-import { PenTool } from 'lucide-react';
-import type { Hobbit } from '../../../types';
+import React from "react";
+import { PenTool } from "lucide-react";
+import type { Hobbit } from "../../../types";
 
 interface DesignListViewProps {
   projectId: string;
@@ -8,25 +8,35 @@ interface DesignListViewProps {
   onSelectHobbit: (hobbitId: string) => void;
 }
 
-export function DesignListView({ projectId, hobbits, onSelectHobbit }: DesignListViewProps) {
+export function DesignListView({
+  projectId,
+  hobbits,
+  onSelectHobbit,
+}: DesignListViewProps) {
   // Design象限のHobbitのみ表示
-  const designHobbits = hobbits.filter((h) => h.projectId === projectId && h.quadrant === 'design');
+  const designHobbits = hobbits.filter(
+    (h) => h.projectId === projectId && h.quadrant === "design"
+  );
 
   return (
-    <div className="max-w-5xl mx-auto p-12">
+    <div className="mx-auto max-w-5xl p-12">
       <div className="mb-12 text-center">
-        <div className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-pink-100 to-pink-50 rounded-full shadow-lg border border-pink-200/50 mb-4">
-          <PenTool className="w-6 h-6 text-pink-600" />
+        <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-pink-200/50 bg-gradient-to-r from-pink-100 to-pink-50 px-8 py-4 shadow-lg">
+          <PenTool className="h-6 w-6 text-pink-600" />
           <h2 className="text-pink-900">設計中のHobbit</h2>
         </div>
-        <p className="text-gray-600 tracking-wide">タスクを分解・設計して実行可能にしましょう</p>
+        <p className="tracking-wide text-gray-600">
+          タスクを分解・設計して実行可能にしましょう
+        </p>
       </div>
 
       {designHobbits.length === 0 ? (
-        <div className="text-center py-32 bg-gradient-to-br from-pink-50 to-white border-2 border-dashed border-pink-300 rounded-3xl">
-          <PenTool className="w-16 h-16 text-pink-400 mx-auto mb-4" />
-          <p className="text-gray-500 mb-2 tracking-wide">まだ設計中のHobbitがありません</p>
-          <p className="text-sm text-gray-400 tracking-wide">
+        <div className="rounded-3xl border-2 border-dashed border-pink-300 bg-gradient-to-br from-pink-50 to-white py-32 text-center">
+          <PenTool className="mx-auto mb-4 h-16 w-16 text-pink-400" />
+          <p className="mb-2 tracking-wide text-gray-500">
+            まだ設計中のHobbitがありません
+          </p>
+          <p className="text-sm tracking-wide text-gray-400">
             Hobbitマトリクスから設計を開始しましょう
           </p>
         </div>
@@ -36,17 +46,17 @@ export function DesignListView({ projectId, hobbits, onSelectHobbit }: DesignLis
             <button
               key={hobbit.id}
               onClick={() => onSelectHobbit(hobbit.id)}
-              className="w-full bg-white/95 backdrop-blur-sm rounded-3xl shadow-lg border border-white/60 overflow-hidden hover:shadow-xl transition-all duration-300 hover:scale-[1.01] text-left"
+              className="w-full overflow-hidden rounded-3xl border border-white/60 bg-white/95 text-left shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-[1.01] hover:shadow-xl"
             >
-              <div className="p-6 bg-gradient-to-r from-pink-50 to-pink-100/50 border-b border-pink-200/50">
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="text-gray-900 flex-1">{hobbit.title}</h3>
-                  <div className="px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 text-pink-700 border border-pink-200">
+              <div className="border-b border-pink-200/50 bg-gradient-to-r from-pink-50 to-pink-100/50 p-6">
+                <div className="mb-2 flex items-start justify-between">
+                  <h3 className="flex-1 text-gray-900">{hobbit.title}</h3>
+                  <div className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 text-sm tracking-wide text-pink-700 shadow-sm">
                     Design
                   </div>
                 </div>
                 {hobbit.description && (
-                  <p className="text-pink-700 leading-relaxed tracking-wide">
+                  <p className="leading-relaxed tracking-wide text-pink-700">
                     {hobbit.description}
                   </p>
                 )}

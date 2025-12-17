@@ -122,8 +122,8 @@
 
 ```typescript
 type Project = {
-  _id: Id<'projects'>;
-  userId: Id<'users'>;
+  _id: Id<"projects">;
+  userId: Id<"users">;
   name: string;
   description?: string;
   createdAt: number;
@@ -155,16 +155,16 @@ type Project = {
 
 ```typescript
 type Hobbit = {
-  _id: Id<'hobbits'>;
-  projectId: Id<'projects'>;
-  userId: Id<'users'>;
+  _id: Id<"hobbits">;
+  projectId: Id<"projects">;
+  userId: Id<"users">;
   title: string;
   description?: string;
-  quadrant: 'design' | 'action' | 'hold' | 'leave';
+  quadrant: "design" | "action" | "hold" | "leave";
   position: { x: number; y: number };
   completed: boolean;
   completedAt?: number;
-  novelId?: Id<'novels'>; // 完了時に紐づくNovel
+  novelId?: Id<"novels">; // 完了時に紐づくNovel
   createdAt: number;
   updatedAt: number;
 };
@@ -192,9 +192,9 @@ type Hobbit = {
 
 ```typescript
 type Design = {
-  _id: Id<'designs'>;
-  projectId: Id<'projects'>;
-  userId: Id<'users'>;
+  _id: Id<"designs">;
+  projectId: Id<"projects">;
+  userId: Id<"users">;
   title: string;
   description?: string;
   principles: {
@@ -233,17 +233,17 @@ type Design = {
 
 ```typescript
 type Novel = {
-  _id: Id<'novels'>;
-  projectId: Id<'projects'>;
-  userId: Id<'users'>;
-  hobbitId: Id<'hobbits'>;
+  _id: Id<"novels">;
+  projectId: Id<"projects">;
+  userId: Id<"users">;
+  hobbitId: Id<"hobbits">;
   content: string;
   labels: NovelLabel[];
   createdAt: number;
   updatedAt: number;
 };
 
-type NovelLabel = 'achievement' | 'insight' | 'analysis' | 'gratitude' | 'improvement' | 'record';
+type NovelLabel = "achievement" | "insight" | "analysis" | "gratitude" | "improvement" | "record";
 ```
 
 ### 6. 課金・サブスクリプション
@@ -277,11 +277,11 @@ type NovelLabel = 'achievement' | 'insight' | 'analysis' | 'gratitude' | 'improv
 
 ```typescript
 type User = {
-  _id: Id<'users'>;
+  _id: Id<"users">;
   email: string;
   name: string;
-  subscriptionType: 'trial' | 'monthly' | 'lifetime' | 'none';
-  subscriptionStatus: 'active' | 'canceled' | 'expired';
+  subscriptionType: "trial" | "monthly" | "lifetime" | "none";
+  subscriptionStatus: "active" | "canceled" | "expired";
   trialEndsAt?: number;
   subscriptionEndsAt?: number;
   stripeCustomerId?: string;

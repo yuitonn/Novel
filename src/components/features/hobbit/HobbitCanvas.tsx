@@ -1,37 +1,37 @@
-import React, { useRef, useState } from 'react';
-import { ArrowUp, ArrowRight } from 'lucide-react';
-import type { Hobbit, QuadrantType, Novel } from '../../../types';
-import { HobbitDot } from './HobbitDot';
-import { HobbitForm } from './HobbitForm';
+import React, { useRef, useState } from "react";
+import { ArrowUp, ArrowRight } from "lucide-react";
+import type { Hobbit, QuadrantType, Novel } from "../../../types";
+import { HobbitDot } from "./HobbitDot";
+import { HobbitForm } from "./HobbitForm";
 
 const QUADRANTS = {
   design: {
-    id: 'design' as QuadrantType,
-    label: 'Design',
-    bgColor: '#FCE4EC',
-    borderColor: '#F8BBD0',
-    textColor: '#C2185B',
+    id: "design" as QuadrantType,
+    label: "Design",
+    bgColor: "#FCE4EC",
+    borderColor: "#F8BBD0",
+    textColor: "#C2185B",
   },
   action: {
-    id: 'action' as QuadrantType,
-    label: 'Action',
-    bgColor: '#E3F2FD',
-    borderColor: '#90CAF9',
-    textColor: '#1976D2',
+    id: "action" as QuadrantType,
+    label: "Action",
+    bgColor: "#E3F2FD",
+    borderColor: "#90CAF9",
+    textColor: "#1976D2",
   },
   hold_delete: {
-    id: 'hold_delete' as QuadrantType,
-    label: 'Hold or delete',
-    bgColor: '#F3E5F5',
-    borderColor: '#CE93D8',
-    textColor: '#7B1FA2',
+    id: "hold_delete" as QuadrantType,
+    label: "Hold or delete",
+    bgColor: "#F3E5F5",
+    borderColor: "#CE93D8",
+    textColor: "#7B1FA2",
   },
   leave_action: {
-    id: 'leave_action' as QuadrantType,
-    label: 'Leave or Action',
-    bgColor: '#FFF9C4',
-    borderColor: '#FFF59D',
-    textColor: '#F57C00',
+    id: "leave_action" as QuadrantType,
+    label: "Leave or Action",
+    bgColor: "#FFF9C4",
+    borderColor: "#FFF59D",
+    textColor: "#F57C00",
   },
 };
 
@@ -39,7 +39,10 @@ interface HobbitCanvasProps {
   projectId: string;
   hobbits: Hobbit[];
   onSelectHobbit: (hobbitId: string) => void;
-  onCreateHobbit: (hobbit: Hobbit, designData?: Array<{ title: string; items: string[] }>) => void;
+  onCreateHobbit: (
+    hobbit: Hobbit,
+    designData?: Array<{ title: string; items: string[] }>
+  ) => void;
   onUpdateHobbit: (id: string, updates: Partial<Hobbit>) => void;
   onDeleteHobbit: (id: string) => void;
   onCreateNovel: (novel: Novel) => void;
@@ -56,8 +59,12 @@ export function HobbitCanvas({
 }: HobbitCanvasProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [showForm, setShowForm] = useState(false);
-  const [selectedQuadrant, setSelectedQuadrant] = useState<QuadrantType>('design');
-  const [clickPosition, setClickPosition] = useState<{ x: number; y: number } | null>(null);
+  const [selectedQuadrant, setSelectedQuadrant] =
+    useState<QuadrantType>("design");
+  const [clickPosition, setClickPosition] = useState<{
+    x: number;
+    y: number;
+  } | null>(null);
   const [isDraggingHobbit, setIsDraggingHobbit] = useState(false);
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -69,9 +76,9 @@ export function HobbitCanvas({
     // HobbitDotやツールチップ、ボタンからのイベントは無視
     const target = e.target as HTMLElement;
     if (
-      target.closest('.hobbit-dot') ||
-      target.closest('.hobbit-tooltip') ||
-      target.closest('button')
+      target.closest(".hobbit-dot") ||
+      target.closest(".hobbit-tooltip") ||
+      target.closest("button")
     ) {
       return;
     }
@@ -80,12 +87,12 @@ export function HobbitCanvas({
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
 
-    let quadrant: QuadrantType = 'design';
+    let quadrant: QuadrantType = "design";
 
-    if (x < 50 && y < 50) quadrant = 'design';
-    else if (x >= 50 && y < 50) quadrant = 'action';
-    else if (x < 50 && y >= 50) quadrant = 'hold_delete';
-    else quadrant = 'leave_action';
+    if (x < 50 && y < 50) quadrant = "design";
+    else if (x >= 50 && y < 50) quadrant = "action";
+    else if (x < 50 && y >= 50) quadrant = "hold_delete";
+    else quadrant = "leave_action";
 
     setSelectedQuadrant(quadrant);
     setClickPosition({ x, y });
@@ -113,9 +120,9 @@ export function HobbitCanvas({
       description: data.description,
       quadrant: data.quadrant,
       position: clickPosition || undefined,
-      hasDesign: data.quadrant === 'action',
+      hasDesign: data.quadrant === "action",
       isLeft: false,
-      status: 'active',
+      status: "active",
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
@@ -135,13 +142,13 @@ export function HobbitCanvas({
     let baseX = 0,
       baseY = 0;
 
-    if (quadrant === 'design') {
+    if (quadrant === "design") {
       baseX = 25;
       baseY = 25;
-    } else if (quadrant === 'action') {
+    } else if (quadrant === "action") {
       baseX = 75;
       baseY = 25;
-    } else if (quadrant === 'hold_delete') {
+    } else if (quadrant === "hold_delete") {
       baseX = 25;
       baseY = 75;
     } else {
@@ -150,137 +157,145 @@ export function HobbitCanvas({
     }
 
     const offset =
-      (index - Math.floor(hobbits.filter((h) => h.quadrant === quadrant).length / 2)) * 8;
+      (index -
+        Math.floor(hobbits.filter((h) => h.quadrant === quadrant).length / 2)) *
+      8;
     return { x: baseX + offset, y: baseY + (index % 2 === 0 ? 5 : -5) };
   };
 
   return (
     <div className="p-4 md:p-14 md:pl-20">
-      <div className="max-w-6xl mx-auto">
+      <div className="mx-auto max-w-6xl">
         <div className="relative overflow-visible" style={{ zIndex: 1 }}>
           {/* Vertical Axis - Important (left side) - Hide on mobile */}
-          <div className="hidden md:flex absolute -left-16 top-1/2 -translate-y-1/2 flex-col items-center gap-3">
-            <ArrowUp className="w-6 h-6 text-orange-500" />
+          <div className="absolute -left-16 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex">
+            <ArrowUp className="h-6 w-6 text-orange-500" />
             <div
-              className="px-4 py-2 bg-gradient-to-r from-orange-100 to-orange-50 rounded-full text-orange-600 shadow-md border border-orange-200/50 [writing-mode:vertical-rl]"
-              style={{ transform: 'rotate(180deg)' }}
+              className="rounded-full border border-orange-200/50 bg-gradient-to-r from-orange-100 to-orange-50 px-4 py-2 text-orange-600 shadow-md [writing-mode:vertical-rl]"
+              style={{ transform: "rotate(180deg)" }}
             >
               <span className="text-sm tracking-wide">important</span>
             </div>
           </div>
 
           {/* Horizontal Axis - Do quickly (top) - Hide on mobile */}
-          <div className="hidden md:flex absolute -top-16 left-1/2 -translate-x-1/2 items-center gap-3">
-            <div className="px-4 py-2 bg-gradient-to-r from-orange-100 to-orange-50 rounded-full text-orange-600 shadow-md border border-orange-200/50">
+          <div className="absolute -top-16 left-1/2 hidden -translate-x-1/2 items-center gap-3 md:flex">
+            <div className="rounded-full border border-orange-200/50 bg-gradient-to-r from-orange-100 to-orange-50 px-4 py-2 text-orange-600 shadow-md">
               <span className="text-sm tracking-wide">do quickly</span>
             </div>
-            <ArrowRight className="w-6 h-6 text-orange-500" />
+            <ArrowRight className="h-6 w-6 text-orange-500" />
           </div>
 
           {/* Mobile Axes Labels */}
-          <div className="md:hidden mb-4 flex justify-between items-center px-2">
+          <div className="mb-4 flex items-center justify-between px-2 md:hidden">
             <div className="flex items-center gap-2">
-              <ArrowUp className="w-4 h-4 text-orange-500" />
+              <ArrowUp className="h-4 w-4 text-orange-500" />
               <span className="text-xs text-orange-600">重要度</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-xs text-orange-600">緊急度</span>
-              <ArrowRight className="w-4 h-4 text-orange-500" />
+              <ArrowRight className="h-4 w-4 text-orange-500" />
             </div>
           </div>
 
           {/* Canvas */}
           <div
-            className="bg-white/90 backdrop-blur-sm rounded-2xl md:rounded-3xl shadow-xl border border-white/60"
-            style={{ minHeight: '500px', overflow: 'visible' }}
+            className="rounded-2xl border border-white/60 bg-white/90 shadow-xl backdrop-blur-sm md:rounded-3xl"
+            style={{ minHeight: "500px", overflow: "visible" }}
           >
             <div
               ref={canvasRef}
               onClick={handleCanvasClick}
-              className="relative grid grid-cols-2 grid-rows-2 w-full h-[500px] md:h-[700px] cursor-crosshair"
-              style={{ overflow: 'visible' }}
+              className="relative grid h-[500px] w-full cursor-crosshair grid-cols-2 grid-rows-2 md:h-[700px]"
+              style={{ overflow: "visible" }}
             >
               {/* Design */}
               <div
-                className="border-r border-b p-3 md:p-10 quadrant-bg relative"
+                className="quadrant-bg relative border-b border-r p-3 md:p-10"
                 style={{
                   backgroundColor: QUADRANTS.design.bgColor,
-                  borderColor: '#e5e7eb',
-                  borderStyle: 'dashed',
+                  borderColor: "#e5e7eb",
+                  borderStyle: "dashed",
                 }}
               >
                 <div
-                  className="inline-block px-3 py-1.5 md:px-6 md:py-3 rounded-full shadow-md bg-white/90 backdrop-blur-sm select-none"
+                  className="inline-block select-none rounded-full bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
                   style={{
                     borderColor: QUADRANTS.design.borderColor,
                     color: QUADRANTS.design.textColor,
-                    transform: 'rotate(-1deg)',
+                    transform: "rotate(-1deg)",
                   }}
                 >
-                  <span className="text-xs md:text-base tracking-wide">Design</span>
+                  <span className="text-xs tracking-wide md:text-base">
+                    Design
+                  </span>
                 </div>
               </div>
 
               {/* Action */}
               <div
-                className="border-b p-3 md:p-10 quadrant-bg relative"
+                className="quadrant-bg relative border-b p-3 md:p-10"
                 style={{
                   backgroundColor: QUADRANTS.action.bgColor,
-                  borderColor: '#e5e7eb',
-                  borderStyle: 'dashed',
+                  borderColor: "#e5e7eb",
+                  borderStyle: "dashed",
                 }}
               >
                 <div
-                  className="inline-block px-3 py-1.5 md:px-6 md:py-3 rounded-full shadow-md bg-white/90 backdrop-blur-sm select-none"
+                  className="inline-block select-none rounded-full bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
                   style={{
                     borderColor: QUADRANTS.action.borderColor,
                     color: QUADRANTS.action.textColor,
-                    transform: 'rotate(1deg)',
+                    transform: "rotate(1deg)",
                   }}
                 >
-                  <span className="text-xs md:text-base tracking-wide">Action</span>
+                  <span className="text-xs tracking-wide md:text-base">
+                    Action
+                  </span>
                 </div>
               </div>
 
               {/* Hold or delete */}
               <div
-                className="border-r p-3 md:p-10 quadrant-bg relative"
+                className="quadrant-bg relative border-r p-3 md:p-10"
                 style={{
                   backgroundColor: QUADRANTS.hold_delete.bgColor,
-                  borderColor: '#e5e7eb',
-                  borderStyle: 'dashed',
+                  borderColor: "#e5e7eb",
+                  borderStyle: "dashed",
                 }}
               >
                 <div
-                  className="inline-block px-3 py-1.5 md:px-6 md:py-3 rounded-full shadow-md bg-white/90 backdrop-blur-sm select-none"
+                  className="inline-block select-none rounded-full bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
                   style={{
                     borderColor: QUADRANTS.hold_delete.borderColor,
                     color: QUADRANTS.hold_delete.textColor,
-                    transform: 'rotate(1deg)',
+                    transform: "rotate(1deg)",
                   }}
                 >
-                  <span className="text-xs md:text-base tracking-wide whitespace-nowrap">Hold</span>
+                  <span className="whitespace-nowrap text-xs tracking-wide md:text-base">
+                    Hold
+                  </span>
                 </div>
               </div>
 
               {/* Leave or Action */}
               <div
-                className="p-3 md:p-10 quadrant-bg relative"
+                className="quadrant-bg relative p-3 md:p-10"
                 style={{
                   backgroundColor: QUADRANTS.leave_action.bgColor,
-                  borderColor: '#e5e7eb',
-                  borderStyle: 'dashed',
+                  borderColor: "#e5e7eb",
+                  borderStyle: "dashed",
                 }}
               >
                 <div
-                  className="inline-block px-3 py-1.5 md:px-6 md:py-3 rounded-full shadow-md bg-white/90 backdrop-blur-sm select-none"
+                  className="inline-block select-none rounded-full bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
                   style={{
                     borderColor: QUADRANTS.leave_action.borderColor,
                     color: QUADRANTS.leave_action.textColor,
-                    transform: 'rotate(-1deg)',
+                    transform: "rotate(-1deg)",
                   }}
                 >
-                  <span className="text-xs md:text-base tracking-wide whitespace-nowrap">
+                  <span className="whitespace-nowrap text-xs tracking-wide md:text-base">
                     Leave
                   </span>
                 </div>
@@ -288,7 +303,7 @@ export function HobbitCanvas({
 
               {/* Hobbit Dots */}
               {hobbits
-                .filter((h) => h.status === 'active' || h.status === 'released')
+                .filter((h) => h.status === "active" || h.status === "released")
                 .map((hobbit, index) => {
                   const pos = getPositionForHobbit(hobbit, index);
                   return (
@@ -299,8 +314,8 @@ export function HobbitCanvas({
                       onSelect={() => {
                         // Hold or deleteとLeave or Actionは詳細画面に遷移しない
                         if (
-                          hobbit.quadrant !== 'hold_delete' &&
-                          hobbit.quadrant !== 'leave_action'
+                          hobbit.quadrant !== "hold_delete" &&
+                          hobbit.quadrant !== "leave_action"
                         ) {
                           onSelectHobbit(hobbit.id);
                         }

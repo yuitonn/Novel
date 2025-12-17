@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   Home,
   Target,
@@ -11,19 +11,21 @@ import {
   ChevronRight,
   ChevronDown,
   User,
-} from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
-import type { Project } from '../../types';
+} from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import type { Project } from "../../types";
 
 // 画像パスを定数として定義（ローカル開発用）
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 
 interface SidebarProps {
   projects: Project[];
   selectedProjectId: string | null;
   onSelectProject: (projectId: string) => void;
-  currentView: 'project' | 'hobbit' | 'design' | 'novel' | 'settings';
-  onNavigate: (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => void;
+  currentView: "project" | "hobbit" | "design" | "novel" | "settings";
+  onNavigate: (
+    view: "project" | "hobbit" | "design" | "novel" | "settings"
+  ) => void;
 }
 
 interface SidebarContentProps {
@@ -32,10 +34,12 @@ interface SidebarContentProps {
   selectedProject: Project | undefined;
   isDropdownOpen: boolean;
   setIsDropdownOpen: (open: boolean) => void;
-  currentView: 'project' | 'hobbit' | 'design' | 'novel' | 'settings';
+  currentView: "project" | "hobbit" | "design" | "novel" | "settings";
   dropdownRef: React.RefObject<HTMLDivElement | null>;
   handleSelectProject: (projectId: string) => void;
-  handleNavigate: (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => void;
+  handleNavigate: (
+    view: "project" | "hobbit" | "design" | "novel" | "settings"
+  ) => void;
 }
 
 const SidebarContent: React.FC<SidebarContentProps> = ({
@@ -50,10 +54,27 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
   handleNavigate,
 }) => {
   const menuItems = [
-    { id: 'project' as const, label: 'Projector', color: 'from-blue-100 to-blue-50' },
-    { id: 'hobbit' as const, label: 'Hobbit', color: 'from-purple-100 to-purple-50' },
-    { id: 'design' as const, label: 'Design', color: 'from-pink-100 to-pink-50' },
-    { id: 'novel' as const, label: 'Novel', color: 'from-yellow-100 to-yellow-50', italic: true },
+    {
+      id: "project" as const,
+      label: "Projector",
+      color: "from-blue-100 to-blue-50",
+    },
+    {
+      id: "hobbit" as const,
+      label: "Hobbit",
+      color: "from-purple-100 to-purple-50",
+    },
+    {
+      id: "design" as const,
+      label: "Design",
+      color: "from-pink-100 to-pink-50",
+    },
+    {
+      id: "novel" as const,
+      label: "Novel",
+      color: "from-yellow-100 to-yellow-50",
+      italic: true,
+    },
   ];
 
   return (
@@ -61,40 +82,48 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
       {/* Logo / Brand */}
       <div className="mb-6 flex-shrink-0">
         <div className="flex items-center gap-3">
-          <img src={logoImage} alt="Novel Logo" className="h-12 md:h-14 w-auto object-contain" />
+          <img
+            src={logoImage}
+            alt="Novel Logo"
+            className="h-12 w-auto object-contain md:h-14"
+          />
         </div>
       </div>
 
       {/* Scrollable Content */}
-      <div className="flex-1 overflow-y-auto pr-2 -mr-2">
+      <div className="-mr-2 flex-1 overflow-y-auto pr-2">
         {/* Project Dropdown */}
         {projects.length > 0 && (
           <div className="mb-6">
-            <div className="text-xs text-gray-500 tracking-wide mb-2 px-2">Projects</div>
+            <div className="mb-2 px-2 text-xs tracking-wide text-gray-500">
+              Projects
+            </div>
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="w-full px-4 py-2.5 bg-gradient-to-r from-purple-100 to-pink-50 border border-purple-200/50 rounded-xl shadow-md text-sm text-gray-900 tracking-wide cursor-pointer hover:scale-[1.01] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-300/50 flex items-center justify-between"
+                className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-purple-200/50 bg-gradient-to-r from-purple-100 to-pink-50 px-4 py-2.5 text-sm tracking-wide text-gray-900 shadow-md transition-all duration-300 hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-purple-300/50"
               >
-                <span className="truncate">{selectedProject?.name || 'Select Project'}</span>
+                <span className="truncate">
+                  {selectedProject?.name || "Select Project"}
+                </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-purple-700 transition-transform duration-300 flex-shrink-0 ${isDropdownOpen ? 'rotate-180' : ''}`}
+                  className={`h-4 w-4 flex-shrink-0 text-purple-700 transition-transform duration-300 ${isDropdownOpen ? "rotate-180" : ""}`}
                 />
               </button>
 
               {isDropdownOpen && (
-                <div className="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-sm border border-purple-200/50 rounded-xl shadow-xl overflow-hidden z-50">
+                <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-purple-200/50 bg-white/95 shadow-xl backdrop-blur-sm">
                   {projects.map((project) => (
                     <button
                       key={project.id}
                       onClick={() => handleSelectProject(project.id)}
                       className={`w-full px-4 py-2.5 text-left text-sm tracking-wide transition-colors ${
                         project.id === selectedProjectId
-                          ? 'bg-gradient-to-r from-purple-100 to-pink-50 text-gray-900'
-                          : 'text-gray-700 hover:bg-purple-50/50'
+                          ? "bg-gradient-to-r from-purple-100 to-pink-50 text-gray-900"
+                          : "text-gray-700 hover:bg-purple-50/50"
                       }`}
                     >
-                      <span className="truncate block">{project.name}</span>
+                      <span className="block truncate">{project.name}</span>
                     </button>
                   ))}
                 </div>
@@ -113,17 +142,15 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
                 <li key={item.id}>
                   <button
                     onClick={() => handleNavigate(item.id)}
-                    className={`
-                      w-full text-left px-5 py-3 transition-all duration-300 rounded-2xl
-                      ${
-                        isActive
-                          ? `bg-gradient-to-r ${item.color} text-gray-900 shadow-md transform scale-[1.02]`
-                          : 'text-gray-600 hover:bg-gray-50/50 hover:scale-[1.01]'
-                      }
-                      ${item.italic ? 'italic' : ''}
-                    `}
+                    className={`w-full rounded-2xl px-5 py-3 text-left transition-all duration-300 ${
+                      isActive
+                        ? `bg-gradient-to-r ${item.color} scale-[1.02] transform text-gray-900 shadow-md`
+                        : "text-gray-600 hover:scale-[1.01] hover:bg-gray-50/50"
+                    } ${item.italic ? "italic" : ""} `}
                   >
-                    <span className="text-base tracking-wide">{item.label}</span>
+                    <span className="text-base tracking-wide">
+                      {item.label}
+                    </span>
                   </button>
                 </li>
               );
@@ -133,17 +160,21 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
       </div>
 
       {/* User Section */}
-      <div className="pt-4 border-t border-gray-200/50 flex-shrink-0">
+      <div className="flex-shrink-0 border-t border-gray-200/50 pt-4">
         <button
-          onClick={() => handleNavigate('settings')}
-          className="w-full flex items-center gap-3 px-3 py-3 rounded-2xl hover:bg-gray-50/50 transition-colors cursor-pointer"
+          onClick={() => handleNavigate("settings")}
+          className="flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-gray-50/50"
         >
-          <div className="w-10 h-10 bg-gradient-to-br from-purple-200 via-pink-200 to-purple-300 rounded-full flex items-center justify-center shadow-md flex-shrink-0">
-            <User className="w-5 h-5 text-purple-600" />
+          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-200 via-pink-200 to-purple-300 shadow-md">
+            <User className="h-5 w-5 text-purple-600" />
           </div>
-          <div className="flex-1 min-w-0 text-left">
-            <div className="text-sm text-gray-800 tracking-wide truncate">Guest User</div>
-            <div className="text-xs text-gray-500 mt-0.5 tracking-wide">プロフィール</div>
+          <div className="min-w-0 flex-1 text-left">
+            <div className="truncate text-sm tracking-wide text-gray-800">
+              Guest User
+            </div>
+            <div className="mt-0.5 text-xs tracking-wide text-gray-500">
+              プロフィール
+            </div>
           </div>
         </button>
       </div>
@@ -167,13 +198,16 @@ export function Sidebar({
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setIsDropdownOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSelectProject = (projectId: string) => {
@@ -182,7 +216,9 @@ export function Sidebar({
     setIsMobileOpen(false);
   };
 
-  const handleNavigate = (view: 'project' | 'hobbit' | 'design' | 'novel' | 'settings') => {
+  const handleNavigate = (
+    view: "project" | "hobbit" | "design" | "novel" | "settings"
+  ) => {
     onNavigate(view);
     setIsMobileOpen(false);
   };
@@ -204,13 +240,13 @@ export function Sidebar({
       {/* Mobile Menu Button */}
       <button
         onClick={() => setIsMobileOpen(true)}
-        className="fixed bottom-6 right-6 z-40 md:hidden bg-gradient-to-r from-purple-500 to-pink-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform"
+        className="fixed bottom-6 right-6 z-40 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 p-4 text-white shadow-2xl transition-transform hover:scale-110 md:hidden"
       >
-        <Menu className="w-6 h-6" />
+        <Menu className="h-6 w-6" />
       </button>
 
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-72 bg-white/80 backdrop-blur-sm flex-col m-8 px-6 py-6 rounded-3xl shadow-xl border border-white/60 overflow-hidden relative z-10">
+      <aside className="relative z-10 m-8 hidden w-72 flex-col overflow-hidden rounded-3xl border border-white/60 bg-white/80 px-6 py-6 shadow-xl backdrop-blur-sm md:flex">
         <SidebarContent {...sidebarContentProps} />
       </aside>
 
@@ -219,28 +255,28 @@ export function Sidebar({
         <>
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 md:hidden"
+            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
             onClick={() => setIsMobileOpen(false)}
           />
 
           {/* Drawer */}
-          <div className="fixed inset-x-0 bottom-0 z-50 md:hidden animate-slide-up">
-            <div className="bg-white/95 backdrop-blur-md rounded-t-3xl shadow-2xl border-t border-gray-200/50 max-h-[85vh] flex flex-col">
+          <div className="animate-slide-up fixed inset-x-0 bottom-0 z-50 md:hidden">
+            <div className="flex max-h-[85vh] flex-col rounded-t-3xl border-t border-gray-200/50 bg-white/95 shadow-2xl backdrop-blur-md">
               {/* Handle bar */}
-              <div className="flex justify-center pt-3 pb-2">
-                <div className="w-12 h-1.5 bg-gray-300 rounded-full" />
+              <div className="flex justify-center pb-2 pt-3">
+                <div className="h-1.5 w-12 rounded-full bg-gray-300" />
               </div>
 
               {/* Close button */}
               <button
                 onClick={() => setIsMobileOpen(false)}
-                className="absolute top-4 right-4 p-2 text-gray-500 hover:text-gray-700 transition-colors"
+                className="absolute right-4 top-4 p-2 text-gray-500 transition-colors hover:text-gray-700"
               >
-                <X className="w-6 h-6" />
+                <X className="h-6 w-6" />
               </button>
 
               {/* Content */}
-              <div className="px-6 py-4 overflow-y-auto flex-1">
+              <div className="flex-1 overflow-y-auto px-6 py-4">
                 <SidebarContent {...sidebarContentProps} />
               </div>
             </div>

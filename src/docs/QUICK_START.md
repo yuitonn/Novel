@@ -77,7 +77,7 @@ EOF
 その後、コードで `.png` を `.svg` に変更：
 
 ```typescript
-const logoImage = '/images/logo.svg';
+const logoImage = "/images/logo.svg";
 ```
 
 #### オプション2: Canvaで作成

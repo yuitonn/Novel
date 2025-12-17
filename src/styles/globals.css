@@ -125,7 +125,7 @@
   }
 
   body {
-    font-family: 'Klee One', 'Segoe UI', 'Hiragino Sans', sans-serif;
+    font-family: "Klee One", "Segoe UI", "Hiragino Sans", sans-serif;
     background: linear-gradient(135deg, #fef3f8 0%, #fef9f3 50%, #f3f8fe 100%);
     color: #1a1a1a;
     -webkit-font-smoothing: antialiased;
@@ -152,7 +152,7 @@
  * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
  */
 @layer base {
-  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
     h1 {
       font-size: 1.75rem;
       font-weight: 600;
@@ -217,7 +217,7 @@ html {
   max-width: 65ch;
 }
 
-.prose :where(h1):not(:where([class~='not-prose'] *)) {
+.prose :where(h1):not(:where([class~="not-prose"] *)) {
   font-size: 2.25em;
   font-weight: 700;
   line-height: 1.2;
@@ -226,7 +226,7 @@ html {
   color: #111827;
 }
 
-.prose :where(h2):not(:where([class~='not-prose'] *)) {
+.prose :where(h2):not(:where([class~="not-prose"] *)) {
   font-size: 1.875em;
   font-weight: 700;
   line-height: 1.3333333;
@@ -237,7 +237,7 @@ html {
   padding-bottom: 0.3em;
 }
 
-.prose :where(h3):not(:where([class~='not-prose'] *)) {
+.prose :where(h3):not(:where([class~="not-prose"] *)) {
   font-size: 1.5em;
   font-weight: 600;
   line-height: 1.4;
@@ -246,7 +246,7 @@ html {
   color: #111827;
 }
 
-.prose :where(h4):not(:where([class~='not-prose'] *)) {
+.prose :where(h4):not(:where([class~="not-prose"] *)) {
   font-size: 1.25em;
   font-weight: 600;
   line-height: 1.5;
@@ -255,47 +255,47 @@ html {
   color: #111827;
 }
 
-.prose :where(p):not(:where([class~='not-prose'] *)) {
+.prose :where(p):not(:where([class~="not-prose"] *)) {
   margin-top: 1.25em;
   margin-bottom: 1.25em;
   line-height: 1.75;
 }
 
-.prose :where(a):not(:where([class~='not-prose'] *)) {
+.prose :where(a):not(:where([class~="not-prose"] *)) {
   color: #2563eb;
   text-decoration: underline;
   font-weight: 500;
 }
 
-.prose :where(a):hover:not(:where([class~='not-prose'] *)) {
+.prose :where(a):hover:not(:where([class~="not-prose"] *)) {
   color: #1d4ed8;
 }
 
-.prose :where(strong):not(:where([class~='not-prose'] *)) {
+.prose :where(strong):not(:where([class~="not-prose"] *)) {
   font-weight: 600;
   color: #111827;
 }
 
-.prose :where(ul):not(:where([class~='not-prose'] *)) {
+.prose :where(ul):not(:where([class~="not-prose"] *)) {
   list-style-type: disc;
   margin-top: 1.25em;
   margin-bottom: 1.25em;
   padding-left: 1.625em;
 }
 
-.prose :where(ol):not(:where([class~='not-prose'] *)) {
+.prose :where(ol):not(:where([class~="not-prose"] *)) {
   list-style-type: decimal;
   margin-top: 1.25em;
   margin-bottom: 1.25em;
   padding-left: 1.625em;
 }
 
-.prose :where(li):not(:where([class~='not-prose'] *)) {
+.prose :where(li):not(:where([class~="not-prose"] *)) {
   margin-top: 0.5em;
   margin-bottom: 0.5em;
 }
 
-.prose :where(blockquote):not(:where([class~='not-prose'] *)) {
+.prose :where(blockquote):not(:where([class~="not-prose"] *)) {
   font-style: italic;
   border-left: 4px solid #e5e7eb;
   padding-left: 1em;
@@ -303,16 +303,16 @@ html {
   color: #6b7280;
 }
 
-.prose :where(code):not(:where([class~='not-prose'] *)) {
+.prose :where(code):not(:where([class~="not-prose"] *)) {
   background-color: #f3f4f6;
   color: #e11d48;
   padding: 0.2em 0.4em;
   border-radius: 0.25rem;
   font-size: 0.875em;
-  font-family: 'Courier New', monospace;
+  font-family: "Courier New", monospace;
 }
 
-.prose :where(pre):not(:where([class~='not-prose'] *)) {
+.prose :where(pre):not(:where([class~="not-prose"] *)) {
   background-color: #1f2937;
   color: #f9fafb;
   padding: 1em;
@@ -321,32 +321,32 @@ html {
   margin: 1.5em 0;
 }
 
-.prose :where(pre code):not(:where([class~='not-prose'] *)) {
+.prose :where(pre code):not(:where([class~="not-prose"] *)) {
   background-color: transparent;
   color: inherit;
   padding: 0;
   font-size: 0.875em;
 }
 
-.prose :where(img):not(:where([class~='not-prose'] *)) {
+.prose :where(img):not(:where([class~="not-prose"] *)) {
   margin-top: 2em;
   margin-bottom: 2em;
   border-radius: 0.5rem;
 }
 
-.prose :where(hr):not(:where([class~='not-prose'] *)) {
+.prose :where(hr):not(:where([class~="not-prose"] *)) {
   border: 0;
   border-top: 1px solid #e5e7eb;
   margin: 3em 0;
 }
 
-.prose :where(table):not(:where([class~='not-prose'] *)) {
+.prose :where(table):not(:where([class~="not-prose"] *)) {
   width: 100%;
   border-collapse: collapse;
   margin: 2em 0;
 }
 
-.prose :where(th):not(:where([class~='not-prose'] *)) {
+.prose :where(th):not(:where([class~="not-prose"] *)) {
   background-color: #f9fafb;
   padding: 0.75em;
   text-align: left;
@@ -354,7 +354,7 @@ html {
   border: 1px solid #e5e7eb;
 }
 
-.prose :where(td):not(:where([class~='not-prose'] *)) {
+.prose :where(td):not(:where([class~="not-prose"] *)) {
   padding: 0.75em;
   border: 1px solid #e5e7eb;
 }

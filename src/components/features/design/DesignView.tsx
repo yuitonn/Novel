@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Plus, ArrowRight, CheckCircle, PenTool } from 'lucide-react';
-import { DesignForm } from './DesignForm';
-import { DesignCard } from './DesignCard';
-import { DeleteConfirmModal } from '../../common/DeleteConfirmModal';
-import { ConfirmModal } from '../../common/ConfirmModal';
-import type { Hobbit, Design, Novel } from '../../../types';
+import React, { useState } from "react";
+import { Plus, ArrowRight, CheckCircle, PenTool } from "lucide-react";
+import { DesignForm } from "./DesignForm";
+import { DesignCard } from "./DesignCard";
+import { DeleteConfirmModal } from "../../common/DeleteConfirmModal";
+import { ConfirmModal } from "../../common/ConfirmModal";
+import type { Hobbit, Design, Novel } from "../../../types";
 
 interface DesignViewProps {
   hobbitId: string;
@@ -32,7 +32,11 @@ export function DesignView({
   const [isMoveToActionModalOpen, setIsMoveToActionModalOpen] = useState(false);
   const [designToDelete, setDesignToDelete] = useState<Design | null>(null);
 
-  const handleCreate = (data: { title: string; description?: string; items: string[] }) => {
+  const handleCreate = (data: {
+    title: string;
+    description?: string;
+    items: string[];
+  }) => {
     const newDesign: Design = {
       id: Date.now().toString(),
       hobbitId,
@@ -56,7 +60,7 @@ export function DesignView({
   // Designを完了してActionに移動
   const handleMoveToAction = () => {
     if (designs.length === 0) {
-      alert('少なくとも1つのDesignを作成してください');
+      alert("少なくとも1つのDesignを作成してください");
       return;
     }
 
@@ -64,7 +68,7 @@ export function DesignView({
   };
 
   const handleConfirmMoveToAction = () => {
-    onUpdateHobbit({ quadrant: 'action' });
+    onUpdateHobbit({ quadrant: "action" });
     setIsMoveToActionModalOpen(false);
   };
 
@@ -81,47 +85,57 @@ export function DesignView({
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-4 md:p-8">
+    <div className="mx-auto max-w-4xl p-4 md:p-8">
       <div className="mb-8">
-        <div className="bg-gradient-to-r from-pink-50 to-pink-100/50 backdrop-blur-sm border border-pink-200/50 rounded-3xl p-8 mb-8 shadow-md">
-          <div className="flex items-start justify-between mb-3">
+        <div className="mb-8 rounded-3xl border border-pink-200/50 bg-gradient-to-r from-pink-50 to-pink-100/50 p-8 shadow-md backdrop-blur-sm">
+          <div className="mb-3 flex items-start justify-between">
             <h2 className="text-pink-900">{hobbit.title}</h2>
-            <div className="px-4 py-2 rounded-full text-sm tracking-wide shadow-sm bg-white/80 text-pink-700 border border-pink-200">
+            <div className="rounded-full border border-pink-200 bg-white/80 px-4 py-2 text-sm tracking-wide text-pink-700 shadow-sm">
               Design
             </div>
           </div>
           {hobbit.description && (
-            <p className="text-pink-700 leading-relaxed tracking-wide">{hobbit.description}</p>
+            <p className="leading-relaxed tracking-wide text-pink-700">
+              {hobbit.description}
+            </p>
           )}
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-0 mb-6">
+        <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-0">
           <div>
-            <h3 className="text-gray-900 mb-1">Design（タスク分解・設計）</h3>
-            <p className="text-sm md:text-base text-gray-600 tracking-wide">
+            <h3 className="mb-1 text-gray-900">Design（タスク分解・設計）</h3>
+            <p className="text-sm tracking-wide text-gray-600 md:text-base">
               実行可能なタスクに分解・設計しましょう
             </p>
           </div>
           <button
             onClick={() => setIsFormOpen(true)}
-            className="flex items-center justify-center gap-2 md:gap-2.5 px-4 md:px-6 py-2.5 md:py-3.5 bg-gradient-to-r from-pink-500 to-pink-400 text-white rounded-xl md:rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 whitespace-nowrap"
+            className="flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-r from-pink-500 to-pink-400 px-4 py-2.5 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:gap-2.5 md:rounded-2xl md:px-6 md:py-3.5"
           >
-            <Plus className="w-4 h-4 md:w-5 md:h-5" />
-            <span className="tracking-wide text-sm md:text-base">Designを追加</span>
+            <Plus className="h-4 w-4 md:h-5 md:w-5" />
+            <span className="text-sm tracking-wide md:text-base">
+              Designを追加
+            </span>
           </button>
         </div>
       </div>
 
       <div className="space-y-4">
         {designs.map((design) => (
-          <DesignCard key={design.id} design={design} onDelete={() => handleDeleteDesign(design)} />
+          <DesignCard
+            key={design.id}
+            design={design}
+            onDelete={() => handleDeleteDesign(design)}
+          />
         ))}
 
         {designs.length === 0 && (
-          <div className="text-center py-32 bg-gradient-to-br from-pink-50 to-white border-2 border-dashed border-pink-300 rounded-3xl">
-            <PenTool className="w-16 h-16 text-pink-400 mx-auto mb-4" />
-            <p className="text-gray-500 mb-2 tracking-wide">まだDesignがありません</p>
-            <p className="text-sm text-gray-400 tracking-wide">
+          <div className="rounded-3xl border-2 border-dashed border-pink-300 bg-gradient-to-br from-pink-50 to-white py-32 text-center">
+            <PenTool className="mx-auto mb-4 h-16 w-16 text-pink-400" />
+            <p className="mb-2 tracking-wide text-gray-500">
+              まだDesignがありません
+            </p>
+            <p className="text-sm tracking-wide text-gray-400">
               タスクを分解・設計して実行可能にしましょう
             </p>
           </div>
@@ -129,29 +143,38 @@ export function DesignView({
       </div>
 
       {designs.length > 0 && (
-        <div className="mt-8 bg-gradient-to-r from-blue-50 to-blue-100/50 border border-blue-200/50 rounded-3xl p-6 md:p-8 shadow-md">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="mt-8 rounded-3xl border border-blue-200/50 bg-gradient-to-r from-blue-50 to-blue-100/50 p-6 shadow-md md:p-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <CheckCircle className="w-5 h-5 md:w-6 md:h-6 text-blue-600" />
-                <h3 className="text-blue-900 text-base md:text-lg">設計が完了しましたか？</h3>
+              <div className="mb-2 flex items-center gap-3">
+                <CheckCircle className="h-5 w-5 text-blue-600 md:h-6 md:w-6" />
+                <h3 className="text-base text-blue-900 md:text-lg">
+                  設計が完了しましたか？
+                </h3>
               </div>
-              <p className="text-sm md:text-base text-blue-700 tracking-wide">
+              <p className="text-sm tracking-wide text-blue-700 md:text-base">
                 Actionに移動して実行を開始しましょう
               </p>
             </div>
             <button
               onClick={handleMoveToAction}
-              className="flex items-center justify-center gap-2.5 px-5 md:px-6 py-3 md:py-3.5 bg-gradient-to-r from-blue-500 to-blue-400 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 whitespace-nowrap"
+              className="flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl bg-gradient-to-r from-blue-500 to-blue-400 px-5 py-3 text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:px-6 md:py-3.5"
             >
-              <span className="tracking-wide text-sm md:text-base">Actionに移動</span>
-              <ArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+              <span className="text-sm tracking-wide md:text-base">
+                Actionに移動
+              </span>
+              <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
             </button>
           </div>
         </div>
       )}
 
-      {isFormOpen && <DesignForm onSubmit={handleCreate} onCancel={() => setIsFormOpen(false)} />}
+      {isFormOpen && (
+        <DesignForm
+          onSubmit={handleCreate}
+          onCancel={() => setIsFormOpen(false)}
+        />
+      )}
 
       {isDeleteModalOpen && designToDelete && (
         <DeleteConfirmModal

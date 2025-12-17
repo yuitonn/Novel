@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { X, Plus, Trash2 } from 'lucide-react';
-import { QUADRANTS } from '../../../constants/quadrants';
-import type { QuadrantType } from '../../../types';
+import React, { useState } from "react";
+import { X, Plus, Trash2 } from "lucide-react";
+import { QUADRANTS } from "../../../constants/quadrants";
+import type { QuadrantType } from "../../../types";
 
 interface HobbitFormProps {
   initialQuadrant: QuadrantType;
@@ -14,17 +14,21 @@ interface HobbitFormProps {
   onCancel: () => void;
 }
 
-export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormProps) {
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
+export function HobbitForm({
+  initialQuadrant,
+  onSubmit,
+  onCancel,
+}: HobbitFormProps) {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [quadrant, setQuadrant] = useState<QuadrantType>(initialQuadrant);
 
-  const [designs, setDesigns] = useState<Array<{ title: string; items: string[] }>>([
-    { title: '', items: [''] },
-  ]);
+  const [designs, setDesigns] = useState<
+    Array<{ title: string; items: string[] }>
+  >([{ title: "", items: [""] }]);
 
   const handleAddDesign = () => {
-    setDesigns([...designs, { title: '', items: [''] }]);
+    setDesigns([...designs, { title: "", items: [""] }]);
   };
 
   const handleRemoveDesign = (index: number) => {
@@ -39,17 +43,23 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
 
   const handleAddItem = (designIndex: number) => {
     const newDesigns = [...designs];
-    newDesigns[designIndex].items.push('');
+    newDesigns[designIndex].items.push("");
     setDesigns(newDesigns);
   };
 
   const handleRemoveItem = (designIndex: number, itemIndex: number) => {
     const newDesigns = [...designs];
-    newDesigns[designIndex].items = newDesigns[designIndex].items.filter((_, i) => i !== itemIndex);
+    newDesigns[designIndex].items = newDesigns[designIndex].items.filter(
+      (_, i) => i !== itemIndex
+    );
     setDesigns(newDesigns);
   };
 
-  const handleUpdateItem = (designIndex: number, itemIndex: number, value: string) => {
+  const handleUpdateItem = (
+    designIndex: number,
+    itemIndex: number,
+    value: string
+  ) => {
     const newDesigns = [...designs];
     newDesigns[designIndex].items[itemIndex] = value;
     setDesigns(newDesigns);
@@ -58,7 +68,7 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (title.trim()) {
-      if (quadrant === 'action') {
+      if (quadrant === "action") {
         const validDesigns = designs
           .filter((d) => d.title.trim() && d.items.some((i) => i.trim()))
           .map((d) => ({
@@ -67,7 +77,7 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
           }));
 
         if (validDesigns.length === 0) {
-          alert('Action象限にはDesignが必要です。');
+          alert("Action象限にはDesignが必要です。");
           return;
         }
 
@@ -88,21 +98,24 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
   };
 
   return (
-    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-10 border border-white/60">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-gray-900 tracking-tight">新規Hobbit</h2>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm">
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/60 bg-white/95 p-10 shadow-2xl backdrop-blur-md">
+        <div className="mb-8 flex items-center justify-between">
+          <h2 className="tracking-tight text-gray-900">新規Hobbit</h2>
           <button
             onClick={onCancel}
-            className="p-2.5 rounded-xl hover:bg-gray-100/80 transition-colors"
+            className="rounded-xl p-2.5 transition-colors hover:bg-gray-100/80"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="h-5 w-5 text-gray-500" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className="mb-6">
-            <label htmlFor="title" className="block text-sm text-gray-700 mb-3 tracking-wide">
+            <label
+              htmlFor="title"
+              className="mb-3 block text-sm tracking-wide text-gray-700"
+            >
               タイトル
             </label>
             <input
@@ -110,39 +123,41 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-6 py-4 bg-white rounded-2xl border border-gray-200/50 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300/50 transition-all text-base tracking-wide"
+              className="w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
               placeholder="例: A機能を実装する"
               required
             />
           </div>
 
           <div className="mb-6">
-            <label htmlFor="description" className="block text-sm text-gray-700 mb-3 tracking-wide">
+            <label
+              htmlFor="description"
+              className="mb-3 block text-sm tracking-wide text-gray-700"
+            >
               説明（任意）
             </label>
             <textarea
               id="description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-6 py-4 bg-white rounded-2xl border border-gray-200/50 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300/50 transition-all min-h-[100px] text-base tracking-wide leading-relaxed"
+              className="min-h-[100px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
               placeholder="詳細な説明"
             />
           </div>
 
           <div className="mb-8">
-            <label className="block text-sm text-gray-700 mb-4 tracking-wide">象限</label>
+            <label className="mb-4 block text-sm tracking-wide text-gray-700">
+              象限
+            </label>
             <div className="grid grid-cols-2 gap-4">
               {Object.values(QUADRANTS).map((q: any) => (
                 <button
                   key={q.id}
                   type="button"
                   onClick={() => setQuadrant(q.id)}
-                  className={`
-                    px-6 py-4 rounded-2xl border-2 transition-all duration-300
-                    ${quadrant === q.id ? 'ring-2 ring-offset-2 shadow-lg scale-105' : 'hover:scale-[1.02] shadow-sm'}
-                  `}
+                  className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${quadrant === q.id ? "scale-105 shadow-lg ring-2 ring-offset-2" : "shadow-sm hover:scale-[1.02]"} `}
                   style={{
-                    backgroundColor: quadrant === q.id ? q.bgColor : 'white',
+                    backgroundColor: quadrant === q.id ? q.bgColor : "white",
                     borderColor: q.borderColor,
                   }}
                 >
@@ -152,19 +167,21 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
             </div>
           </div>
 
-          {quadrant === 'action' && (
+          {quadrant === "action" && (
             <div
-              className="mb-8 p-6 rounded-2xl border-2 shadow-sm"
-              style={{ backgroundColor: '#FCE4EC', borderColor: '#F8BBD0' }}
+              className="mb-8 rounded-2xl border-2 p-6 shadow-sm"
+              style={{ backgroundColor: "#FCE4EC", borderColor: "#F8BBD0" }}
             >
-              <div className="flex items-center justify-between mb-5">
-                <label className="text-sm text-gray-700 tracking-wide">Design（必須）</label>
+              <div className="mb-5 flex items-center justify-between">
+                <label className="text-sm tracking-wide text-gray-700">
+                  Design（必須）
+                </label>
                 <button
                   type="button"
                   onClick={handleAddDesign}
-                  className="flex items-center gap-2.5 px-5 py-2.5 text-sm bg-white rounded-xl border border-pink-200/50 shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 tracking-wide"
+                  className="flex items-center gap-2.5 rounded-xl border border-pink-200/50 bg-white px-5 py-2.5 text-sm tracking-wide shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="h-4 w-4" />
                   <span>タスクを追加</span>
                 </button>
               </div>
@@ -173,14 +190,16 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
                 {designs.map((design, designIndex) => (
                   <div
                     key={designIndex}
-                    className="bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-pink-200/50 shadow-sm"
+                    className="rounded-2xl border border-pink-200/50 bg-white/90 p-5 shadow-sm backdrop-blur-sm"
                   >
-                    <div className="flex items-center gap-3 mb-4">
+                    <div className="mb-4 flex items-center gap-3">
                       <input
                         type="text"
                         value={design.title}
-                        onChange={(e) => handleUpdateDesignTitle(designIndex, e.target.value)}
-                        className="flex-1 px-5 py-3 border border-gray-200/50 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-300/50 transition-all text-base tracking-wide"
+                        onChange={(e) =>
+                          handleUpdateDesignTitle(designIndex, e.target.value)
+                        }
+                        className="flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-pink-300/50"
                         placeholder={`タスク (必要な作業)`}
                         required
                       />
@@ -188,33 +207,42 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
                         <button
                           type="button"
                           onClick={() => handleRemoveDesign(designIndex)}
-                          className="p-3 text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                          className="rounded-xl p-3 text-red-600 transition-colors hover:bg-red-50"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="h-4 w-4" />
                         </button>
                       )}
                     </div>
 
-                    <div className="space-y-3 mb-4">
+                    <div className="mb-4 space-y-3">
                       {design.items.map((item, itemIndex) => (
-                        <div key={itemIndex} className="flex items-center gap-3">
+                        <div
+                          key={itemIndex}
+                          className="flex items-center gap-3"
+                        >
                           <input
                             type="text"
                             value={item}
                             onChange={(e) =>
-                              handleUpdateItem(designIndex, itemIndex, e.target.value)
+                              handleUpdateItem(
+                                designIndex,
+                                itemIndex,
+                                e.target.value
+                              )
                             }
-                            className="flex-1 px-5 py-3 border border-gray-200/50 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-300/50 transition-all text-base tracking-wide"
+                            className="flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-pink-300/50"
                             placeholder={`具体的な todo`}
                             required
                           />
                           {design.items.length > 1 && (
                             <button
                               type="button"
-                              onClick={() => handleRemoveItem(designIndex, itemIndex)}
-                              className="p-3 text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+                              onClick={() =>
+                                handleRemoveItem(designIndex, itemIndex)
+                              }
+                              className="rounded-xl p-3 text-red-600 transition-colors hover:bg-red-50"
                             >
-                              <Trash2 className="w-3 h-3" />
+                              <Trash2 className="h-3 w-3" />
                             </button>
                           )}
                         </div>
@@ -224,7 +252,7 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
                     <button
                       type="button"
                       onClick={() => handleAddItem(designIndex)}
-                      className="text-sm text-pink-600 hover:text-pink-700 px-3 py-2 rounded-lg hover:bg-pink-50/50 transition-colors tracking-wide"
+                      className="rounded-lg px-3 py-2 text-sm tracking-wide text-pink-600 transition-colors hover:bg-pink-50/50 hover:text-pink-700"
                     >
                       + 具体的な todo を追加
                     </button>
@@ -237,14 +265,14 @@ export function HobbitForm({ initialQuadrant, onSubmit, onCancel }: HobbitFormPr
           <div className="flex gap-4">
             <button
               type="submit"
-              className="flex-1 px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-400 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-base tracking-wide"
+              className="flex-1 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-400 px-8 py-4 text-base tracking-wide text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
             >
               作成
             </button>
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 px-8 py-4 bg-gray-100 text-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 text-base tracking-wide"
+              className="flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
             >
               キャンセル
             </button>

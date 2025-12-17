@@ -8,8 +8,8 @@
 
 ## 問題の原因
 
-`figma:asset/xxxxx.png` という特殊なインポートは、Figma Make専用の仮想モジュールスキームです。
-ローカル開発環境（VSCode等）では動作しないため、画像を実際のファイルとして配置し、通常のインポートに変更する必要があります。
+`figma:asset/xxxxx.png` という特殊なインポートは、Figma
+Make専用の仮想モジュールスキームです。ローカル開発環境（VSCode等）では動作しないため、画像を実際のファイルとして配置し、通常のインポートに変更する必要があります。
 
 ---
 
@@ -45,23 +45,23 @@ mkdir -p public/images
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
-import projectorScreenshot from 'figma:asset/f3c743711885645a2dff4db96f4211bad0eeb3cd.png';
-import hobbitScreenshot from 'figma:asset/96d6ca4f1915a47be25bf6a7f177cc0c50cef401.png';
-import novelScreenshot from 'figma:asset/70a6f76752e639befe1ecfe36a614536255c96d5.png';
-import designScreenshot from 'figma:asset/17b8742c8bbf07dc17dc155a1d8161c49e87b6f8.png';
-import heroImage from 'figma:asset/b5705eb0bed76ddb29b1df64858959d852466086.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
+import projectorScreenshot from "figma:asset/f3c743711885645a2dff4db96f4211bad0eeb3cd.png";
+import hobbitScreenshot from "figma:asset/96d6ca4f1915a47be25bf6a7f177cc0c50cef401.png";
+import novelScreenshot from "figma:asset/70a6f76752e639befe1ecfe36a614536255c96d5.png";
+import designScreenshot from "figma:asset/17b8742c8bbf07dc17dc155a1d8161c49e87b6f8.png";
+import heroImage from "figma:asset/b5705eb0bed76ddb29b1df64858959d852466086.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
-const projectorScreenshot = '/images/projector.png';
-const hobbitScreenshot = '/images/hobbit.png';
-const novelScreenshot = '/images/novel.png';
-const designScreenshot = '/images/design.png';
-const heroImage = '/images/hero.png';
+const logoImage = "/images/logo.png";
+const projectorScreenshot = "/images/projector.png";
+const hobbitScreenshot = "/images/hobbit.png";
+const novelScreenshot = "/images/novel.png";
+const designScreenshot = "/images/design.png";
+const heroImage = "/images/hero.png";
 ```
 
 ### 2. `/components/pages/AuthPage.tsx`
@@ -69,13 +69,13 @@ const heroImage = '/images/hero.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ### 3. `/components/pages/CheckoutPage.tsx`
@@ -83,13 +83,13 @@ const logoImage = '/images/logo.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ### 4. `/components/pages/FeaturePages.tsx`
@@ -97,13 +97,13 @@ const logoImage = '/images/logo.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ### 5. `/components/pages/PricingPage.tsx`
@@ -111,13 +111,13 @@ const logoImage = '/images/logo.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ### 6. `/components/pages/PrivacyPolicyPage.tsx`
@@ -125,13 +125,13 @@ const logoImage = '/images/logo.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ### 7. `/components/pages/TermsOfServicePage.tsx`
@@ -139,13 +139,13 @@ const logoImage = '/images/logo.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png';
+import logoImage from "figma:asset/d1bb135d31a04619eb3f30b6a19e3f820fab052a.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ### 8. `/components/layout/Sidebar.tsx`
@@ -153,13 +153,13 @@ const logoImage = '/images/logo.png';
 **変更前：**
 
 ```typescript
-import logoImage from 'figma:asset/e77a4d28621bddba443cbc4aadd37153c10f6acb.png';
+import logoImage from "figma:asset/e77a4d28621bddba443cbc4aadd37153c10f6acb.png";
 ```
 
 **変更後：**
 
 ```typescript
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 ---
@@ -201,11 +201,11 @@ http://localhost:3000 を開き、画像が表示されることを確認
 
 ```typescript
 // ❌ 間違い
-const logoImage = 'images/logo.png';
-const logoImage = './images/logo.png';
+const logoImage = "images/logo.png";
+const logoImage = "./images/logo.png";
 
 // ✅ 正しい
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 ```
 
 **原因2: ファイル名が違う**
@@ -274,5 +274,4 @@ import Image from 'next/image';
 
 ---
 
-**次のステップ：**
-画像が表示されたら、`/docs/DEVELOPMENT_ROADMAP.md` のステップに沿って開発を進めましょう。
+**次のステップ：** 画像が表示されたら、`/docs/DEVELOPMENT_ROADMAP.md` のステップに沿って開発を進めましょう。
