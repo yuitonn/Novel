@@ -1,7 +1,7 @@
-import React from 'react';
-import { Plus } from 'lucide-react';
-import { HobbitCard } from './HobbitCard';
-import type { Hobbit } from '../../../types';
+import React from "react";
+import { Plus } from "lucide-react";
+import { HobbitCard } from "./HobbitCard";
+import type { Hobbit } from "../../../types";
 
 interface QuadrantGridProps {
   quadrant: {
@@ -32,16 +32,16 @@ export function QuadrantGrid({
 }: QuadrantGridProps) {
   return (
     <div
-      className={`${quadrant.color} border-2 ${quadrant.borderColor} rounded-lg p-6 min-h-[400px]`}
+      className={`${quadrant.color} border-2 ${quadrant.borderColor} min-h-[400px] rounded-lg p-6`}
     >
       <div className="mb-4">
-        <div className="flex items-center justify-between mb-2">
+        <div className="mb-2 flex items-center justify-between">
           <h3 className={`${quadrant.textColor}`}>{quadrant.label}</h3>
           <button
             onClick={onAddHobbit}
-            className={`p-1 rounded ${quadrant.hoverColor} transition-colors`}
+            className={`rounded p-1 ${quadrant.hoverColor} transition-colors`}
           >
-            <Plus className={`w-5 h-5 ${quadrant.textColor}`} />
+            <Plus className={`h-5 w-5 ${quadrant.textColor}`} />
           </button>
         </div>
         <p className="text-sm text-gray-600">{quadrant.description}</p>
@@ -60,9 +60,9 @@ export function QuadrantGrid({
         ))}
 
         {hobbits.length === 0 && (
-          <div className="text-center py-8 text-gray-400">
+          <div className="py-8 text-center text-gray-400">
             <p className="text-sm">まだHobbitがありません</p>
-            <p className="text-xs mt-1">+ ボタンで追加しましょう</p>
+            <p className="mt-1 text-xs">+ ボタンで追加しましょう</p>
           </div>
         )}
       </div>

@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
-import { ProjectList } from '../features/project/ProjectList';
-import { ProjectDetail } from '../features/project/ProjectDetail';
-import { HobbitCanvas } from '../features/hobbit/HobbitCanvas';
-import { DesignView } from '../features/design/DesignView';
-import { DesignListView } from '../features/design/DesignListView';
-import { ActionView } from '../features/action/ActionView';
-import { HobbitCheckView } from '../features/hobbit/HobbitCheckView';
-import { NovelView } from '../features/novel/NovelView';
-import { NovelDetail } from '../features/novel/NovelDetail';
-import { UserSettingsPage } from './UserSettingsPage';
-import { Header } from '../layout/Header';
-import { Sidebar } from '../layout/Sidebar';
-import { ProjectForm } from '../features/project/ProjectForm';
-import type { Project, Hobbit, Design, Novel } from '../../types';
+import React, { useState } from "react";
+import { ProjectList } from "../features/project/ProjectList";
+import { ProjectDetail } from "../features/project/ProjectDetail";
+import { HobbitCanvas } from "../features/hobbit/HobbitCanvas";
+import { DesignView } from "../features/design/DesignView";
+import { DesignListView } from "../features/design/DesignListView";
+import { ActionView } from "../features/action/ActionView";
+import { HobbitCheckView } from "../features/hobbit/HobbitCheckView";
+import { NovelView } from "../features/novel/NovelView";
+import { NovelDetail } from "../features/novel/NovelDetail";
+import { UserSettingsPage } from "./UserSettingsPage";
+import { Header } from "../layout/Header";
+import { Sidebar } from "../layout/Sidebar";
+import { ProjectForm } from "../features/project/ProjectForm";
+import type { Project, Hobbit, Design, Novel } from "../../types";
 
 interface MainAppProps {
   onLogout?: () => void;
@@ -20,18 +20,20 @@ interface MainAppProps {
 
 export function MainApp({ onLogout }: MainAppProps = {}) {
   const [currentView, setCurrentView] = useState<
-    'project' | 'hobbit' | 'design' | 'novel' | 'settings'
-  >('project');
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>('1'); // デフォルトで最初のプロジェクトを選択
+    "project" | "hobbit" | "design" | "novel" | "settings"
+  >("project");
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
+    "1"
+  ); // デフォルトで最初のプロジェクトを選択
   const [selectedHobbitId, setSelectedHobbitId] = useState<string | null>(null);
   const [selectedNovelId, setSelectedNovelId] = useState<string | null>(null);
   const [showProjectForm, setShowProjectForm] = useState(false);
 
   const [projects, setProjects] = useState<Project[]>([
     {
-      id: '1',
-      name: 'キャリアアップ',
-      do: 'フロントエンドエンジニアとして転職する',
+      id: "1",
+      name: "キャリアアップ",
+      do: "フロントエンドエンジニアとして転職する",
       createdAt: Date.now(),
       updatedAt: Date.now(),
     },
@@ -39,14 +41,14 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
 
   const [hobbits, setHobbits] = useState<Hobbit[]>([
     {
-      id: 'test-hobbit-1',
-      projectId: '1',
-      title: 'React学習',
-      description: 'Reactの基礎を学ぶ',
-      quadrant: 'action',
+      id: "test-hobbit-1",
+      projectId: "1",
+      title: "React学習",
+      description: "Reactの基礎を学ぶ",
+      quadrant: "action",
       hasDesign: true,
       isLeft: false,
-      status: 'completed',
+      status: "completed",
       createdAt: Date.now() - 86400000, // 1日前
       updatedAt: Date.now() - 3600000, // 1時間前
     },
@@ -56,13 +58,13 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
 
   const [novels, setNovels] = useState<Novel[]>([
     {
-      id: 'test-novel-1',
-      hobbitId: 'test-hobbit-1',
-      designId: 'test-design-1',
-      label: '学んだ',
-      note: 'Reactの基本的なフックについて理解が深まりました。特にuseStateとuseEffectの使い方がよくわかりました。',
+      id: "test-novel-1",
+      hobbitId: "test-hobbit-1",
+      designId: "test-design-1",
+      label: "学んだ",
+      note: "Reactの基本的なフックについて理解が深まりました。特にuseStateとuseEffectの使い方がよくわかりました。",
       content:
-        '# React学習の振り返り\n\n## 学んだこと\n\n今回はReactの基礎について学習しました。\n\n### useState\n\n状態管理の基本となるフックです。\n\n```javascript\nconst [count, setCount] = useState(0);\n```\n\n### useEffect\n\n副作用を扱うためのフックです。\n\n- データフェッチ\n- イベントリスナーの登録\n- タイマーの設定\n\nなどに使用できます。\n\n## まとめ\n\nReactのフックを使うことで、関数コンポーネントでも状態管理ができるようになりました！',
+        "# React学習の振り返り\n\n## 学んだこと\n\n今回はReactの基礎について学習しました。\n\n### useState\n\n状態管理の基本となるフックです。\n\n```javascript\nconst [count, setCount] = useState(0);\n```\n\n### useEffect\n\n副作用を扱うためのフックです。\n\n- データフェッチ\n- イベントリスナーの登録\n- タイマーの設定\n\nなどに使用できます。\n\n## まとめ\n\nReactのフックを使うことで、関数コンポーネントでも状態管理ができるようになりました！",
       isPublished: false,
       createdAt: Date.now() - 3600000,
       updatedAt: Date.now() - 3600000,
@@ -71,21 +73,21 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
 
   const handleSelectProject = (projectId: string) => {
     setSelectedProjectId(projectId);
-    setCurrentView('hobbit');
+    setCurrentView("hobbit");
   };
 
   const handleSelectHobbit = (hobbitId: string) => {
     setSelectedHobbitId(hobbitId);
-    setCurrentView('design');
+    setCurrentView("design");
   };
 
   const handleBackToProjects = () => {
-    setCurrentView('project');
+    setCurrentView("project");
     setSelectedProjectId(null);
   };
 
   const handleBackToHobbits = () => {
-    setCurrentView('hobbit');
+    setCurrentView("hobbit");
     setSelectedHobbitId(null);
   };
 
@@ -101,7 +103,7 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
     setShowProjectForm(false);
     // 新規作成したプロジェクトを選択状態にして詳細画面に遷移
     setSelectedProjectId(newProject.id);
-    setCurrentView('project');
+    setCurrentView("project");
   };
 
   const handleCreateHobbitWithDesigns = (
@@ -138,7 +140,7 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
   const selectedNovel = novels.find((n) => n.id === selectedNovelId);
 
   const handleSelectNovel = (novelId: string) => {
-    console.log('Novel selected:', novelId);
+    console.log("Novel selected:", novelId);
     setSelectedNovelId(novelId);
   };
 
@@ -147,7 +149,7 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
   };
 
   return (
-    <div className="h-screen flex overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+    <div className="flex h-screen overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
       <Sidebar
         projects={projects}
         selectedProjectId={selectedProjectId}
@@ -156,21 +158,27 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
         onNavigate={setCurrentView}
       />
 
-      <div className="flex-1 flex flex-col overflow-auto relative z-20">
+      <div className="relative z-20 flex flex-1 flex-col overflow-auto">
         <Header
           currentView={currentView}
           selectedProject={selectedProject}
           selectedHobbit={selectedHobbit}
-          onAddClick={currentView === 'project' ? () => setShowProjectForm(true) : undefined}
+          onAddClick={
+            currentView === "project"
+              ? () => setShowProjectForm(true)
+              : undefined
+          }
         />
 
         <main className="flex-1">
           {/* Remove padding that was breaking desktop */}
-          {currentView === 'project' && (
+          {currentView === "project" && (
             <ProjectDetail
               project={selectedProject || null}
               hobbits={
-                selectedProjectId ? hobbits.filter((h) => h.projectId === selectedProjectId) : []
+                selectedProjectId
+                  ? hobbits.filter((h) => h.projectId === selectedProjectId)
+                  : []
               }
               novels={
                 selectedProjectId
@@ -183,7 +191,9 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
               onUpdateProject={(id, updates) => {
                 setProjects(
                   projects.map((p) =>
-                    p.id === id ? { ...p, ...updates, updatedAt: Date.now() } : p
+                    p.id === id
+                      ? { ...p, ...updates, updatedAt: Date.now() }
+                      : p
                   )
                 );
               }}
@@ -204,12 +214,12 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
                 );
                 setProjects(projects.filter((p) => p.id !== id));
                 setSelectedProjectId(null);
-                setCurrentView('project');
+                setCurrentView("project");
               }}
             />
           )}
 
-          {currentView === 'hobbit' && selectedProjectId && (
+          {currentView === "hobbit" && selectedProjectId && (
             <HobbitCanvas
               projectId={selectedProjectId}
               hobbits={hobbits.filter((h) => h.projectId === selectedProjectId)}
@@ -218,7 +228,9 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
               onUpdateHobbit={(id, updates) => {
                 setHobbits(
                   hobbits.map((h) =>
-                    h.id === id ? { ...h, ...updates, updatedAt: Date.now() } : h
+                    h.id === id
+                      ? { ...h, ...updates, updatedAt: Date.now() }
+                      : h
                   )
                 );
               }}
@@ -228,27 +240,35 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
               onCreateNovel={(novel) => {
                 setNovels([...novels, novel]);
                 // 完了したHobbitのDesignを削除
-                setDesigns(designs.filter((d) => d.hobbitId !== novel.hobbitId));
+                setDesigns(
+                  designs.filter((d) => d.hobbitId !== novel.hobbitId)
+                );
                 setSelectedHobbitId(null); // Hobbit選択をリセット
-                setCurrentView('novel');
+                setCurrentView("novel");
               }}
             />
           )}
 
-          {currentView === 'design' && (
+          {currentView === "design" && (
             <>
               {selectedHobbitId && selectedHobbit ? (
                 <>
-                  {selectedHobbit.quadrant === 'design' ? (
+                  {selectedHobbit.quadrant === "design" ? (
                     <DesignView
                       hobbitId={selectedHobbitId}
                       hobbit={selectedHobbit}
-                      designs={designs.filter((d) => d.hobbitId === selectedHobbitId)}
-                      onCreateDesign={(design) => setDesigns([...designs, design])}
+                      designs={designs.filter(
+                        (d) => d.hobbitId === selectedHobbitId
+                      )}
+                      onCreateDesign={(design) =>
+                        setDesigns([...designs, design])
+                      }
                       onUpdateDesign={(id, updates) => {
                         setDesigns(
                           designs.map((d) =>
-                            d.id === id ? { ...d, ...updates, updatedAt: Date.now() } : d
+                            d.id === id
+                              ? { ...d, ...updates, updatedAt: Date.now() }
+                              : d
                           )
                         );
                       }}
@@ -266,11 +286,11 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
                       }}
                       onCreateNovel={(novel) => {
                         setNovels([...novels, novel]);
-                        setCurrentView('novel');
+                        setCurrentView("novel");
                       }}
                     />
-                  ) : selectedHobbit.quadrant === 'hold_delete' ||
-                    selectedHobbit.quadrant === 'leave_action' ? (
+                  ) : selectedHobbit.quadrant === "hold_delete" ||
+                    selectedHobbit.quadrant === "leave_action" ? (
                     <HobbitCheckView
                       hobbitId={selectedHobbitId}
                       hobbit={selectedHobbit}
@@ -286,20 +306,26 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
                       onCreateNovel={(novel) => {
                         setNovels([...novels, novel]);
                         // 完了したHobbitのDesignを削除
-                        setDesigns(designs.filter((d) => d.hobbitId !== selectedHobbitId));
+                        setDesigns(
+                          designs.filter((d) => d.hobbitId !== selectedHobbitId)
+                        );
                         setSelectedHobbitId(null); // Hobbit選択をリセット
-                        setCurrentView('novel');
+                        setCurrentView("novel");
                       }}
                     />
                   ) : (
                     <ActionView
                       hobbitId={selectedHobbitId}
                       hobbit={selectedHobbit}
-                      designs={designs.filter((d) => d.hobbitId === selectedHobbitId)}
+                      designs={designs.filter(
+                        (d) => d.hobbitId === selectedHobbitId
+                      )}
                       onUpdateDesign={(id, updates) => {
                         setDesigns(
                           designs.map((d) =>
-                            d.id === id ? { ...d, ...updates, updatedAt: Date.now() } : d
+                            d.id === id
+                              ? { ...d, ...updates, updatedAt: Date.now() }
+                              : d
                           )
                         );
                       }}
@@ -315,9 +341,11 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
                       onCreateNovel={(novel) => {
                         setNovels([...novels, novel]);
                         // 完了したHobbitのDesignを削除
-                        setDesigns(designs.filter((d) => d.hobbitId !== selectedHobbitId));
+                        setDesigns(
+                          designs.filter((d) => d.hobbitId !== selectedHobbitId)
+                        );
                         setSelectedHobbitId(null); // Hobbit選択をリセット
-                        setCurrentView('novel');
+                        setCurrentView("novel");
                       }}
                     />
                   )}
@@ -334,18 +362,30 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
             </>
           )}
 
-          {currentView === 'novel' && selectedProjectId && (
+          {currentView === "novel" && selectedProjectId && (
             <>
               {selectedNovelId && selectedNovel ? (
                 (() => {
-                  console.log('Rendering NovelDetail:', { selectedNovelId, selectedNovel });
-                  const novelHobbit = hobbits.find((h) => h.id === selectedNovel.hobbitId);
-                  const novelDesign = designs.find((d) => d.id === selectedNovel.designId);
-                  console.log('Found hobbit and design:', { novelHobbit, novelDesign });
+                  console.log("Rendering NovelDetail:", {
+                    selectedNovelId,
+                    selectedNovel,
+                  });
+                  const novelHobbit = hobbits.find(
+                    (h) => h.id === selectedNovel.hobbitId
+                  );
+                  const novelDesign = designs.find(
+                    (d) => d.id === selectedNovel.designId
+                  );
+                  console.log("Found hobbit and design:", {
+                    novelHobbit,
+                    novelDesign,
+                  });
 
                   if (!novelHobbit) {
                     return (
-                      <div className="text-center py-20 text-gray-500">Hobbitが見つかりません</div>
+                      <div className="py-20 text-center text-gray-500">
+                        Hobbitが見つかりません
+                      </div>
                     );
                   }
 
@@ -355,19 +395,30 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
                       hobbit={novelHobbit}
                       design={novelDesign}
                       onUpdate={(id, updates) => {
-                        setNovels(novels.map((n) => (n.id === id ? { ...n, ...updates } : n)));
+                        setNovels(
+                          novels.map((n) =>
+                            n.id === id ? { ...n, ...updates } : n
+                          )
+                        );
                       }}
                       onDelete={(id) => {
-                        console.log('Deleting novel:', id);
+                        console.log("Deleting novel:", id);
                         const novelToDelete = novels.find((n) => n.id === id);
                         const updatedNovels = novels.filter((n) => n.id !== id);
-                        console.log('Updated novels:', updatedNovels);
+                        console.log("Updated novels:", updatedNovels);
                         setNovels(updatedNovels);
 
                         // Novelに紐づいているHobbitも削除
                         if (novelToDelete) {
-                          console.log('Deleting associated hobbit:', novelToDelete.hobbitId);
-                          setHobbits(hobbits.filter((h) => h.id !== novelToDelete.hobbitId));
+                          console.log(
+                            "Deleting associated hobbit:",
+                            novelToDelete.hobbitId
+                          );
+                          setHobbits(
+                            hobbits.filter(
+                              (h) => h.id !== novelToDelete.hobbitId
+                            )
+                          );
                         }
 
                         setSelectedNovelId(null);
@@ -390,10 +441,12 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
                     // Novelに紐づいているHobbitも削除
                     if (novelToDelete) {
                       console.log(
-                        'Deleting associated hobbit from NovelView:',
+                        "Deleting associated hobbit from NovelView:",
                         novelToDelete.hobbitId
                       );
-                      setHobbits(hobbits.filter((h) => h.id !== novelToDelete.hobbitId));
+                      setHobbits(
+                        hobbits.filter((h) => h.id !== novelToDelete.hobbitId)
+                      );
                     }
                   }}
                 />
@@ -401,9 +454,9 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
             </>
           )}
 
-          {currentView === 'settings' && (
+          {currentView === "settings" && (
             <UserSettingsPage
-              onBack={() => setCurrentView('project')}
+              onBack={() => setCurrentView("project")}
               onLogout={() => {
                 if (onLogout) {
                   onLogout();
@@ -415,7 +468,10 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
       </div>
 
       {showProjectForm && (
-        <ProjectForm onSubmit={handleCreateProject} onCancel={() => setShowProjectForm(false)} />
+        <ProjectForm
+          onSubmit={handleCreateProject}
+          onCancel={() => setShowProjectForm(false)}
+        />
       )}
     </div>
   );

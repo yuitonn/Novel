@@ -1,21 +1,26 @@
-import React, { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import React, { useState } from "react";
+import { ArrowLeft } from "lucide-react";
 
 // 画像パスを定数として定義（ローカル開発用）
-const logoImage = '/images/logo.png';
+const logoImage = "/images/logo.png";
 
 interface AuthPageProps {
   onBack: () => void;
   onLogin: () => void;
   onSignup?: () => void;
-  defaultMode?: 'login' | 'signup';
+  defaultMode?: "login" | "signup";
 }
 
-export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: AuthPageProps) {
-  const [isLogin, setIsLogin] = useState(defaultMode === 'login');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
+export function AuthPage({
+  onBack,
+  onLogin,
+  onSignup,
+  defaultMode = "login",
+}: AuthPageProps) {
+  const [isLogin, setIsLogin] = useState(defaultMode === "login");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,39 +39,45 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-6">
+    <div className="flex min-h-screen items-center justify-center bg-white p-6">
       <div className="w-full max-w-md">
         {/* Back Button */}
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-12 transition-colors"
+          className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
         >
-          <ArrowLeft className="w-5 h-5" />
+          <ArrowLeft className="h-5 w-5" />
           <span>戻る</span>
         </button>
 
         {/* Auth Card */}
-        <div className="bg-white border border-gray-200 rounded-3xl shadow-sm p-10">
+        <div className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm">
           {/* Logo */}
-          <div className="text-center mb-12">
-            <img src={logoImage} alt="Novel" className="h-16 mx-auto mb-6" />
-            <p className="text-xl text-gray-700">{isLogin ? 'おかえりなさい' : 'はじめまして！'}</p>
+          <div className="mb-12 text-center">
+            <img src={logoImage} alt="Novel" className="mx-auto mb-6 h-16" />
+            <p className="text-xl text-gray-700">
+              {isLogin ? "おかえりなさい" : "はじめまして！"}
+            </p>
           </div>
 
           {/* Toggle */}
-          <div className="flex gap-2 mb-8 bg-gray-100 rounded-full p-1">
+          <div className="mb-8 flex gap-2 rounded-full bg-gray-100 p-1">
             <button
               onClick={() => setIsLogin(true)}
-              className={`flex-1 py-3 rounded-full transition-all duration-300 ${
-                isLogin ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'
+              className={`flex-1 rounded-full py-3 transition-all duration-300 ${
+                isLogin
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-600 hover:text-gray-900"
               }`}
             >
               ログイン
             </button>
             <button
               onClick={() => setIsLogin(false)}
-              className={`flex-1 py-3 rounded-full transition-all duration-300 ${
-                !isLogin ? 'bg-white shadow-sm text-gray-900' : 'text-gray-600 hover:text-gray-900'
+              className={`flex-1 rounded-full py-3 transition-all duration-300 ${
+                !isLogin
+                  ? "bg-white text-gray-900 shadow-sm"
+                  : "text-gray-600 hover:text-gray-900"
               }`}
             >
               新規登録
@@ -77,7 +88,10 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
           <form onSubmit={handleSubmit} className="space-y-5">
             {!isLogin && (
               <div>
-                <label htmlFor="name" className="block text-sm text-gray-700 mb-2">
+                <label
+                  htmlFor="name"
+                  className="mb-2 block text-sm text-gray-700"
+                >
                   お名前
                 </label>
                 <input
@@ -85,7 +99,7 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all"
+                  className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                   placeholder="山田太郎"
                   required={!isLogin}
                 />
@@ -93,7 +107,10 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm text-gray-700 mb-2">
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm text-gray-700"
+              >
                 メールアドレス
               </label>
               <input
@@ -101,14 +118,17 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all"
+                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="example@email.com"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm text-gray-700 mb-2">
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm text-gray-700"
+              >
                 パスワード
               </label>
               <input
@@ -116,7 +136,7 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all"
+                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="••••••••"
                 required
               />
@@ -126,7 +146,7 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
               <div className="text-right">
                 <button
                   type="button"
-                  className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                  className="text-sm text-gray-600 transition-colors hover:text-gray-900"
                 >
                   パスワードを忘れた方
                 </button>
@@ -135,26 +155,32 @@ export function AuthPage({ onBack, onLogin, onSignup, defaultMode = 'login' }: A
 
             <button
               type="submit"
-              className="w-full py-4 bg-black text-white rounded-xl hover:bg-gray-800 transition-all duration-300 hover:scale-105 mt-6"
+              className="mt-6 w-full rounded-xl bg-black py-4 text-white transition-all duration-300 hover:scale-105 hover:bg-gray-800"
             >
-              {isLogin ? 'ログイン' : '登録する'}
+              {isLogin ? "ログイン" : "登録する"}
             </button>
           </form>
         </div>
 
         {/* Footer */}
-        <p className="text-center text-sm text-gray-500 mt-6">
+        <p className="mt-6 text-center text-sm text-gray-500">
           {isLogin ? (
             <>
-              アカウントをお持ちでない方は{' '}
-              <button onClick={() => setIsLogin(false)} className="text-gray-900 hover:underline">
+              アカウントをお持ちでない方は{" "}
+              <button
+                onClick={() => setIsLogin(false)}
+                className="text-gray-900 hover:underline"
+              >
                 新規登録
               </button>
             </>
           ) : (
             <>
-              すでにアカウントをお持ちの方は{' '}
-              <button onClick={() => setIsLogin(true)} className="text-gray-900 hover:underline">
+              すでにアカウントをお持ちの方は{" "}
+              <button
+                onClick={() => setIsLogin(true)}
+                className="text-gray-900 hover:underline"
+              >
                 ログイン
               </button>
             </>

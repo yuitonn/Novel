@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ArrowRight, MoreVertical, Pencil, Trash2 } from 'lucide-react';
-import type { Project } from '../../../types';
+import React, { useState, useRef, useEffect } from "react";
+import { ArrowRight, MoreVertical, Pencil, Trash2 } from "lucide-react";
+import type { Project } from "../../../types";
 
 interface ProjectCardProps {
   project: Project;
@@ -10,7 +10,13 @@ interface ProjectCardProps {
   onDelete: () => void;
 }
 
-export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: ProjectCardProps) {
+export function ProjectCard({
+  project,
+  color,
+  onSelect,
+  onUpdate,
+  onDelete,
+}: ProjectCardProps) {
   const [showMenu, setShowMenu] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [name, setName] = useState(project.name);
@@ -23,8 +29,8 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
         setShowMenu(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const handleSave = () => {
@@ -34,10 +40,10 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
 
   if (isEditing) {
     return (
-      <div className="p-10 bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg border border-white/60">
-        <div className="flex items-start gap-8 mb-8">
+      <div className="rounded-3xl border border-white/60 bg-white/90 p-10 shadow-lg backdrop-blur-sm">
+        <div className="mb-8 flex items-start gap-8">
           <div
-            className="w-24 h-24 flex-shrink-0 rounded-2xl shadow-md"
+            className="h-24 w-24 flex-shrink-0 rounded-2xl shadow-md"
             style={{ backgroundColor: color.bg }}
           />
           <div className="flex-1">
@@ -45,13 +51,13 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-6 py-4 bg-white rounded-2xl border border-gray-200/50 shadow-sm mb-5 focus:outline-none focus:ring-2 focus:ring-blue-300/50 transition-all text-base tracking-wide"
+              className="mb-5 w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
               placeholder="プロジェクト名"
             />
             <textarea
               value={doText}
               onChange={(e) => setDoText(e.target.value)}
-              className="w-full px-6 py-4 bg-white rounded-2xl border border-gray-200/50 shadow-sm min-h-[120px] focus:outline-none focus:ring-2 focus:ring-blue-300/50 transition-all text-base tracking-wide leading-relaxed"
+              className="min-h-[120px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
               placeholder="達成したいこと"
             />
           </div>
@@ -59,7 +65,7 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
         <div className="flex gap-4">
           <button
             onClick={handleSave}
-            className="px-8 py-4 bg-gradient-to-r from-blue-500 to-blue-400 text-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 text-base tracking-wide"
+            className="rounded-2xl bg-gradient-to-r from-blue-500 to-blue-400 px-8 py-4 text-base tracking-wide text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
           >
             保存
           </button>
@@ -69,7 +75,7 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
               setName(project.name);
               setDoText(project.do);
             }}
-            className="px-8 py-4 bg-gray-100 text-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 hover:scale-105 text-base tracking-wide"
+            className="rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
           >
             キャンセル
           </button>
@@ -79,47 +85,47 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
   }
 
   return (
-    <div className="relative group">
+    <div className="group relative">
       <div
         onClick={onSelect}
-        className="p-10 bg-white/90 backdrop-blur-sm rounded-3xl cursor-pointer shadow-lg hover:shadow-2xl border border-white/60 transition-all duration-300 hover:-translate-y-1"
+        className="cursor-pointer rounded-3xl border border-white/60 bg-white/90 p-10 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
       >
         {/* Menu */}
-        <div className="absolute top-7 right-7" ref={menuRef}>
+        <div className="absolute right-7 top-7" ref={menuRef}>
           <button
             onClick={(e) => {
               e.stopPropagation();
               setShowMenu(!showMenu);
             }}
-            className="p-3 rounded-xl hover:bg-gray-100/80 opacity-0 group-hover:opacity-100 transition-all duration-300"
+            className="rounded-xl p-3 opacity-0 transition-all duration-300 hover:bg-gray-100/80 group-hover:opacity-100"
           >
-            <MoreVertical className="w-5 h-5 text-gray-500" />
+            <MoreVertical className="h-5 w-5 text-gray-500" />
           </button>
 
           {showMenu && (
-            <div className="absolute right-0 mt-3 w-48 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-white/60 overflow-hidden z-10">
+            <div className="absolute right-0 z-10 mt-3 w-48 overflow-hidden rounded-2xl border border-white/60 bg-white/95 shadow-xl backdrop-blur-md">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setIsEditing(true);
                   setShowMenu(false);
                 }}
-                className="w-full flex items-center gap-3.5 px-6 py-4 text-sm text-gray-700 hover:bg-blue-50/80 transition-colors tracking-wide"
+                className="flex w-full items-center gap-3.5 px-6 py-4 text-sm tracking-wide text-gray-700 transition-colors hover:bg-blue-50/80"
               >
-                <Pencil className="w-4 h-4" />
+                <Pencil className="h-4 w-4" />
                 <span>編集</span>
               </button>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (confirm('このプロジェクトを削除しますか？')) {
+                  if (confirm("このプロジェクトを削除しますか？")) {
                     onDelete();
                   }
                   setShowMenu(false);
                 }}
-                className="w-full flex items-center gap-3.5 px-6 py-4 text-sm text-red-600 hover:bg-red-50/80 border-t border-gray-100/50 transition-colors tracking-wide"
+                className="flex w-full items-center gap-3.5 border-t border-gray-100/50 px-6 py-4 text-sm tracking-wide text-red-600 transition-colors hover:bg-red-50/80"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="h-4 w-4" />
                 <span>削除</span>
               </button>
             </div>
@@ -130,27 +136,27 @@ export function ProjectCard({ project, color, onSelect, onUpdate, onDelete }: Pr
         <div className="flex items-start gap-8">
           {/* Icon */}
           <div
-            className="w-24 h-24 flex-shrink-0 rounded-2xl shadow-md"
+            className="h-24 w-24 flex-shrink-0 rounded-2xl shadow-md"
             style={{ backgroundColor: color.bg }}
           />
 
           {/* Text */}
-          <div className="flex-1 min-w-0 pt-2">
-            <h3 className="text-gray-800 tracking-wide">{project.name}</h3>
+          <div className="min-w-0 flex-1 pt-2">
+            <h3 className="tracking-wide text-gray-800">{project.name}</h3>
           </div>
 
           {/* Arrow */}
           <div className="flex-shrink-0 pt-2">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-blue-50 flex items-center justify-center group-hover:from-blue-200 group-hover:to-blue-100 transition-all duration-300 shadow-sm">
-              <ArrowRight className="w-5 h-5 text-blue-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-blue-50 shadow-sm transition-all duration-300 group-hover:from-blue-200 group-hover:to-blue-100">
+              <ArrowRight className="h-5 w-5 text-blue-500" />
             </div>
           </div>
         </div>
 
         {/* Progress bars */}
-        <div className="flex gap-4 mt-8 ml-32">
-          <div className="flex-1 h-2.5 bg-gradient-to-r from-blue-200 to-blue-100 rounded-full shadow-sm" />
-          <div className="flex-1 h-2.5 bg-gradient-to-r from-purple-200 to-purple-100 rounded-full shadow-sm" />
+        <div className="ml-32 mt-8 flex gap-4">
+          <div className="h-2.5 flex-1 rounded-full bg-gradient-to-r from-blue-200 to-blue-100 shadow-sm" />
+          <div className="h-2.5 flex-1 rounded-full bg-gradient-to-r from-purple-200 to-purple-100 shadow-sm" />
         </div>
       </div>
     </div>

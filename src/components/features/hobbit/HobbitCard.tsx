@@ -1,7 +1,13 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { CheckCircle2, Circle, MoreVertical, Trash2, MoveRight } from 'lucide-react';
-import type { Hobbit, QuadrantType } from '../../../types';
-import { QUADRANTS } from '../../../constants/quadrants';
+import React, { useState, useRef, useEffect } from "react";
+import {
+  CheckCircle2,
+  Circle,
+  MoreVertical,
+  Trash2,
+  MoveRight,
+} from "lucide-react";
+import type { Hobbit, QuadrantType } from "../../../types";
+import { QUADRANTS } from "../../../constants/quadrants";
 
 interface HobbitCardProps {
   hobbit: Hobbit;
@@ -11,7 +17,13 @@ interface HobbitCardProps {
   onDelete: () => void;
 }
 
-export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: HobbitCardProps) {
+export function HobbitCard({
+  hobbit,
+  quadrant,
+  onSelect,
+  onUpdate,
+  onDelete,
+}: HobbitCardProps) {
   const [showMenu, setShowMenu] = useState(false);
   const [showQuadrantMenu, setShowQuadrantMenu] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -23,14 +35,14 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
         setShowQuadrantMenu(false);
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const showBadge =
     quadrant.badge &&
-    ((quadrant.id === 'design' && !hobbit.hasDesign) ||
-      (quadrant.id === 'leave_action' && !hobbit.isLeft));
+    ((quadrant.id === "design" && !hobbit.hasDesign) ||
+      (quadrant.id === "leave_action" && !hobbit.isLeft));
 
   const handleMoveQuadrant = (newQuadrant: QuadrantType) => {
     onUpdate({ quadrant: newQuadrant });
@@ -39,25 +51,25 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
   };
 
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-4 hover:shadow-sm transition-shadow cursor-pointer relative group">
-      <div className="absolute top-2 right-2" ref={menuRef}>
+    <div className="group relative cursor-pointer rounded-lg border border-gray-200 bg-white p-4 transition-shadow hover:shadow-sm">
+      <div className="absolute right-2 top-2" ref={menuRef}>
         <button
           onClick={(e) => {
             e.stopPropagation();
             setShowMenu(!showMenu);
           }}
-          className="p-1 rounded hover:bg-gray-100 opacity-0 group-hover:opacity-100 transition-opacity"
+          className="rounded p-1 opacity-0 transition-opacity hover:bg-gray-100 group-hover:opacity-100"
         >
-          <MoreVertical className="w-4 h-4 text-gray-500" />
+          <MoreVertical className="h-4 w-4 text-gray-500" />
         </button>
 
         {showMenu && (
-          <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-10">
+          <div className="absolute right-0 z-10 mt-2 w-48 rounded-lg border border-gray-200 bg-white shadow-lg">
             <button
               onClick={() => setShowQuadrantMenu(!showQuadrantMenu)}
-              className="w-full flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-50"
+              className="flex w-full items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-50"
             >
-              <MoveRight className="w-4 h-4" />
+              <MoveRight className="h-4 w-4" />
               <span>象限を移動</span>
             </button>
             {showQuadrantMenu && (
@@ -68,7 +80,7 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
                       <button
                         key={q.id}
                         onClick={() => handleMoveQuadrant(q.id)}
-                        className={`w-full text-left px-8 py-2 text-sm ${q.textColor} hover:bg-gray-50`}
+                        className={`w-full px-8 py-2 text-left text-sm ${q.textColor} hover:bg-gray-50`}
                       >
                         {q.label}
                       </button>
@@ -79,14 +91,14 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                if (confirm('このHobbitを削除しますか？')) {
+                if (confirm("このHobbitを削除しますか？")) {
                   onDelete();
                 }
                 setShowMenu(false);
               }}
-              className="w-full flex items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50 border-t"
+              className="flex w-full items-center gap-2 border-t px-4 py-2 text-red-600 hover:bg-red-50"
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className="h-4 w-4" />
               <span>削除</span>
             </button>
           </div>
@@ -97,7 +109,7 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
         {showBadge && (
           <div className="mb-2">
             <span
-              className={`inline-block px-2 py-1 ${quadrant.badgeColor} text-white text-xs rounded`}
+              className={`inline-block px-2 py-1 ${quadrant.badgeColor} rounded text-xs text-white`}
             >
               {quadrant.badge}
             </span>
@@ -105,7 +117,7 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
         )}
 
         <div className="flex items-start gap-2 pr-6">
-          {hobbit.quadrant === 'design' && (
+          {hobbit.quadrant === "design" && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -114,14 +126,14 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
               className="mt-1 flex-shrink-0"
             >
               {hobbit.hasDesign ? (
-                <CheckCircle2 className="w-5 h-5 text-blue-600" />
+                <CheckCircle2 className="h-5 w-5 text-blue-600" />
               ) : (
-                <Circle className="w-5 h-5 text-gray-400" />
+                <Circle className="h-5 w-5 text-gray-400" />
               )}
             </button>
           )}
 
-          {hobbit.quadrant === 'leave_action' && (
+          {hobbit.quadrant === "leave_action" && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -130,16 +142,18 @@ export function HobbitCard({ hobbit, quadrant, onSelect, onUpdate, onDelete }: H
               className="mt-1 flex-shrink-0"
             >
               {hobbit.isLeft ? (
-                <CheckCircle2 className="w-5 h-5 text-green-600" />
+                <CheckCircle2 className="h-5 w-5 text-green-600" />
               ) : (
-                <Circle className="w-5 h-5 text-gray-400" />
+                <Circle className="h-5 w-5 text-gray-400" />
               )}
             </button>
           )}
 
           <div className="flex-1">
-            <h4 className="text-gray-900 mb-1">{hobbit.title}</h4>
-            {hobbit.description && <p className="text-sm text-gray-600">{hobbit.description}</p>}
+            <h4 className="mb-1 text-gray-900">{hobbit.title}</h4>
+            {hobbit.description && (
+              <p className="text-sm text-gray-600">{hobbit.description}</p>
+            )}
           </div>
         </div>
       </div>

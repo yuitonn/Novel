@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
-import { NOVEL_LABELS } from '../../../constants/labels';
-import type { NovelLabelType, Novel } from '../../../types';
+import React, { useState } from "react";
+import { X } from "lucide-react";
+import { NOVEL_LABELS } from "../../../constants/labels";
+import type { NovelLabelType, Novel } from "../../../types";
 
 interface NovelLabelModalProps {
   designId: string;
@@ -16,8 +16,10 @@ export function NovelLabelModal({
   onClose,
   onCreateNovel,
 }: NovelLabelModalProps) {
-  const [selectedLabel, setSelectedLabel] = useState<NovelLabelType | null>(null);
-  const [note, setNote] = useState('');
+  const [selectedLabel, setSelectedLabel] = useState<NovelLabelType | null>(
+    null
+  );
+  const [note, setNote] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,7 +30,7 @@ export function NovelLabelModal({
         hobbitId,
         label: selectedLabel,
         note: note.trim() || undefined,
-        content: '', // 空の記事コンテンツ
+        content: "", // 空の記事コンテンツ
         isPublished: false, // デフォルトは非公開
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -39,31 +41,38 @@ export function NovelLabelModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-md w-full border border-white/60 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between p-5 border-b border-gray-200/50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
+      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/60 bg-white shadow-2xl">
+        <div className="flex items-center justify-between border-b border-gray-200/50 p-5">
           <div>
-            <h2 className="text-gray-900 mb-1">振り返りを記録</h2>
-            <p className="text-sm text-gray-600 tracking-wide">完了おめでとうございます！</p>
+            <h2 className="mb-1 text-gray-900">振り返りを記録</h2>
+            <p className="text-sm tracking-wide text-gray-600">
+              完了おめでとうございます！
+            </p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-gray-100 transition-colors">
-            <X className="w-5 h-5 text-gray-500" />
+          <button
+            onClick={onClose}
+            className="rounded-xl p-2 transition-colors hover:bg-gray-100"
+          >
+            <X className="h-5 w-5 text-gray-500" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5">
           <div className="mb-5">
-            <label className="block text-gray-700 mb-2 tracking-wide">ラベルを選択</label>
+            <label className="mb-2 block tracking-wide text-gray-700">
+              ラベルを選択
+            </label>
             <div className="grid grid-cols-2 gap-2">
               {NOVEL_LABELS.map((label) => (
                 <button
                   key={label.id}
                   type="button"
                   onClick={() => setSelectedLabel(label.id)}
-                  className={`px-3 py-2.5 rounded-xl transition-all duration-200 tracking-wide ${
+                  className={`rounded-xl px-3 py-2.5 tracking-wide transition-all duration-200 ${
                     selectedLabel === label.id
-                      ? `${label.color} ${label.textColor} ring-2 ring-offset-2 shadow-lg scale-105`
-                      : 'bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:from-gray-200 hover:to-gray-100 hover:scale-105'
+                      ? `${label.color} ${label.textColor} scale-105 shadow-lg ring-2 ring-offset-2`
+                      : "bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100"
                   }`}
                 >
                   {label.label}
@@ -73,14 +82,17 @@ export function NovelLabelModal({
           </div>
 
           <div className="mb-5">
-            <label htmlFor="note" className="block text-gray-700 mb-2 tracking-wide">
+            <label
+              htmlFor="note"
+              className="mb-2 block tracking-wide text-gray-700"
+            >
               メモ（任意）
             </label>
             <textarea
               id="note"
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 min-h-[100px] tracking-wide resize-none"
+              className="min-h-[100px] w-full resize-none rounded-xl border border-gray-300 px-4 py-3 tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="気づきや学びを記録しましょう"
             />
           </div>
@@ -89,10 +101,10 @@ export function NovelLabelModal({
             <button
               type="submit"
               disabled={!selectedLabel}
-              className={`w-full px-5 py-3 rounded-xl transition-all duration-200 tracking-wide ${
+              className={`w-full rounded-xl px-5 py-3 tracking-wide transition-all duration-200 ${
                 selectedLabel
-                  ? 'bg-gradient-to-r from-blue-500 to-blue-400 text-white hover:shadow-lg hover:scale-105'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white hover:scale-105 hover:shadow-lg"
+                  : "cursor-not-allowed bg-gray-300 text-gray-500"
               }`}
             >
               記録する
@@ -100,7 +112,7 @@ export function NovelLabelModal({
             <button
               type="button"
               onClick={onClose}
-              className="w-full px-5 py-2.5 bg-white text-gray-600 rounded-xl hover:bg-gray-50 transition-all duration-200 tracking-wide border border-gray-300"
+              className="w-full rounded-xl border border-gray-300 bg-white px-5 py-2.5 tracking-wide text-gray-600 transition-all duration-200 hover:bg-gray-50"
             >
               後で記録する
             </button>

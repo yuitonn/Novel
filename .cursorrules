@@ -1,0 +1,473 @@
+# Novel App - Development Rules & Best Practices
+
+## 🎯 Project Overview
+Novel is a task management app for students and freelancers using React + TypeScript + Vite + Convex + Stripe.
+
+## 📁 Architecture Principles
+
+### Directory Structure (MANDATORY)
+```
+src/
+├── components/          # Shared UI components only
+├── config/             # Environment variables, constants, SDK setup
+├── features/           # Feature-based modules (MAIN ARCHITECTURE)
+│   └── [feature]/
+│       ├── api/        # API calls & loaders specific to this feature
+│       ├── components/ # Feature-specific components
+│       ├── hooks/      # Feature-specific custom hooks
+│       ├── routes.tsx  # Feature-specific route definitions
+│       ├── types/      # Feature-specific type definitions
+│       └── index.ts    # Barrel export (public interface)
+├── hooks/              # Shared custom hooks
+├── layouts/            # App-wide layout components
+├── pages/              # Route components (thin wrappers)
+├── services/           # Shared API clients
+├── stores/             # Global state management
+├── types/              # Shared type definitions
+└── utils/              # Pure utility functions
+```
+
+### NEVER DO (Anti-patterns)
+- ❌ Giant App.tsx with multiple useState for routing
+- ❌ All components in one directory
+- ❌ Inline route definitions in main router file
+- ❌ Magic strings for routes/paths
+- ❌ Components mixing data fetching with presentation
+- ❌ Deep relative imports (../../../)
+
+## 🛣️ Routing Rules
+
+### Use createBrowserRouter (MANDATORY)
+```typescript
+// ✅ CORRECT - Modern React Router v6
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RootLayout />,
+    children: [...publicRoutes],
+  },
+  {
+    path: "/app", 
+    element: <ProtectedRoute />,
+    children: [...appRoutes],
+  },
+]);
+
+// ❌ WRONG - Legacy pattern
+<BrowserRouter>
+  <Routes>
+    <Route path="/" element={<Page />} />
+  </Routes>
+</BrowserRouter>
+```
+
+### Route Organization (MANDATORY)
+```typescript
+// ✅ CORRECT - Feature-based route splitting
+// features/projects/routes.tsx
+export const projectRoutes = {
+  path: "projects",
+  children: [
+    { index: true, lazy: () => import('./pages/ProjectList') },
+    { path: ":id", lazy: () => import('./pages/ProjectDetail') },
+  ],
+};
+
+// ❌ WRONG - Monolithic router file
+// All routes in one giant array
+```
+
+### Lazy Loading (MANDATORY for all routes except index)
+```typescript
+// ✅ CORRECT
+{
+  path: "projects/:id",
+  lazy: () => import("./pages/ProjectDetail").then(m => ({
+    Component: m.ProjectDetailPage,
+    loader: m.projectDetailLoader,
+  })),
+}
+
+// ❌ WRONG - Eager loading everything
+element: <ProjectDetailPage />
+```
+
+### Type-safe Path Management (MANDATORY)
+```typescript
+// ✅ CORRECT - Path constants
+export const PATHS = {
+  PROJECT_DETAIL: (id: string) => `/app/projects/${id}`,
+} as const;
+
+// Usage
+navigate(PATHS.PROJECT_DETAIL(projectId));
+
+// ❌ WRONG - Magic strings
+navigate(`/app/projects/${projectId}`);
+```
+
+## 🏗️ Component Architecture
+
+### Container/Presentation Pattern (MANDATORY)
+```typescript
+// ✅ CORRECT - Separated concerns
+// ProjectContainer.tsx (logic)
+export const ProjectContainer = () => {
+  const { projects, loading, error } = useProjects();
+  return <ProjectPresentation projects={projects} loading={loading} />;
+};
+
+// ProjectPresentation.tsx (UI only)
+type Props = { projects: Project[]; loading: boolean; };
+export const ProjectPresentation = ({ projects, loading }: Props) => {
+  if (loading) return <Skeleton />;
+  return <div>{projects.map(...)}</div>;
+};
+
+// ❌ WRONG - Mixed concerns
+export const ProjectList = () => {
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(false);
+  
+  useEffect(() => {
+    fetchProjects().then(setProjects); // Logic mixed with UI
+  }, []);
+  
+  return <div>...</div>;
+};
+```
+
+### Barrel Exports (MANDATORY)
+```typescript
+// ✅ CORRECT - features/auth/index.ts
+export { AuthContainer as Auth } from './components/AuthContainer';
+export { useAuth } from './hooks/useAuth';
+export type { AuthUser } from './types';
+
+// Usage
+import { Auth, useAuth } from '@/features/auth';
+
+// ❌ WRONG - Direct imports
+import { AuthContainer } from '@/features/auth/components/AuthContainer';
+```
+
+## 📝 Code Style Rules
+
+### Import Organization (MANDATORY)
+```typescript
+// ✅ CORRECT order
+// 1. React & external libraries
+import React, { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+
+// 2. Internal absolute imports (@/)
+import { Button } from '@/components/ui/button';
+import { useAuth } from '@/features/auth';
+
+// 3. Relative imports
+import { LocalComponent } from './LocalComponent';
+
+// 4. Type-only imports
+import type { User } from '@/types';
+
+// ❌ WRONG - Random order or missing type keywords
+```
+
+### State Management (MANDATORY)
+```typescript
+// ✅ CORRECT - Functional updates
+setCount(prev => prev + 1);
+
+// ✅ CORRECT - Derived state
+const canSave = useMemo(() => 
+  name.length > 0 && email.includes('@'), [name, email]
+);
+
+// ❌ WRONG - Direct state updates
+setCount(count + 1);
+
+// ❌ WRONG - Unnecessary state for derived values
+const [canSave, setCanSave] = useState(false);
+```
+
+### Conditional Rendering (MANDATORY)
+```typescript
+// ✅ CORRECT - Early return for complex conditions
+if (isError) return <ErrorPage />;
+if (isLoading) return <LoadingSpinner />;
+return <DataComponent data={data} />;
+
+// ✅ CORRECT - Simple boolean conditions
+{isActive && <StatusBadge />}
+
+// ✅ CORRECT - Avoid 0 display bug
+{items.length > 0 && <List items={items} />}
+
+// ❌ WRONG - Nested ternary
+{isError ? <Error /> : isLoading ? <Loading /> : <Data />}
+
+// ❌ WRONG - 0 display bug
+{items.length && <List items={items} />}
+```
+
+### Props & Component Design (MANDATORY)
+```typescript
+// ✅ CORRECT - Explicit prop destructuring with defaults
+type Props = {
+  title: string;
+  size?: 'small' | 'large';
+};
+
+export const Header = ({ title, size = 'small' }: Props) => {
+  return <h1 className={cn('header', size)}>{title}</h1>;
+};
+
+// ✅ CORRECT - Boolean props
+<Button isPrimary disabled={false} />
+
+// ❌ WRONG - Spread props without knowing what's passed
+export const Component = (props: any) => <div {...props} />;
+
+// ❌ WRONG - Verbose boolean props
+<Button isPrimary={true} disabled={false} />
+```
+
+## 🗃️ Data Fetching Rules
+
+### Use React Router Loaders (MANDATORY)
+```typescript
+// ✅ CORRECT - Preload data with route
+export const projectLoader = async ({ params }: LoaderFunctionArgs) => {
+  const [project, hobbits] = await Promise.all([
+    getProject(params.id),
+    getHobbits(params.id),
+  ]);
+  return { project, hobbits };
+};
+
+// Component receives pre-loaded data
+export const ProjectPage = () => {
+  const { project, hobbits } = useLoaderData();
+  return <div>{project.name}</div>; // No loading state needed
+};
+
+// ❌ WRONG - Fetch in component
+export const ProjectPage = () => {
+  const [project, setProject] = useState(null);
+  const [loading, setLoading] = useState(true);
+  
+  useEffect(() => {
+    getProject(id).then(setProject).finally(() => setLoading(false));
+  }, [id]);
+  
+  if (loading) return <Loading />;
+  return <div>{project.name}</div>;
+};
+```
+
+### Custom Hooks for Shared Logic (MANDATORY)
+```typescript
+// ✅ CORRECT - Return array for simple hooks
+export const useToggle = (initial = false) => {
+  const [state, setState] = useState(initial);
+  const toggle = useCallback(() => setState(prev => !prev), []);
+  return [state, toggle] as const;
+};
+
+// Usage with custom names
+const [isModalOpen, toggleModal] = useToggle();
+const [isMenuOpen, toggleMenu] = useToggle();
+
+// ✅ CORRECT - Return object for complex hooks
+export const useProjects = () => {
+  const projects = useQuery(api.projects.list);
+  const createProject = useMutation(api.projects.create);
+  
+  return { projects, createProject, isLoading: projects.isLoading };
+};
+```
+
+## 🎨 Styling Rules
+
+### Use Tailwind with cn() helper (MANDATORY)
+```typescript
+// ✅ CORRECT - Conditional classes with cn()
+import { cn } from '@/lib/utils';
+
+<div className={cn(
+  'base-styles',
+  isActive && 'active-styles',
+  variant === 'primary' && 'primary-styles'
+)} />
+
+// ❌ WRONG - Template literals
+<div className={`base-styles ${isActive ? 'active' : ''}`} />
+```
+
+## 🔒 Type Safety Rules
+
+### Strict TypeScript (MANDATORY)
+```typescript
+// ✅ CORRECT - Explicit types
+type User = {
+  id: string;
+  name: string;
+  email: string;
+};
+
+// ✅ CORRECT - Type assertions only when necessary
+const data = response as ApiResponse<User>;
+
+// ❌ WRONG - any types
+const user: any = getUserData();
+
+// ❌ WRONG - Excessive type assertions
+const name = (user as any).name as string;
+```
+
+### Event Handlers (MANDATORY)
+```typescript
+// ✅ CORRECT - Proper event typing
+const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+  event.preventDefault();
+  // handle click
+};
+
+const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  event.preventDefault();
+  // handle form
+};
+```
+
+## 🧹 Code Organization
+
+### File Naming (MANDATORY)
+- Components: PascalCase (ProjectCard.tsx)
+- Hooks: camelCase starting with 'use' (useProjects.ts)
+- Utilities: camelCase (formatDate.ts)
+- Types: PascalCase (User.ts)
+- Constants: UPPER_SNAKE_CASE (API_ENDPOINTS.ts)
+
+### Function Naming (MANDATORY)
+```typescript
+// ✅ CORRECT - Event handlers
+const handleClick = () => {};
+const handleSubmit = () => {};
+const handleUserDelete = () => {};
+
+// ✅ CORRECT - Props for event handlers
+type Props = {
+  onClick: () => void;
+  onSubmit: (data: FormData) => void;
+  onUserDelete: (id: string) => void;
+};
+
+// ❌ WRONG - Generic names
+const click = () => {};
+const submit = () => {};
+```
+
+## 🚨 Error Handling
+
+### Use Error Boundaries (MANDATORY)
+```typescript
+// ✅ CORRECT - Route-level error handling
+{
+  path: "/app",
+  element: <AppLayout />,
+  errorElement: <AppErrorPage />,
+  children: [...routes],
+}
+
+// ✅ CORRECT - Component error boundaries for critical sections
+<ErrorBoundary fallback={<ErrorFallback />}>
+  <CriticalComponent />
+</ErrorBoundary>
+```
+
+## 📱 Performance Rules
+
+### Avoid Premature Optimization (MANDATORY)
+```typescript
+// ✅ CORRECT - Only memoize when you have proof of performance issues
+const ExpensiveComponent = memo(({ data }: Props) => {
+  return <div>{processExpensiveData(data)}</div>;
+});
+
+// ✅ CORRECT - Move static functions outside component
+const processData = (data: Data) => {
+  // expensive operation
+};
+
+const Component = ({ data }: Props) => {
+  const processed = processData(data);
+  return <div>{processed}</div>;
+};
+
+// ❌ WRONG - Premature useMemo/useCallback
+const Component = ({ data }: Props) => {
+  const onClick = useCallback(() => {
+    console.log('clicked');
+  }, []); // Unnecessary memoization
+  
+  return <button onClick={onClick}>Click</button>;
+};
+```
+
+## 🔧 Tools & Quality
+
+### ESLint Rules (MANDATORY)
+- react-hooks/exhaustive-deps: error
+- @typescript-eslint/no-unused-vars: error  
+- @typescript-eslint/no-explicit-any: error
+
+### Pre-commit Hooks (MANDATORY)
+```json
+{
+  "scripts": {
+    "lint": "eslint . --report-unused-disable-directives",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\""
+  }
+}
+```
+
+## 📋 Before Every Commit Checklist
+
+- [ ] No console.log statements in production code
+- [ ] All imports organized correctly
+- [ ] No unused variables/imports
+- [ ] TypeScript errors resolved
+- [ ] Components under 200 lines (split if larger)
+- [ ] Proper error boundaries in place
+- [ ] No magic strings/numbers (use constants)
+- [ ] Tests for critical business logic
+- [ ] Accessibility considerations (keyboard navigation, ARIA labels)
+
+## 🎯 Novel-Specific Rules
+
+### Authentication Flow (MANDATORY)
+```typescript
+// ✅ CORRECT - ProtectedRoute pattern
+const ProtectedRoute = () => {
+  const { user, loading } = useAuth();
+  
+  if (loading) return <LoadingScreen />;
+  if (!user) return <Navigate to="/auth" replace />;
+  
+  return <Outlet />;
+};
+```
+
+### Convex Integration (MANDATORY)
+```typescript
+// ✅ CORRECT - Use Convex hooks
+const projects = useQuery(api.projects.list);
+const createProject = useMutation(api.projects.create);
+
+// ❌ WRONG - Direct API calls
+fetch('/api/projects').then(res => res.json());
+```
+
+This document should be referenced for every PR review and feature development to maintain consistency and quality.
