@@ -1,4 +1,4 @@
-import { QUADRANTS } from "@/constants/quadrants";
+import { QUADRANTS } from "@/domain";
 import type { Hobbit, QuadrantType } from "@/types";
 import {
   CheckCircle2,

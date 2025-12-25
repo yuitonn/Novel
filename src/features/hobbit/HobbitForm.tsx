@@ -1,4 +1,4 @@
-import { QUADRANTS } from "@/constants/quadrants";
+import { QUADRANTS } from "@/domain";
 import type { QuadrantType } from "@/types";
 import { Plus, Trash2, X } from "lucide-react";
 import React, { useState } from "react";

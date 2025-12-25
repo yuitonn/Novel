@@ -1,4 +1,4 @@
-import { NOVEL_LABELS } from "@/constants/labels";
+import { NOVEL_LABELS } from "@/domain";
 import type { Novel, NovelLabelType } from "@/types";
 import { X } from "lucide-react";
 import React, { useState } from "react";

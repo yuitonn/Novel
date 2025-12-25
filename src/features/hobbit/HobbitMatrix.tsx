@@ -1,4 +1,4 @@
-import { QUADRANT_LAYOUT } from "@/constants/quadrants";
+import { QUADRANT_LAYOUT } from "@/domain";
 import type { Hobbit, QuadrantType } from "@/types";
 import { useState } from "react";
 import { HobbitForm } from "./HobbitForm";
