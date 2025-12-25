@@ -1,5 +1,6 @@
-import { ProjectDetail } from "@/features/project";
-import { useAppData } from "@/hooks/useAppData";
+import { useHobbits } from "@/features/hobbit";
+import { useNovels } from "@/features/novel";
+import { ProjectDetail, useProjects } from "@/features/project";
 import { Navigate, useNavigate, useParams } from "react-router";
 
 /**
@@ -10,15 +11,9 @@ import { Navigate, useNavigate, useParams } from "react-router";
 export function ProjectsPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
-  const {
-    projects,
-    hobbits,
-    novels,
-    setProjects,
-    setHobbits,
-    setDesigns,
-    setNovels,
-  } = useAppData();
+  const { projects, updateProject, deleteProject } = useProjects();
+  const { hobbits } = useHobbits(projectId);
+  const { novels } = useNovels(projectId);
 
   const project = projects.find((p) => p.id === projectId);
 
@@ -27,40 +22,14 @@ export function ProjectsPage() {
     return <Navigate to="/projects" replace />;
   }
 
-  const projectHobbits = hobbits.filter((h) => h.projectId === projectId);
-  const projectNovels = novels.filter((n) => {
-    const hobbit = hobbits.find((h) => h.id === n.hobbitId);
-    return hobbit?.projectId === projectId;
-  });
-
   return (
     <ProjectDetail
       project={project}
-      hobbits={projectHobbits}
-      novels={projectNovels}
-      onUpdateProject={(id, updates) => {
-        setProjects(
-          projects.map((p) =>
-            p.id === id ? { ...p, ...updates, updatedAt: Date.now() } : p
-          )
-        );
-      }}
+      hobbits={hobbits}
+      novels={novels}
+      onUpdateProject={updateProject}
       onDeleteProject={(id) => {
-        // プロジェクトに紐づくすべてのデータを削除
-        setHobbits(hobbits.filter((h) => h.projectId !== id));
-        setDesigns((designs) =>
-          designs.filter((d) => {
-            const hobbit = hobbits.find((h) => h.id === d.hobbitId);
-            return hobbit?.projectId !== id;
-          })
-        );
-        setNovels(
-          novels.filter((n) => {
-            const hobbit = hobbits.find((h) => h.id === n.hobbitId);
-            return hobbit?.projectId !== id;
-          })
-        );
-        setProjects(projects.filter((p) => p.id !== id));
+        deleteProject(id);
         navigate("/projects");
       }}
     />

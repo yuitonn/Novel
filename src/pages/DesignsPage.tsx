@@ -1,5 +1,5 @@
 import { DesignListView } from "@/features/design";
-import { useAppData } from "@/hooks/useAppData";
+import { useHobbits } from "@/features/hobbit";
 import { Navigate, useNavigate, useParams } from "react-router";
 
 /**
@@ -10,7 +10,7 @@ import { Navigate, useNavigate, useParams } from "react-router";
 export function DesignsPage() {
   const { projectId } = useParams();
   const navigate = useNavigate();
-  const { hobbits } = useAppData();
+  const { allHobbits } = useHobbits();
 
   if (!projectId) {
     return <Navigate to="/projects" replace />;
@@ -23,7 +23,7 @@ export function DesignsPage() {
   return (
     <DesignListView
       projectId={projectId}
-      hobbits={hobbits}
+      hobbits={allHobbits}
       onSelectHobbit={handleSelectHobbit}
     />
   );

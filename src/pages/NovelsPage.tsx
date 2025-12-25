@@ -1,5 +1,6 @@
-import { NovelDetail, NovelView } from "@/features/novel";
-import { useAppData } from "@/hooks/useAppData";
+import { useDesigns } from "@/features/design";
+import { useHobbits } from "@/features/hobbit";
+import { NovelDetail, NovelView, useNovels } from "@/features/novel";
 import { Navigate, useNavigate, useParams } from "react-router";
 
 /**
@@ -11,7 +12,10 @@ import { Navigate, useNavigate, useParams } from "react-router";
 export function NovelsPage() {
   const { projectId, novelId } = useParams();
   const navigate = useNavigate();
-  const { hobbits, designs, novels, setHobbits, setNovels } = useAppData();
+  const { allHobbits, deleteHobbit } = useHobbits();
+  const { allDesigns } = useDesigns();
+  const { novels, updateNovel, deleteNovel, getNovelById } =
+    useNovels(projectId);
 
   if (!projectId) {
     return <Navigate to="/projects" replace />;
@@ -27,14 +31,14 @@ export function NovelsPage() {
 
   // Novel詳細表示
   if (novelId) {
-    const selectedNovel = novels.find((n) => n.id === novelId);
+    const selectedNovel = getNovelById(novelId);
 
     if (!selectedNovel) {
       return <Navigate to={`/projects/${projectId}/novels`} replace />;
     }
 
-    const novelHobbit = hobbits.find((h) => h.id === selectedNovel.hobbitId);
-    const novelDesign = designs.find((d) => d.id === selectedNovel.designId);
+    const novelHobbit = allHobbits.find((h) => h.id === selectedNovel.hobbitId);
+    const novelDesign = allDesigns.find((d) => d.id === selectedNovel.designId);
 
     if (!novelHobbit) {
       return (
@@ -49,18 +53,14 @@ export function NovelsPage() {
         novel={selectedNovel}
         hobbit={novelHobbit}
         design={novelDesign}
-        onUpdate={(id, updates) => {
-          setNovels(
-            novels.map((n) => (n.id === id ? { ...n, ...updates } : n))
-          );
-        }}
+        onUpdate={updateNovel}
         onDelete={(id) => {
-          const novelToDelete = novels.find((n) => n.id === id);
-          setNovels(novels.filter((n) => n.id !== id));
+          const novelToDelete = getNovelById(id);
+          deleteNovel(id);
 
           // Novelに紐づいているHobbitも削除
           if (novelToDelete) {
-            setHobbits(hobbits.filter((h) => h.id !== novelToDelete.hobbitId));
+            deleteHobbit(novelToDelete.hobbitId);
           }
 
           handleBackToNovels();
@@ -74,16 +74,16 @@ export function NovelsPage() {
   return (
     <NovelView
       projectId={projectId}
-      hobbits={hobbits}
-      designs={designs}
+      hobbits={allHobbits}
+      designs={allDesigns}
       novels={novels}
       onSelectNovel={handleSelectNovel}
       onDeleteNovel={(id) => {
-        const novelToDelete = novels.find((n) => n.id === id);
-        setNovels(novels.filter((n) => n.id !== id));
+        const novelToDelete = getNovelById(id);
+        deleteNovel(id);
 
         if (novelToDelete) {
-          setHobbits(hobbits.filter((h) => h.id !== novelToDelete.hobbitId));
+          deleteHobbit(novelToDelete.hobbitId);
         }
       }}
     />

@@ -1,8 +1,7 @@
 import { ActionView } from "@/features/action";
-import { DesignView } from "@/features/design";
-import { HobbitCanvas, HobbitCheckView } from "@/features/hobbit";
-import { useAppData } from "@/hooks/useAppData";
-import type { Design, Hobbit } from "@/types";
+import { DesignView, useDesigns } from "@/features/design";
+import { HobbitCanvas, HobbitCheckView, useHobbits } from "@/features/hobbit";
+import { useNovels } from "@/features/novel";
 import { Navigate, useNavigate, useParams } from "react-router";
 
 /**
@@ -14,59 +13,31 @@ import { Navigate, useNavigate, useParams } from "react-router";
 export function HobbitsPage() {
   const { projectId, hobbitId } = useParams();
   const navigate = useNavigate();
-  const { hobbits, designs, novels, setHobbits, setDesigns, setNovels } =
-    useAppData();
+  const { hobbits, createHobbit, updateHobbit, deleteHobbit, getHobbitById } =
+    useHobbits(projectId);
+  const { designs, createDesign, updateDesign, deleteDesign } =
+    useDesigns(hobbitId);
+  const { allDesigns } = useDesigns();
+  const { createNovel } = useNovels(projectId);
 
   if (!projectId) {
     return <Navigate to="/projects" replace />;
   }
 
-  const projectHobbits = hobbits.filter((h) => h.projectId === projectId);
-
   const handleSelectHobbit = (id: string) => {
     navigate(`/projects/${projectId}/hobbits/${id}`);
   };
 
-  const handleCreateHobbitWithDesigns = (
-    hobbit: Hobbit,
-    designData?: Array<{ title: string; items: string[] }>
-  ) => {
-    setHobbits([...hobbits, hobbit]);
-
-    if (designData && designData.length > 0) {
-      const newDesigns: Design[] = designData.map((d, index) => ({
-        id: `${hobbit.id}-design-${index}`,
-        hobbitId: hobbit.id,
-        title: d.title,
-        description: undefined,
-        items: d.items.map((itemTitle, itemIndex) => ({
-          id: `${hobbit.id}-design-${index}-item-${itemIndex}`,
-          title: itemTitle,
-          order: itemIndex,
-          completed: false,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-        })),
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      }));
-      setDesigns([...designs, ...newDesigns]);
-    }
-  };
-
   // Hobbit詳細表示
   if (hobbitId) {
-    const selectedHobbit = hobbits.find((h) => h.id === hobbitId);
+    const selectedHobbit = getHobbitById(hobbitId);
 
     if (!selectedHobbit) {
       return <Navigate to={`/projects/${projectId}/hobbits`} replace />;
     }
 
-    const hobbitDesigns = designs.filter((d) => d.hobbitId === hobbitId);
-
-    const handleCreateNovel = (novel: (typeof novels)[0]) => {
-      setNovels([...novels, novel]);
-      setDesigns(designs.filter((d) => d.hobbitId !== novel.hobbitId));
+    const handleCreateNovel = (novel: Parameters<typeof createNovel>[0]) => {
+      createNovel(novel);
       navigate(`/projects/${projectId}/novels`);
     };
 
@@ -76,27 +47,11 @@ export function HobbitsPage() {
         <DesignView
           hobbitId={hobbitId}
           hobbit={selectedHobbit}
-          designs={hobbitDesigns}
-          onCreateDesign={(design) => setDesigns([...designs, design])}
-          onUpdateDesign={(id, updates) => {
-            setDesigns(
-              designs.map((d) =>
-                d.id === id ? { ...d, ...updates, updatedAt: Date.now() } : d
-              )
-            );
-          }}
-          onDeleteDesign={(id) => {
-            setDesigns(designs.filter((d) => d.id !== id));
-          }}
-          onUpdateHobbit={(updates) => {
-            setHobbits(
-              hobbits.map((h) =>
-                h.id === hobbitId
-                  ? { ...h, ...updates, updatedAt: Date.now() }
-                  : h
-              )
-            );
-          }}
+          designs={designs}
+          onCreateDesign={createDesign}
+          onUpdateDesign={updateDesign}
+          onDeleteDesign={deleteDesign}
+          onUpdateHobbit={(updates) => updateHobbit(hobbitId, updates)}
           onCreateNovel={handleCreateNovel}
         />
       );
@@ -110,15 +65,7 @@ export function HobbitsPage() {
         <HobbitCheckView
           hobbitId={hobbitId}
           hobbit={selectedHobbit}
-          onUpdateHobbit={(updates) => {
-            setHobbits(
-              hobbits.map((h) =>
-                h.id === hobbitId
-                  ? { ...h, ...updates, updatedAt: Date.now() }
-                  : h
-              )
-            );
-          }}
+          onUpdateHobbit={(updates) => updateHobbit(hobbitId, updates)}
           onCreateNovel={handleCreateNovel}
         />
       );
@@ -129,23 +76,9 @@ export function HobbitsPage() {
       <ActionView
         hobbitId={hobbitId}
         hobbit={selectedHobbit}
-        designs={hobbitDesigns}
-        onUpdateDesign={(id, updates) => {
-          setDesigns(
-            designs.map((d) =>
-              d.id === id ? { ...d, ...updates, updatedAt: Date.now() } : d
-            )
-          );
-        }}
-        onUpdateHobbit={(updates) => {
-          setHobbits(
-            hobbits.map((h) =>
-              h.id === hobbitId
-                ? { ...h, ...updates, updatedAt: Date.now() }
-                : h
-            )
-          );
-        }}
+        designs={designs}
+        onUpdateDesign={updateDesign}
+        onUpdateHobbit={(updates) => updateHobbit(hobbitId, updates)}
         onCreateNovel={handleCreateNovel}
       />
     );
@@ -155,22 +88,13 @@ export function HobbitsPage() {
   return (
     <HobbitCanvas
       projectId={projectId}
-      hobbits={projectHobbits}
+      hobbits={hobbits}
       onSelectHobbit={handleSelectHobbit}
-      onCreateHobbit={handleCreateHobbitWithDesigns}
-      onUpdateHobbit={(id, updates) => {
-        setHobbits(
-          hobbits.map((h) =>
-            h.id === id ? { ...h, ...updates, updatedAt: Date.now() } : h
-          )
-        );
-      }}
-      onDeleteHobbit={(id) => {
-        setHobbits(hobbits.filter((h) => h.id !== id));
-      }}
+      onCreateHobbit={createHobbit}
+      onUpdateHobbit={updateHobbit}
+      onDeleteHobbit={deleteHobbit}
       onCreateNovel={(novel) => {
-        setNovels([...novels, novel]);
-        setDesigns(designs.filter((d) => d.hobbitId !== novel.hobbitId));
+        createNovel(novel);
         navigate(`/projects/${projectId}/novels`);
       }}
     />
