@@ -1,30 +1,31 @@
+import { ArrowLeft, Check, CreditCard, Lock, Sparkles } from "lucide-react";
 import React, { useState } from "react";
-import { CreditCard, Lock, ArrowLeft, Check, Sparkles } from "lucide-react";
+import { Navigate } from "react-router";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
 
-interface CheckoutPageProps {
-  plan: "monthly" | "lifetime";
-  onComplete: () => void;
-  onBack: () => void;
-  onViewTerms?: () => void;
-  onViewPrivacy?: () => void;
-}
+/**
+ * CheckoutPage - クレジットカード決済ページ
+ * Requirements: 5.1, 5.3, 5.4, 5.5
+ */
+export function CheckoutPage() {
+  const { getPlan, goToApp, goToPricing, goToTerms, goToPrivacy } =
+    useAppNavigation();
+  const plan = getPlan();
 
-export function CheckoutPage({
-  plan,
-  onComplete,
-  onBack,
-  onViewTerms,
-  onViewPrivacy,
-}: CheckoutPageProps) {
   const [cardNumber, setCardNumber] = useState("");
   const [expiryDate, setExpiryDate] = useState("");
   const [cvc, setCvc] = useState("");
   const [cardholderName, setCardholderName] = useState("");
   const [email, setEmail] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // planパラメータがない場合は料金ページへリダイレクト
+  if (!plan) {
+    return <Navigate to="/pricing" replace />;
+  }
 
   const plans = {
     monthly: {
@@ -73,7 +74,7 @@ export function CheckoutPage({
       cardNumber: cardNumber.replace(/\s/g, "").slice(-4), // Last 4 digits only
     });
 
-    onComplete();
+    goToApp();
   };
 
   const isFormValid =
@@ -89,7 +90,7 @@ export function CheckoutPage({
       <div className="container mx-auto px-4 pt-6 md:px-8 md:pt-8">
         <div className="mb-6 flex items-center justify-between md:mb-8">
           <button
-            onClick={onBack}
+            onClick={goToPricing}
             className="flex items-center gap-2 rounded-xl px-4 py-2 text-gray-600 transition-colors hover:bg-white/50 hover:text-gray-900"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -257,7 +258,7 @@ export function CheckoutPage({
                     className="text-purple-600 hover:underline"
                     onClick={(e) => {
                       e.preventDefault();
-                      if (onViewTerms) onViewTerms();
+                      goToTerms();
                     }}
                   >
                     利用規約
@@ -268,7 +269,7 @@ export function CheckoutPage({
                     className="text-purple-600 hover:underline"
                     onClick={(e) => {
                       e.preventDefault();
-                      if (onViewPrivacy) onViewPrivacy();
+                      goToPrivacy();
                     }}
                   >
                     プライバシーポリシー

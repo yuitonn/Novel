@@ -1,24 +1,24 @@
-import React, { useState } from "react";
 import { ArrowLeft, Check } from "lucide-react";
+import { useState } from "react";
+import { Navigate } from "react-router";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
-interface PayPayCheckoutPageProps {
-  plan: "monthly" | "lifetime";
-  onBack: () => void;
-  onComplete: () => void;
-  onViewTerms?: () => void;
-  onViewPrivacy?: () => void;
-}
+/**
+ * PayPayCheckoutPage - PayPay決済ページ
+ * Requirements: 5.2, 5.3, 5.4, 5.5
+ */
+export function PayPayCheckoutPage() {
+  const { getPlan, goToApp, goToPricing } = useAppNavigation();
+  const plan = getPlan();
 
-export function PayPayCheckoutPage({
-  plan,
-  onBack,
-  onComplete,
-  onViewTerms,
-  onViewPrivacy,
-}: PayPayCheckoutPageProps) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [password, setPassword] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+
+  // planパラメータがない場合は料金ページへリダイレクト
+  if (!plan) {
+    return <Navigate to="/pricing" replace />;
+  }
 
   const planDetails = {
     monthly: {
@@ -41,7 +41,7 @@ export function PayPayCheckoutPage({
     // Simulate payment processing
     setTimeout(() => {
       setIsProcessing(false);
-      onComplete();
+      goToApp();
     }, 2000);
   };
 
@@ -52,7 +52,7 @@ export function PayPayCheckoutPage({
         <div className="container mx-auto px-4 py-4 md:px-8 md:py-6">
           <div className="flex items-center gap-4">
             <button
-              onClick={onBack}
+              onClick={goToPricing}
               className="flex items-center gap-2 rounded-xl px-3 py-2 text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900"
             >
               <ArrowLeft className="h-4 w-4 md:h-5 md:w-5" />

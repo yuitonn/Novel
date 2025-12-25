@@ -1,26 +1,20 @@
-import React, { useState } from "react";
 import {
+  ArrowRight,
   Check,
   CreditCard,
+  Crown,
   Smartphone,
-  ArrowRight,
   Sparkles,
   Zap,
-  Crown,
 } from "lucide-react";
+import { useState } from "react";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
 
-interface PricingPageProps {
-  onSelectPlan: (
-    plan: "monthly" | "lifetime",
-    paymentMethod?: "card" | "paypay"
-  ) => void;
-  onBack: () => void;
-}
-
-export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
+export function PricingPage() {
+  const { goToCheckout, goToLanding } = useAppNavigation();
   const [selectedPlan, setSelectedPlan] = useState<
     "monthly" | "lifetime" | null
   >(null);
@@ -45,7 +39,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
       <div className="container mx-auto px-4 pt-6 md:px-8 md:pt-8">
         <div className="mb-8 flex items-center justify-between md:mb-12">
           <button
-            onClick={onBack}
+            onClick={goToLanding}
             className="rounded-xl px-4 py-2 text-gray-600 transition-colors hover:bg-white/50 hover:text-gray-900"
           >
             ← 戻る
@@ -226,7 +220,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
               <div className="mx-auto max-w-md">
                 <button
                   onClick={() => {
-                    onSelectPlan(selectedPlan, "card");
+                    goToCheckout(selectedPlan, "card");
                     setSelectedPaymentMethod("card");
                   }}
                   className="group w-full rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-6 text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-blue-600 hover:to-blue-700 hover:shadow-xl md:rounded-2xl md:p-8"
@@ -260,7 +254,7 @@ export function PricingPage({ onSelectPlan, onBack }: PricingPageProps) {
                 {/* Credit Card */}
                 <button
                   onClick={() => {
-                    onSelectPlan(selectedPlan, "card");
+                    goToCheckout(selectedPlan, "card");
                     setSelectedPaymentMethod("card");
                   }}
                   className="group rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 p-6 text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-blue-600 hover:to-blue-700 hover:shadow-xl md:rounded-2xl md:p-8"

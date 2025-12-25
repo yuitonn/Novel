@@ -1,21 +1,18 @@
-import React from "react";
 import { ArrowLeft } from "lucide-react";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
 
-interface PrivacyPolicyPageProps {
-  onBack: () => void;
-}
-
-export function PrivacyPolicyPage({ onBack }: PrivacyPolicyPageProps) {
+export function PrivacyPolicyPage() {
+  const { goBack } = useAppNavigation();
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
       {/* Header */}
       <div className="container mx-auto px-4 pt-6 md:px-8 md:pt-8">
         <div className="mb-8 flex items-center justify-between md:mb-12">
           <button
-            onClick={onBack}
+            onClick={() => goBack()}
             className="flex items-center gap-2 rounded-xl px-4 py-2 text-gray-600 transition-colors hover:bg-white/50 hover:text-gray-900"
           >
             <ArrowLeft className="h-4 w-4" />

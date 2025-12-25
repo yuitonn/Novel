@@ -69,3 +69,6 @@ export interface Novel {
   createdAt: number;
   updatedAt?: number;
 }
+
+// Router types
+export * from "./router";

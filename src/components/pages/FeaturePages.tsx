@@ -1,20 +1,18 @@
-import React from "react";
 import { ArrowLeft } from "lucide-react";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
-// 画像パスを定数として定義（ローカル開発用）
-const logoImage = "/images/logo.png";
+/**
+ * ProjectorPage - プロジェクト機能の紹介ページ
+ * Requirements: 6.1, 6.5, 6.6
+ */
+export function ProjectorPage() {
+  const { goToLanding, goToAuth } = useAppNavigation();
 
-interface FeaturePageProps {
-  onBack: () => void;
-  onGetStarted: () => void;
-}
-
-export function ProjectorPage({ onBack, onGetStarted }: FeaturePageProps) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       <div className="container mx-auto px-6 py-12">
         <button
-          onClick={onBack}
+          onClick={goToLanding}
           className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -54,7 +52,7 @@ export function ProjectorPage({ onBack, onGetStarted }: FeaturePageProps) {
 
           <div className="text-center">
             <button
-              onClick={onGetStarted}
+              onClick={() => goToAuth("signup")}
               className="inline-flex items-center gap-3 rounded-full bg-blue-600 px-12 py-5 text-xl text-white transition-all duration-300 hover:scale-105 hover:bg-blue-700"
             >
               <span>はじめる</span>
@@ -66,12 +64,18 @@ export function ProjectorPage({ onBack, onGetStarted }: FeaturePageProps) {
   );
 }
 
-export function HobbitPage({ onBack, onGetStarted }: FeaturePageProps) {
+/**
+ * HobbitPage - 習慣管理機能の紹介ページ
+ * Requirements: 6.2, 6.5, 6.6
+ */
+export function HobbitPage() {
+  const { goToLanding, goToAuth } = useAppNavigation();
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
       <div className="container mx-auto px-6 py-12">
         <button
-          onClick={onBack}
+          onClick={goToLanding}
           className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -118,7 +122,7 @@ export function HobbitPage({ onBack, onGetStarted }: FeaturePageProps) {
 
           <div className="text-center">
             <button
-              onClick={onGetStarted}
+              onClick={() => goToAuth("signup")}
               className="inline-flex items-center gap-3 rounded-full bg-green-600 px-12 py-5 text-xl text-white transition-all duration-300 hover:scale-105 hover:bg-green-700"
             >
               <span>はじめる</span>
@@ -130,12 +134,18 @@ export function HobbitPage({ onBack, onGetStarted }: FeaturePageProps) {
   );
 }
 
-export function DesignPage({ onBack, onGetStarted }: FeaturePageProps) {
+/**
+ * DesignPage - タスク設計機能の紹介ページ
+ * Requirements: 6.3, 6.5, 6.6
+ */
+export function DesignPage() {
+  const { goToLanding, goToAuth } = useAppNavigation();
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-50 to-white">
       <div className="container mx-auto px-6 py-12">
         <button
-          onClick={onBack}
+          onClick={goToLanding}
           className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -182,7 +192,7 @@ export function DesignPage({ onBack, onGetStarted }: FeaturePageProps) {
 
           <div className="text-center">
             <button
-              onClick={onGetStarted}
+              onClick={() => goToAuth("signup")}
               className="inline-flex items-center gap-3 rounded-full bg-pink-600 px-12 py-5 text-xl text-white transition-all duration-300 hover:scale-105 hover:bg-pink-700"
             >
               <span>はじめる</span>
@@ -194,12 +204,18 @@ export function DesignPage({ onBack, onGetStarted }: FeaturePageProps) {
   );
 }
 
-export function NovelFeaturePage({ onBack, onGetStarted }: FeaturePageProps) {
+/**
+ * NovelFeaturePage - レジリエンス機能の紹介ページ
+ * Requirements: 6.4, 6.5, 6.6
+ */
+export function NovelFeaturePage() {
+  const { goToLanding, goToAuth } = useAppNavigation();
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
       <div className="container mx-auto px-6 py-12">
         <button
-          onClick={onBack}
+          onClick={goToLanding}
           className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -263,7 +279,7 @@ export function NovelFeaturePage({ onBack, onGetStarted }: FeaturePageProps) {
 
           <div className="text-center">
             <button
-              onClick={onGetStarted}
+              onClick={() => goToAuth("signup")}
               className="inline-flex items-center gap-3 rounded-full bg-purple-600 px-12 py-5 text-xl text-white transition-all duration-300 hover:scale-105 hover:bg-purple-700"
             >
               <span>はじめる</span>

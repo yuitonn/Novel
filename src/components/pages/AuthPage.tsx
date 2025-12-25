@@ -1,41 +1,51 @@
-import React, { useState } from "react";
 import { ArrowLeft } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
 
-interface AuthPageProps {
-  onBack: () => void;
-  onLogin: () => void;
-  onSignup?: () => void;
-  defaultMode?: "login" | "signup";
-}
+/**
+ * AuthPage - 認証ページコンポーネント
+ * Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6
+ *
+ * URLクエリパラメータからmodeを取得し、ログイン/新規登録フォームを表示
+ * - /auth?mode=login → ログインフォーム
+ * - /auth?mode=signup → 新規登録フォーム
+ */
+export function AuthPage() {
+  const { goToLanding, goToApp, goToPricing, getAuthMode } = useAppNavigation();
 
-export function AuthPage({
-  onBack,
-  onLogin,
-  onSignup,
-  defaultMode = "login",
-}: AuthPageProps) {
-  const [isLogin, setIsLogin] = useState(defaultMode === "login");
+  // クエリパラメータからmodeを取得（デフォルトはlogin）
+  const authMode = getAuthMode();
+  const [isLogin, setIsLogin] = useState(authMode !== "signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
+
+  // URLのmodeパラメータが変更された場合に同期
+  useEffect(() => {
+    setIsLogin(authMode !== "signup");
+  }, [authMode]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // ここでは認証処理をスキップ
     if (isLogin) {
-      // Existing user login
-      onLogin();
+      // Existing user login → メインアプリへ
+      // Requirements: 3.4
+      goToApp();
     } else {
-      // New user signup - go to pricing
-      if (onSignup) {
-        onSignup();
-      } else {
-        onLogin();
-      }
+      // New user signup → 料金プランページへ
+      // Requirements: 3.5
+      goToPricing();
     }
+  };
+
+  // 戻るボタン → ランディングページへ
+  // Requirements: 3.6
+  const handleBack = () => {
+    goToLanding();
   };
 
   return (
@@ -43,7 +53,7 @@ export function AuthPage({
       <div className="w-full max-w-md">
         {/* Back Button */}
         <button
-          onClick={onBack}
+          onClick={handleBack}
           className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
         >
           <ArrowLeft className="h-5 w-5" />

@@ -1,24 +1,21 @@
-import React, { useState } from "react";
-import { ProjectList } from "../features/project/ProjectList";
-import { ProjectDetail } from "../features/project/ProjectDetail";
-import { HobbitCanvas } from "../features/hobbit/HobbitCanvas";
-import { DesignView } from "../features/design/DesignView";
-import { DesignListView } from "../features/design/DesignListView";
+import { useState } from "react";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
+import type { Design, Hobbit, Novel, Project } from "../../types";
 import { ActionView } from "../features/action/ActionView";
+import { DesignListView } from "../features/design/DesignListView";
+import { DesignView } from "../features/design/DesignView";
+import { HobbitCanvas } from "../features/hobbit/HobbitCanvas";
 import { HobbitCheckView } from "../features/hobbit/HobbitCheckView";
-import { NovelView } from "../features/novel/NovelView";
 import { NovelDetail } from "../features/novel/NovelDetail";
-import { UserSettingsPage } from "./UserSettingsPage";
+import { NovelView } from "../features/novel/NovelView";
+import { ProjectDetail } from "../features/project/ProjectDetail";
+import { ProjectForm } from "../features/project/ProjectForm";
 import { Header } from "../layout/Header";
 import { Sidebar } from "../layout/Sidebar";
-import { ProjectForm } from "../features/project/ProjectForm";
-import type { Project, Hobbit, Design, Novel } from "../../types";
+import { UserSettingsPage } from "./UserSettingsPage";
 
-interface MainAppProps {
-  onLogout?: () => void;
-}
-
-export function MainApp({ onLogout }: MainAppProps = {}) {
+export function MainApp() {
+  const { goToLanding } = useAppNavigation();
   const [currentView, setCurrentView] = useState<
     "project" | "hobbit" | "design" | "novel" | "settings"
   >("project");
@@ -457,11 +454,7 @@ export function MainApp({ onLogout }: MainAppProps = {}) {
           {currentView === "settings" && (
             <UserSettingsPage
               onBack={() => setCurrentView("project")}
-              onLogout={() => {
-                if (onLogout) {
-                  onLogout();
-                }
-              }}
+              onLogout={goToLanding}
             />
           )}
         </main>

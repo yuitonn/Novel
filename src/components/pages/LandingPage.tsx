@@ -1,5 +1,6 @@
-import React, { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { useState } from "react";
+import { useAppNavigation } from "../../hooks/useAppNavigation";
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
@@ -9,23 +10,12 @@ const novelScreenshot = "/images/novels.png";
 const designScreenshot = "/images/design.png";
 const heroImage = "/images/hero.png";
 
-interface LandingPageProps {
-  onGetStarted: () => void;
-  onLogin?: () => void;
-  onViewFeature?: (
-    feature: "projector" | "hobbit" | "design" | "novel"
-  ) => void;
-  onViewTerms?: () => void;
-  onViewPrivacy?: () => void;
-}
-
-export function LandingPage({
-  onGetStarted,
-  onLogin,
-  onViewFeature,
-  onViewTerms,
-  onViewPrivacy,
-}: LandingPageProps) {
+/**
+ * LandingPage - ランディングページコンポーネント
+ * Requirements: 2.1, 2.2, 2.3, 2.4
+ */
+export function LandingPage() {
+  const { goToAuth, goToFeature, goToTerms, goToPrivacy } = useAppNavigation();
   const [selectedPrinciple, setSelectedPrinciple] = useState<number | null>(0);
   const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
 
@@ -138,7 +128,7 @@ export function LandingPage({
               />
             </div>
             <button
-              onClick={onLogin}
+              onClick={() => goToAuth("login")}
               className="rounded-full border-2 border-purple-200 bg-white/80 px-4 py-2 text-sm tracking-wide text-purple-600 shadow-sm backdrop-blur-sm transition-all hover:bg-white hover:shadow-md md:px-8 md:py-4 md:text-xl"
             >
               ログイン
@@ -163,7 +153,7 @@ export function LandingPage({
                   タスク管理アプリ
                 </p>
                 <button
-                  onClick={onGetStarted}
+                  onClick={() => goToAuth("signup")}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-3 text-base tracking-wide text-white shadow-lg transition-all hover:scale-105 hover:shadow-2xl md:gap-3 md:px-16 md:py-6 md:text-xl"
                 >
                   今すぐはじめる
@@ -966,7 +956,7 @@ export function LandingPage({
             学生やフリーランスのための、新時代のタスク管理アプリ
           </p>
           <button
-            onClick={onGetStarted}
+            onClick={() => goToAuth("signup")}
             className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-base tracking-wide text-gray-900 transition-all hover:scale-105 hover:shadow-2xl md:gap-4 md:px-20 md:py-7 md:text-2xl"
           >
             今すぐはじめる
@@ -1012,7 +1002,7 @@ export function LandingPage({
                     <button
                       onClick={(e) => {
                         e.preventDefault();
-                        if (onViewTerms) onViewTerms();
+                        goToTerms();
                       }}
                       className="flex items-center gap-2 text-left text-purple-100 transition-colors duration-200 hover:text-white"
                     >
@@ -1022,7 +1012,7 @@ export function LandingPage({
                     <button
                       onClick={(e) => {
                         e.preventDefault();
-                        if (onViewPrivacy) onViewPrivacy();
+                        goToPrivacy();
                       }}
                       className="flex items-center gap-2 text-left text-purple-100 transition-colors duration-200 hover:text-white"
                     >
