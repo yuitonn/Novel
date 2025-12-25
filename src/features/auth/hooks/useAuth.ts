@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * Requirements: 3.3
  */
 export const useAuth = () => {
-  const { goToLanding, goToApp, goToPricing, getAuthMode } = useAppNavigation();
+  const { goToLanding, goToApp, getAuthMode } = useAppNavigation();
 
   // クエリパラメータからmodeを取得（デフォルトはlogin）
   const authMode = getAuthMode();
@@ -22,13 +22,7 @@ export const useAuth = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isLogin) {
-      // Existing user login → メインアプリへ
-      goToApp();
-    } else {
-      // New user signup → 料金プランページへ
-      goToPricing();
-    }
+    goToApp();
   };
 
   const handleBack = () => {

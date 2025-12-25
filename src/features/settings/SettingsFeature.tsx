@@ -65,14 +65,15 @@ export function SettingsFeature() {
             handleCancelPasswordChange={handleCancelPasswordChange}
           />
 
+          {/* MVP: 課金・決済機能は一旦除外 */}
           {/* Subscription Management Section */}
-          <SubscriptionSection
+          {/* <SubscriptionSection
             subscriptionType={subscriptionType}
             trialDaysLeft={trialDaysLeft}
             showCancelConfirm={showCancelConfirm}
             setShowCancelConfirm={setShowCancelConfirm}
             handleCancelSubscription={handleCancelSubscription}
-          />
+          /> */}
 
           {/* Logout Section */}
           <LogoutSection handleLogout={handleLogout} />

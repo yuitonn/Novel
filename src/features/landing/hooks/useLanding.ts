@@ -73,7 +73,7 @@ export const principles = [
 ];
 
 export function useLanding() {
-  const { goToAuth, goToFeature, goToTerms, goToPrivacy } = useAppNavigation();
+  const { goToAuth, goToTerms, goToPrivacy } = useAppNavigation();
   const [selectedPrinciple, setSelectedPrinciple] = useState<number | null>(0);
   const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
 

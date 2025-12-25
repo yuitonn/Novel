@@ -7,8 +7,9 @@ import { CheckoutFeature, PayPayCheckoutFeature } from "../index";
 /**
  * CheckoutFeature Tests
  * Requirements: 5.1, 5.3, 5.4
+ * MVP: 課金・決済機能は一旦除外
  */
-describe("CheckoutFeature", () => {
+describe.skip("CheckoutFeature", () => {
   it("should render with monthly plan", () => {
     render(
       <MemoryRouter initialEntries={["/checkout?plan=monthly"]}>
@@ -51,8 +52,9 @@ describe("CheckoutFeature", () => {
 /**
  * PayPayCheckoutFeature Tests
  * Requirements: 5.2, 5.3, 5.4
+ * MVP: 課金・決済機能は一旦除外
  */
-describe("PayPayCheckoutFeature", () => {
+describe.skip("PayPayCheckoutFeature", () => {
   it("should render with monthly plan", () => {
     render(
       <MemoryRouter initialEntries={["/checkout/paypay?plan=monthly"]}>
@@ -95,8 +97,9 @@ describe("PayPayCheckoutFeature", () => {
 /**
  * Property 5: Query Parameter Preservation
  * **Validates: Requirements 5.3**
+ * MVP: 課金・決済機能は一旦除外
  */
-describe("Property 5: Query Parameter Preservation", () => {
+describe.skip("Property 5: Query Parameter Preservation", () => {
   const planArbitrary = fc.constantFrom("monthly", "lifetime") as fc.Arbitrary<
     "monthly" | "lifetime"
   >;
