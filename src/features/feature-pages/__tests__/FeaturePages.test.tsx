@@ -3,11 +3,11 @@ import * as fc from "fast-check";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
 import {
-  DesignPage,
-  HobbitPage,
-  NovelFeaturePage,
-  ProjectorPage,
-} from "./FeaturePages";
+  DesignFeature,
+  HobbitFeature,
+  NovelFeature,
+  ProjectorFeature,
+} from "../index";
 
 /**
  * Property 2: Feature Page Navigation Consistency
@@ -22,12 +22,12 @@ describe("Property 2: Feature Page Navigation Consistency", () => {
   const featurePages = [
     {
       name: "projector",
-      Component: ProjectorPage,
+      Component: ProjectorFeature,
       path: "/features/projector",
     },
-    { name: "hobbit", Component: HobbitPage, path: "/features/hobbit" },
-    { name: "design", Component: DesignPage, path: "/features/design" },
-    { name: "novel", Component: NovelFeaturePage, path: "/features/novel" },
+    { name: "hobbit", Component: HobbitFeature, path: "/features/hobbit" },
+    { name: "design", Component: DesignFeature, path: "/features/design" },
+    { name: "novel", Component: NovelFeature, path: "/features/novel" },
   ] as const;
 
   // Arbitrary for selecting any feature page

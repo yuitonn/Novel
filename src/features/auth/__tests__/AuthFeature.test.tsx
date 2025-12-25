@@ -1,23 +1,23 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
-import { AuthPage } from "./AuthPage";
+import { AuthFeature } from "../AuthFeature";
 
 /**
- * AuthPage Routing Tests
+ * AuthFeature Tests
  * Requirements: 3.1, 3.2, 3.3
  */
-describe("AuthPage Routing", () => {
-  it('should render AuthPage when visiting "/auth"', () => {
+describe("AuthFeature", () => {
+  it('should render AuthFeature when visiting "/auth"', () => {
     render(
       <MemoryRouter initialEntries={["/auth"]}>
         <Routes>
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/auth" element={<AuthFeature />} />
         </Routes>
       </MemoryRouter>
     );
 
-    // AuthPageの主要な要素が表示されていることを確認
+    // AuthFeatureの主要な要素が表示されていることを確認
     expect(screen.getByText("戻る")).toBeInTheDocument();
     // 複数の「ログイン」ボタンがあるため、getAllByTextを使用
     expect(screen.getAllByText("ログイン").length).toBeGreaterThan(0);
@@ -28,7 +28,7 @@ describe("AuthPage Routing", () => {
     render(
       <MemoryRouter initialEntries={["/auth?mode=login"]}>
         <Routes>
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/auth" element={<AuthFeature />} />
         </Routes>
       </MemoryRouter>
     );
@@ -46,7 +46,7 @@ describe("AuthPage Routing", () => {
     render(
       <MemoryRouter initialEntries={["/auth?mode=signup"]}>
         <Routes>
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/auth" element={<AuthFeature />} />
         </Routes>
       </MemoryRouter>
     );
@@ -64,7 +64,7 @@ describe("AuthPage Routing", () => {
     render(
       <MemoryRouter initialEntries={["/auth"]}>
         <Routes>
-          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/auth" element={<AuthFeature />} />
         </Routes>
       </MemoryRouter>
     );

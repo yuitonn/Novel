@@ -2,39 +2,34 @@ import { render, screen } from "@testing-library/react";
 import * as fc from "fast-check";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { describe, expect, it } from "vitest";
-import { CheckoutPage } from "./CheckoutPage";
-import { PayPayCheckoutPage } from "./PayPayCheckoutPage";
+import { CheckoutFeature, PayPayCheckoutFeature } from "../index";
 
 /**
- * CheckoutPage Routing Tests
- * Requirements: 5.1, 5.3, 5.4, 5.5
+ * CheckoutFeature Tests
+ * Requirements: 5.1, 5.3, 5.4
  */
-describe("CheckoutPage Routing", () => {
-  it('should render CheckoutPage when visiting "/checkout?plan=monthly"', () => {
+describe("CheckoutFeature", () => {
+  it("should render with monthly plan", () => {
     render(
       <MemoryRouter initialEntries={["/checkout?plan=monthly"]}>
         <Routes>
-          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout" element={<CheckoutFeature />} />
         </Routes>
       </MemoryRouter>
     );
-
-    // CheckoutPageの主要な要素が表示されていることを確認
     expect(screen.getByText("お支払い情報")).toBeInTheDocument();
     expect(screen.getByText("月額プラン")).toBeInTheDocument();
     expect(screen.getByText("¥200")).toBeInTheDocument();
   });
 
-  it('should render CheckoutPage when visiting "/checkout?plan=lifetime"', () => {
+  it("should render with lifetime plan", () => {
     render(
       <MemoryRouter initialEntries={["/checkout?plan=lifetime"]}>
         <Routes>
-          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout" element={<CheckoutFeature />} />
         </Routes>
       </MemoryRouter>
     );
-
-    // CheckoutPageの主要な要素が表示されていることを確認
     expect(screen.getByText("お支払い情報")).toBeInTheDocument();
     expect(screen.getByText("買い切りプラン")).toBeInTheDocument();
     expect(screen.getByText("¥3,500")).toBeInTheDocument();
@@ -44,47 +39,41 @@ describe("CheckoutPage Routing", () => {
     render(
       <MemoryRouter initialEntries={["/checkout"]}>
         <Routes>
-          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout" element={<CheckoutFeature />} />
           <Route path="/pricing" element={<div>Pricing Page</div>} />
         </Routes>
       </MemoryRouter>
     );
-
-    // planパラメータがない場合は料金ページへリダイレクト
     expect(screen.getByText("Pricing Page")).toBeInTheDocument();
   });
 });
 
 /**
- * PayPayCheckoutPage Routing Tests
- * Requirements: 5.2, 5.3, 5.4, 5.5
+ * PayPayCheckoutFeature Tests
+ * Requirements: 5.2, 5.3, 5.4
  */
-describe("PayPayCheckoutPage Routing", () => {
-  it('should render PayPayCheckoutPage when visiting "/checkout/paypay?plan=monthly"', () => {
+describe("PayPayCheckoutFeature", () => {
+  it("should render with monthly plan", () => {
     render(
       <MemoryRouter initialEntries={["/checkout/paypay?plan=monthly"]}>
         <Routes>
-          <Route path="/checkout/paypay" element={<PayPayCheckoutPage />} />
+          <Route path="/checkout/paypay" element={<PayPayCheckoutFeature />} />
         </Routes>
       </MemoryRouter>
     );
-
-    // PayPayCheckoutPageの主要な要素が表示されていることを確認
     expect(screen.getByText("PayPay決済")).toBeInTheDocument();
     expect(screen.getByText("月額プラン")).toBeInTheDocument();
     expect(screen.getByText("¥200")).toBeInTheDocument();
   });
 
-  it('should render PayPayCheckoutPage when visiting "/checkout/paypay?plan=lifetime"', () => {
+  it("should render with lifetime plan", () => {
     render(
       <MemoryRouter initialEntries={["/checkout/paypay?plan=lifetime"]}>
         <Routes>
-          <Route path="/checkout/paypay" element={<PayPayCheckoutPage />} />
+          <Route path="/checkout/paypay" element={<PayPayCheckoutFeature />} />
         </Routes>
       </MemoryRouter>
     );
-
-    // PayPayCheckoutPageの主要な要素が表示されていることを確認
     expect(screen.getByText("PayPay決済")).toBeInTheDocument();
     expect(screen.getByText("買い切りプラン")).toBeInTheDocument();
     expect(screen.getByText("¥3,500")).toBeInTheDocument();
@@ -94,73 +83,63 @@ describe("PayPayCheckoutPage Routing", () => {
     render(
       <MemoryRouter initialEntries={["/checkout/paypay"]}>
         <Routes>
-          <Route path="/checkout/paypay" element={<PayPayCheckoutPage />} />
+          <Route path="/checkout/paypay" element={<PayPayCheckoutFeature />} />
           <Route path="/pricing" element={<div>Pricing Page</div>} />
         </Routes>
       </MemoryRouter>
     );
-
-    // planパラメータがない場合は料金ページへリダイレクト
     expect(screen.getByText("Pricing Page")).toBeInTheDocument();
   });
 });
 
 /**
  * Property 5: Query Parameter Preservation
- * For any navigation to /checkout or /checkout/paypay with a plan parameter,
- * the CheckoutPage SHALL receive and display the correct plan information.
- * **Validates: Requirements 5.3, 9.1**
- *
- * Feature: react-router-migration, Property 5: Query Parameter Preservation
+ * **Validates: Requirements 5.3**
  */
 describe("Property 5: Query Parameter Preservation", () => {
   const planArbitrary = fc.constantFrom("monthly", "lifetime") as fc.Arbitrary<
     "monthly" | "lifetime"
   >;
-
   const planInfo = {
     monthly: { name: "月額プラン", price: "¥200" },
     lifetime: { name: "買い切りプラン", price: "¥3,500" },
   };
 
-  it("should preserve and display correct plan info for CheckoutPage", () => {
+  it("should preserve and display correct plan info for CheckoutFeature", () => {
     fc.assert(
       fc.property(planArbitrary, (plan) => {
         const { unmount } = render(
           <MemoryRouter initialEntries={[`/checkout?plan=${plan}`]}>
             <Routes>
-              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/checkout" element={<CheckoutFeature />} />
             </Routes>
           </MemoryRouter>
         );
-
-        // プラン名と価格が正しく表示されていることを確認
         const expectedPlan = planInfo[plan];
         expect(screen.getByText(expectedPlan.name)).toBeInTheDocument();
         expect(screen.getByText(expectedPlan.price)).toBeInTheDocument();
-
         unmount();
       }),
       { numRuns: 100 }
     );
   });
 
-  it("should preserve and display correct plan info for PayPayCheckoutPage", () => {
+  it("should preserve and display correct plan info for PayPayCheckoutFeature", () => {
     fc.assert(
       fc.property(planArbitrary, (plan) => {
         const { unmount } = render(
           <MemoryRouter initialEntries={[`/checkout/paypay?plan=${plan}`]}>
             <Routes>
-              <Route path="/checkout/paypay" element={<PayPayCheckoutPage />} />
+              <Route
+                path="/checkout/paypay"
+                element={<PayPayCheckoutFeature />}
+              />
             </Routes>
           </MemoryRouter>
         );
-
-        // プラン名と価格が正しく表示されていることを確認
         const expectedPlan = planInfo[plan];
         expect(screen.getByText(expectedPlan.name)).toBeInTheDocument();
         expect(screen.getByText(expectedPlan.price)).toBeInTheDocument();
-
         unmount();
       }),
       { numRuns: 100 }
