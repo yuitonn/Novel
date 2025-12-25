@@ -1,10 +1,10 @@
-import { Navigate, useParams } from "react-router";
 import {
   DesignPage,
   HobbitPage,
   NovelFeaturePage,
   ProjectorPage,
-} from "../components/pages/FeaturePages";
+} from "@/pages/FeaturePages";
+import { Navigate, useParams } from "react-router";
 
 /**
  * 有効なfeature値の一覧

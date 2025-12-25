@@ -1,12 +1,12 @@
+import { AuthPage } from "@/pages/AuthPage";
+import { CheckoutPage } from "@/pages/CheckoutPage";
+import { LandingPage } from "@/pages/LandingPage";
+import { MainApp } from "@/pages/MainApp";
+import { PayPayCheckoutPage } from "@/pages/PayPayCheckoutPage";
+import { PricingPage } from "@/pages/PricingPage";
+import { PrivacyPolicyPage } from "@/pages/PrivacyPolicyPage";
+import { TermsOfServicePage } from "@/pages/TermsOfServicePage";
 import { Navigate, Route, Routes } from "react-router";
-import { AuthPage } from "../components/pages/AuthPage";
-import { CheckoutPage } from "../components/pages/CheckoutPage";
-import { LandingPage } from "../components/pages/LandingPage";
-import { MainApp } from "../components/pages/MainApp";
-import { PayPayCheckoutPage } from "../components/pages/PayPayCheckoutPage";
-import { PricingPage } from "../components/pages/PricingPage";
-import { PrivacyPolicyPage } from "../components/pages/PrivacyPolicyPage";
-import { TermsOfServicePage } from "../components/pages/TermsOfServicePage";
 import { FeatureRouter } from "./FeatureRouter";
 
 /**
