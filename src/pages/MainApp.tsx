@@ -143,13 +143,7 @@ export function MainApp() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
-      <Sidebar
-        projects={projects}
-        selectedProjectId={selectedProjectId}
-        onSelectProject={handleSelectProject}
-        currentView={currentView}
-        onNavigate={setCurrentView}
-      />
+      <Sidebar projects={projects} selectedProjectId={selectedProjectId} />
 
       <div className="relative z-20 flex flex-1 flex-col overflow-auto">
         <Header

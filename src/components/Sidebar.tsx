@@ -1,18 +1,14 @@
 import type { Project } from "@/types";
 import { ChevronDown, Menu, User, X } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 // 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
 
 interface SidebarProps {
   projects: Project[];
-  selectedProjectId: string | null;
-  onSelectProject: (projectId: string) => void;
-  currentView: "project" | "hobbit" | "design" | "novel" | "settings";
-  onNavigate: (
-    view: "project" | "hobbit" | "design" | "novel" | "settings"
-  ) => void;
+  selectedProjectId?: string | null;
 }
 
 interface SidebarContentProps {
@@ -169,17 +165,47 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
   );
 };
 
+/**
+ * URLパスからcurrentViewを判定するフック
+ * Requirements: 7.3
+ */
+function useCurrentView():
+  | "project"
+  | "hobbit"
+  | "design"
+  | "novel"
+  | "settings" {
+  const location = useLocation();
+  const path = location.pathname;
+
+  return useMemo(() => {
+    if (path.includes("/settings")) return "settings";
+    if (path.includes("/novels")) return "novel";
+    if (path.includes("/hobbits")) return "hobbit";
+    if (path.includes("/designs")) return "design";
+    return "project";
+  }, [path]);
+}
+
+/**
+ * Sidebar - サイドバーコンポーネント
+ * URLベースのナビゲーションを使用
+ * Requirements: 7.1, 7.2, 7.3
+ */
 export function Sidebar({
   projects,
-  selectedProjectId,
-  onSelectProject,
-  currentView,
-  onNavigate,
+  selectedProjectId: propSelectedProjectId,
 }: SidebarProps) {
+  const navigate = useNavigate();
+  const { projectId: urlProjectId } = useParams();
+  const currentView = useCurrentView();
+
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
+  // URLパラメータまたはpropsからprojectIdを取得
+  const selectedProjectId = urlProjectId || propSelectedProjectId || null;
   const selectedProject = projects.find((p) => p.id === selectedProjectId);
 
   // Close dropdown when clicking outside
@@ -197,16 +223,55 @@ export function Sidebar({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  /**
+   * プロジェクト選択時のハンドラ
+   * URLを更新してナビゲート
+   */
   const handleSelectProject = (projectId: string) => {
-    onSelectProject(projectId);
+    navigate(`/projects/${projectId}`);
     setIsDropdownOpen(false);
     setIsMobileOpen(false);
   };
 
+  /**
+   * ビュー切り替え時のハンドラ
+   * URLベースでナビゲート
+   * Requirements: 7.1, 7.2
+   */
   const handleNavigate = (
     view: "project" | "hobbit" | "design" | "novel" | "settings"
   ) => {
-    onNavigate(view);
+    switch (view) {
+      case "project":
+        navigate(
+          selectedProjectId ? `/projects/${selectedProjectId}` : "/projects"
+        );
+        break;
+      case "hobbit":
+        if (selectedProjectId) {
+          navigate(`/projects/${selectedProjectId}/hobbits`);
+        } else {
+          navigate("/projects");
+        }
+        break;
+      case "design":
+        if (selectedProjectId) {
+          navigate(`/projects/${selectedProjectId}/designs`);
+        } else {
+          navigate("/projects");
+        }
+        break;
+      case "novel":
+        if (selectedProjectId) {
+          navigate(`/projects/${selectedProjectId}/novels`);
+        } else {
+          navigate("/projects");
+        }
+        break;
+      case "settings":
+        navigate("/settings");
+        break;
+    }
     setIsMobileOpen(false);
   };
 
