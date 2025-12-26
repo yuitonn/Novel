@@ -32,7 +32,7 @@ export function ModalOverlay({
 
 interface ModalContainerProps {
   children: ReactNode;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }
 
@@ -46,6 +46,7 @@ export function ModalContainer({
   className = "",
 }: ModalContainerProps) {
   const sizeClasses = {
+    xs: "max-w-xs",
     sm: "max-w-sm",
     md: "max-w-md",
     lg: "max-w-2xl",

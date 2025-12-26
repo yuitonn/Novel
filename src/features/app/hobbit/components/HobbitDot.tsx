@@ -1,6 +1,5 @@
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
-import { getActionAreaConfig } from "@/features/app/action/domain";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, Novel } from "@/types";
 import { Eye, Sparkles, Trash2 } from "lucide-react";
@@ -152,8 +151,6 @@ export function HobbitDot({
     setIsNovelModalOpen(false);
   };
 
-  const config = getActionAreaConfig(hobbit.area, hobbit.status);
-
   return (
     <>
       <div
@@ -276,7 +273,7 @@ export function HobbitDot({
 
       {isNovelModalOpen && (
         <NovelLabelModal
-          designId={hobbit.id}
+          designId=""
           hobbitId={hobbit.id}
           onCreateNovel={handleNovelComplete}
           onClose={() => {
@@ -305,41 +302,43 @@ export function HobbitDot({
         />
       )}
 
-      {isLeaveActionModalOpen && (
+      {isLeaveActionModalOpen && !isNovelModalOpen && (
         <ModalOverlay
           onClose={() => setIsLeaveActionModalOpen(false)}
           zIndex={100000}
         >
-          <ModalContainer size="sm">
-            <div className="p-6">
-              <h3 className="mb-3 text-xl text-gray-900">
+          <ModalContainer size="xs">
+            <div className="px-5 py-5">
+              <h3 className="mb-2 text-lg text-gray-900">
                 {hobbit.status === "released"
                   ? "完全完了しますか？"
                   : "リリース完了しますか？"}
               </h3>
-              <p className="mb-5 text-sm leading-relaxed text-gray-600">
+              <p className="mb-4 text-sm leading-relaxed text-gray-600">
                 {hobbit.status === "released"
                   ? "このタスクを完全完了にして、Novelを獲得します。"
-                  : "このタスクをリリース完了状態にします。その後、完全完了を目指すことができます。"}
+                  : "このタスクをリリース完了状態にします。"}
               </p>
-              <div className="flex gap-3">
+              <div className="flex gap-2">
                 <button
                   onClick={() => setIsLeaveActionModalOpen(false)}
-                  className="flex-1 rounded-xl bg-gray-100 py-2.5 text-gray-700 transition-all duration-200 hover:bg-gray-200"
+                  className="flex-1 rounded-xl bg-gray-100 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-gray-200"
                 >
                   キャンセル
                 </button>
                 <button
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     if (hobbit.status === "released") {
                       setIsLeaveActionModalOpen(false);
-                      setIsNovelModalOpen(true);
+                      // 少し遅延させてからNovelModalを開く
+                      setTimeout(() => setIsNovelModalOpen(true), 50);
                     } else {
                       onUpdate({ status: "released" });
                       setIsLeaveActionModalOpen(false);
                     }
                   }}
-                  className="flex-1 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-400 py-2.5 text-white shadow-md transition-all duration-200 hover:shadow-lg"
+                  className="flex-1 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-400 py-2 text-sm text-white shadow-md transition-all duration-200 hover:shadow-lg"
                 >
                   {hobbit.status === "released" ? "完全完了" : "リリース完了"}
                 </button>

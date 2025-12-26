@@ -52,98 +52,101 @@ export function NovelLabelModal({
   };
 
   return (
-    <ModalOverlay onClose={onClose}>
+    <ModalOverlay onClose={onClose} zIndex={100001}>
       <ModalContainer size="md">
-        <div className="flex items-center justify-between border-b border-gray-200/50 p-5">
-          <div>
-            <h2 className="mb-1 text-gray-900">振り返りを記録</h2>
-            <p className="text-sm tracking-wide text-gray-600">
-              完了おめでとうございます！
-            </p>
-          </div>
-          <button
-            onClick={onClose}
-            className="rounded-xl p-2 transition-colors hover:bg-gray-100"
-          >
-            <X className="h-5 w-5 text-gray-500" />
-          </button>
-        </div>
-
-        <form onSubmit={handleSubmit(onSubmit)} className="p-5">
-          <div className="mb-5">
-            <label className="mb-2 block tracking-wide text-gray-700">
-              ラベルを選択
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {getLabelList().map((label) => (
-                <button
-                  key={label.id}
-                  type="button"
-                  onClick={() =>
-                    setValue("label", label.id as NovelLabelFormData["label"])
-                  }
-                  style={
-                    selectedLabel === label.id
-                      ? {
-                          backgroundColor: label.colors.bg,
-                          color: label.colors.text,
-                          borderColor: label.colors.border,
-                        }
-                      : undefined
-                  }
-                  className={`rounded-xl border px-3 py-2.5 tracking-wide transition-all duration-200 ${
-                    selectedLabel === label.id
-                      ? "scale-105 border-2 shadow-lg"
-                      : "border-gray-200 bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100"
-                  }`}
-                >
-                  {label.label}
-                </button>
-              ))}
-            </div>
-            {errors.label && (
-              <p className="mt-2 text-sm text-red-500">
-                {errors.label.message}
+        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+        <div onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between border-b border-gray-200/50 p-5">
+            <div>
+              <h2 className="mb-1 text-gray-900">振り返りを記録</h2>
+              <p className="text-sm tracking-wide text-gray-600">
+                完了おめでとうございます！
               </p>
-            )}
-          </div>
-
-          <div className="mb-5">
-            <label
-              htmlFor="note"
-              className="mb-2 block tracking-wide text-gray-700"
-            >
-              メモ（任意）
-            </label>
-            <textarea
-              id="note"
-              {...register("note")}
-              className="min-h-[100px] w-full resize-none rounded-xl border border-gray-300 px-4 py-3 tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder="気づきや学びを記録しましょう"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
+            </div>
             <button
-              type="submit"
-              disabled={!selectedLabel}
-              className={`w-full rounded-xl px-5 py-3 tracking-wide transition-all duration-200 ${
-                selectedLabel
-                  ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white hover:scale-105 hover:shadow-lg"
-                  : "cursor-not-allowed bg-gray-300 text-gray-500"
-              }`}
-            >
-              記録する
-            </button>
-            <button
-              type="button"
               onClick={onClose}
-              className="w-full rounded-xl border border-gray-300 bg-white px-5 py-2.5 tracking-wide text-gray-600 transition-all duration-200 hover:bg-gray-50"
+              className="rounded-xl p-2 transition-colors hover:bg-gray-100"
             >
-              後で記録する
+              <X className="h-5 w-5 text-gray-500" />
             </button>
           </div>
-        </form>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="p-5">
+            <div className="mb-5">
+              <label className="mb-2 block tracking-wide text-gray-700">
+                ラベルを選択
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {getLabelList().map((label) => (
+                  <button
+                    key={label.id}
+                    type="button"
+                    onClick={() =>
+                      setValue("label", label.id as NovelLabelFormData["label"])
+                    }
+                    style={
+                      selectedLabel === label.id
+                        ? {
+                            backgroundColor: label.colors.bg,
+                            color: label.colors.text,
+                            borderColor: label.colors.border,
+                          }
+                        : undefined
+                    }
+                    className={`rounded-xl border px-3 py-2.5 tracking-wide transition-all duration-200 ${
+                      selectedLabel === label.id
+                        ? "scale-105 border-2 shadow-lg"
+                        : "border-gray-200 bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100"
+                    }`}
+                  >
+                    {label.label}
+                  </button>
+                ))}
+              </div>
+              {errors.label && (
+                <p className="mt-2 text-sm text-red-500">
+                  {errors.label.message}
+                </p>
+              )}
+            </div>
+
+            <div className="mb-5">
+              <label
+                htmlFor="note"
+                className="mb-2 block tracking-wide text-gray-700"
+              >
+                メモ（任意）
+              </label>
+              <textarea
+                id="note"
+                {...register("note")}
+                className="min-h-[100px] w-full resize-none rounded-xl border border-gray-300 px-4 py-3 tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-500"
+                placeholder="気づきや学びを記録しましょう"
+              />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <button
+                type="submit"
+                disabled={!selectedLabel}
+                className={`w-full rounded-xl px-5 py-3 tracking-wide transition-all duration-200 ${
+                  selectedLabel
+                    ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white hover:scale-105 hover:shadow-lg"
+                    : "cursor-not-allowed bg-gray-300 text-gray-500"
+                }`}
+              >
+                記録する
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full rounded-xl border border-gray-300 bg-white px-5 py-2.5 tracking-wide text-gray-600 transition-all duration-200 hover:bg-gray-50"
+              >
+                後で記録する
+              </button>
+            </div>
+          </form>
+        </div>
       </ModalContainer>
     </ModalOverlay>
   );

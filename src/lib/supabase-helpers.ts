@@ -367,6 +367,7 @@ export const novelApi = {
   },
 
   async create(novel: Novel) {
+    console.log("[novelApi.create] Creating novel:", novel);
     const { error } = await supabase.from("novels").insert({
       id: novel.id,
       hobbit_id: novel.hobbitId,
@@ -381,6 +382,7 @@ export const novelApi = {
     });
 
     if (error) {
+      console.error("[novelApi.create] Error:", error);
       toast.error("振り返りの作成に失敗しました");
       return false;
     }
