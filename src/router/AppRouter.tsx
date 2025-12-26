@@ -1,14 +1,18 @@
-import { AppLayout } from "@/pages/AppLayout";
-import { AuthPage } from "@/pages/AuthPage";
-import { DesignsPage } from "@/pages/DesignsPage";
-import { HobbitsPage } from "@/pages/HobbitsPage";
-import { LandingPage } from "@/pages/LandingPage";
-import { NovelsPage } from "@/pages/NovelsPage";
-import { PrivacyPolicyPage } from "@/pages/PrivacyPolicyPage";
-import { ProjectListPage } from "@/pages/ProjectListPage";
-import { ProjectsPage } from "@/pages/ProjectsPage";
-import { SettingsPage } from "@/pages/SettingsPage";
-import { TermsOfServicePage } from "@/pages/TermsOfServicePage";
+import {
+  AppLayout,
+  DesignsPage,
+  HobbitsPage,
+  NovelsPage,
+  ProjectListPage,
+  ProjectsPage,
+  SettingsPage,
+} from "@/pages/app";
+import { AuthPage } from "@/pages/auth";
+import {
+  LandingPage,
+  PrivacyPolicyPage,
+  TermsOfServicePage,
+} from "@/pages/marketing";
 import { Navigate, Route, Routes } from "react-router";
 
 /**

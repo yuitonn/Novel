@@ -1,4 +1,4 @@
-import type { Hobbit, Project } from "@/types";
+import type { Project } from "@/types";
 import {
   ListChecks,
   PenTool,
@@ -11,14 +11,12 @@ import {
 interface HeaderProps {
   currentView: "project" | "hobbit" | "design" | "novel" | "settings";
   selectedProject?: Project;
-  selectedHobbit?: Hobbit;
   onAddClick?: () => void;
 }
 
 export function Header({
   currentView,
   selectedProject,
-  selectedHobbit,
   onAddClick,
 }: HeaderProps) {
   const getSectionInfo = () => {

@@ -3,20 +3,12 @@ import { useAuth } from "./hooks/useAuth";
 
 const logoImage = "/images/logo.png";
 
-/**
- * AuthFeature - 認証機能コンポーネント
- * Requirements: 3.1, 3.2, 3.3, 3.4
- */
 export function AuthFeature() {
   const {
     isLogin,
     setIsLogin,
-    email,
-    setEmail,
-    password,
-    setPassword,
-    name,
-    setName,
+    loginForm,
+    signupForm,
     handleSubmit,
     handleBack,
   } = useAuth();
@@ -24,7 +16,6 @@ export function AuthFeature() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-white p-6">
       <div className="w-full max-w-md">
-        {/* Back Button */}
         <button
           onClick={handleBack}
           className="mb-12 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900"
@@ -33,17 +24,14 @@ export function AuthFeature() {
           <span>戻る</span>
         </button>
 
-        {/* Auth Card */}
         <div className="rounded-3xl border border-gray-200 bg-white p-10 shadow-sm">
-          {/* Logo */}
           <div className="mb-12 text-center">
             <img src={logoImage} alt="Novel" className="mx-auto mb-6 h-16" />
-            <p className="text-xl text-gray-700">
+            <p className="texext-gray-700 mb-12">
               {isLogin ? "おかえりなさい" : "はじめまして！"}
             </p>
           </div>
 
-          {/* Toggle */}
           <div className="mb-8 flex gap-2 rounded-full bg-gray-100 p-1">
             <button
               onClick={() => setIsLogin(true)}
@@ -67,7 +55,6 @@ export function AuthFeature() {
             </button>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-5">
             {!isLogin && (
               <div>
@@ -80,12 +67,15 @@ export function AuthFeature() {
                 <input
                   id="name"
                   type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  {...signupForm.register("name")}
                   className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                   placeholder="山田太郎"
-                  required={!isLogin}
                 />
+                {signupForm.formState.errors.name && (
+                  <p className="mt-1 text-sm text-red-500">
+                    {signupForm.formState.errors.name.message}
+                  </p>
+                )}
               </div>
             )}
 
@@ -99,12 +89,21 @@ export function AuthFeature() {
               <input
                 id="email"
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                {...(isLogin
+                  ? loginForm.register("email")
+                  : signupForm.register("email"))}
                 className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="example@email.com"
-                required
               />
+              {(isLogin
+                ? loginForm.formState.errors.email
+                : signupForm.formState.errors.email) && (
+                <p className="mt-1 text-sm text-red-500">
+                  {isLogin
+                    ? loginForm.formState.errors.email?.message
+                    : signupForm.formState.errors.email?.message}
+                </p>
+              )}
             </div>
 
             <div>
@@ -117,12 +116,21 @@ export function AuthFeature() {
               <input
                 id="password"
                 type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                {...(isLogin
+                  ? loginForm.register("password")
+                  : signupForm.register("password"))}
                 className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="••••••••"
-                required
               />
+              {(isLogin
+                ? loginForm.formState.errors.password
+                : signupForm.formState.errors.password) && (
+                <p className="mt-1 text-sm text-red-500">
+                  {isLogin
+                    ? loginForm.formState.errors.password?.message
+                    : signupForm.formState.errors.password?.message}
+                </p>
+              )}
             </div>
 
             {isLogin && (
@@ -145,7 +153,6 @@ export function AuthFeature() {
           </form>
         </div>
 
-        {/* Footer */}
         <p className="mt-6 text-center text-sm text-gray-500">
           {isLogin ? (
             <>
