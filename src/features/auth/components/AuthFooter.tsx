@@ -1,35 +1,25 @@
+import { Link } from "react-router";
+
 interface AuthFooterProps {
   isLogin: boolean;
-  onLoginClick: () => void;
-  onSignupClick: () => void;
 }
 
-export function AuthFooter({
-  isLogin,
-  onLoginClick,
-  onSignupClick,
-}: AuthFooterProps) {
+export function AuthFooter({ isLogin }: AuthFooterProps) {
   return (
     <p className="mt-6 text-center text-sm text-gray-500">
       {isLogin ? (
         <>
           アカウントをお持ちでない方は{" "}
-          <button
-            onClick={onSignupClick}
-            className="text-gray-900 hover:underline"
-          >
+          <Link to="/auth/signup" className="text-gray-900 hover:underline">
             新規登録
-          </button>
+          </Link>
         </>
       ) : (
         <>
           すでにアカウントをお持ちの方は{" "}
-          <button
-            onClick={onLoginClick}
-            className="text-gray-900 hover:underline"
-          >
+          <Link to="/auth/login" className="text-gray-900 hover:underline">
             ログイン
-          </button>
+          </Link>
         </>
       )}
     </p>

@@ -35,21 +35,23 @@ describe("useAppNavigation", () => {
     });
   });
 
-  describe("goToAuth", () => {
-    it("should navigate to /auth?mode=login when mode is login", () => {
+  describe("goToLogin", () => {
+    it("should navigate to /auth/login", () => {
       const { result } = renderHook(() => useAppNavigation(), {
         wrapper: createWrapper(),
       });
-      result.current.goToAuth("login");
-      expect(mockNavigate).toHaveBeenCalledWith("/auth?mode=login");
+      result.current.goToLogin();
+      expect(mockNavigate).toHaveBeenCalledWith("/auth/login");
     });
+  });
 
-    it("should navigate to /auth?mode=signup when mode is signup", () => {
+  describe("goToSignup", () => {
+    it("should navigate to /auth/signup", () => {
       const { result } = renderHook(() => useAppNavigation(), {
         wrapper: createWrapper(),
       });
-      result.current.goToAuth("signup");
-      expect(mockNavigate).toHaveBeenCalledWith("/auth?mode=signup");
+      result.current.goToSignup();
+      expect(mockNavigate).toHaveBeenCalledWith("/auth/signup");
     });
   });
 
@@ -68,11 +70,11 @@ describe("useAppNavigation", () => {
   describe("goToPrivacy", () => {
     it("should navigate to /privacy with state containing from path", () => {
       const { result } = renderHook(() => useAppNavigation(), {
-        wrapper: createWrapper(["/auth"]),
+        wrapper: createWrapper(["/auth/login"]),
       });
       result.current.goToPrivacy();
       expect(mockNavigate).toHaveBeenCalledWith("/privacy", {
-        state: { from: "/auth" },
+        state: { from: "/auth/login" },
       });
     });
   });
@@ -102,29 +104,6 @@ describe("useAppNavigation", () => {
       });
       result.current.goBack("/settings");
       expect(mockNavigate).toHaveBeenCalledWith("/settings");
-    });
-  });
-
-  describe("getAuthMode", () => {
-    it("should return login when mode=login in URL", () => {
-      const { result } = renderHook(() => useAppNavigation(), {
-        wrapper: createWrapper(["/auth?mode=login"]),
-      });
-      expect(result.current.getAuthMode()).toBe("login");
-    });
-
-    it("should return signup when mode=signup in URL", () => {
-      const { result } = renderHook(() => useAppNavigation(), {
-        wrapper: createWrapper(["/auth?mode=signup"]),
-      });
-      expect(result.current.getAuthMode()).toBe("signup");
-    });
-
-    it("should return null when no mode in URL", () => {
-      const { result } = renderHook(() => useAppNavigation(), {
-        wrapper: createWrapper(["/auth"]),
-      });
-      expect(result.current.getAuthMode()).toBeNull();
     });
   });
 });

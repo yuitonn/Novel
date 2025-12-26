@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { heroImage, logoImage } from "../constants";
+import { heroImage, logoImage } from "../domain";
 
 interface HeroSectionProps {
   onLogin: () => void;

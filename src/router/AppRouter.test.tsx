@@ -1,8 +1,27 @@
 import { render } from "@testing-library/react";
 import * as fc from "fast-check";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { routes } from "./routes";
+
+// useSupabaseAuthをモック
+vi.mock("@/lib/auth-context", () => ({
+  useSupabaseAuth: () => ({
+    user: null,
+    session: null,
+    profile: null,
+    loading: false,
+    signUp: vi.fn(),
+    signIn: vi.fn(),
+    signInWithGoogle: vi.fn(),
+    signOut: vi.fn(),
+    updateProfile: vi.fn(),
+    refreshProfile: vi.fn(),
+    deleteAccount: vi.fn(),
+    resendConfirmationEmail: vi.fn(),
+    resetPassword: vi.fn(),
+  }),
+}));
 
 /**
  * AppRouter テスト
@@ -11,12 +30,16 @@ import { routes } from "./routes";
 describe("Route Coverage", () => {
   const appStateRoutes = [
     { appState: "landing", path: "/", expectedContent: "今すぐはじめる" },
-    { appState: "auth", path: "/auth", expectedContent: "ログイン" },
+    { appState: "auth", path: "/auth/login", expectedContent: "ログイン" },
     { appState: "terms", path: "/terms", expectedContent: "利用規約" },
     { appState: "privacy", path: "/privacy", expectedContent: "プライバシー" },
   ] as const;
 
   const appStateArbitrary = fc.constantFrom(...appStateRoutes);
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it("should render the correct component for each route", () => {
     fc.assert(
@@ -42,6 +65,8 @@ describe("Invalid Route Handling", () => {
   const validRoutes = [
     "/",
     "/auth",
+    "/auth/login",
+    "/auth/signup",
     "/terms",
     "/privacy",
     "/pricing",
@@ -57,6 +82,10 @@ describe("Invalid Route Handling", () => {
     .filter((path) => {
       return !validRoutes.includes(path) && path.length > 1;
     });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
 
   it("should redirect undefined routes to landing page", () => {
     fc.assert(
@@ -76,9 +105,8 @@ describe("Invalid Route Handling", () => {
 });
 
 /**
- * Property 4: URL Pattern Preservation
+ * URL Pattern Preservation
  * 全URLパターンが正しくルーティングされることを検証
- * Validates: Requirements 6.1, 6.2
  */
 describe("URL Pattern Preservation", () => {
   const allRoutePatterns = [
@@ -90,7 +118,9 @@ describe("URL Pattern Preservation", () => {
     { path: "/checkout", context: "marketing" },
     { path: "/checkout/paypay", context: "marketing" },
     // Auth routes
-    { path: "/auth", context: "auth" },
+    { path: "/auth/login", context: "auth" },
+    { path: "/auth/signup", context: "auth" },
+    { path: "/auth/forgot-password", context: "auth" },
     // App routes (認証必要)
     { path: "/projects", context: "app" },
     { path: "/projects/1", context: "app" },
@@ -102,10 +132,13 @@ describe("URL Pattern Preservation", () => {
     { path: "/settings", context: "app" },
   ];
 
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
   it("should have all expected route patterns defined", () => {
-    // ルート定義が存在することを確認
     expect(routes.length).toBeGreaterThan(0);
-    expect(allRoutePatterns.length).toBe(15);
+    expect(allRoutePatterns.length).toBe(17);
   });
 
   it("should render without error for all route patterns", () => {
@@ -114,7 +147,6 @@ describe("URL Pattern Preservation", () => {
         initialEntries: [path],
       });
       const { unmount } = render(<RouterProvider router={router} />);
-      // エラーなくレンダリングされることを確認
       expect(document.body).toBeTruthy();
       unmount();
     });

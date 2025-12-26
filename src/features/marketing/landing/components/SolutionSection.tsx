@@ -1,4 +1,4 @@
-import { logoImage } from "../constants";
+import { logoImage } from "../domain";
 import { principles } from "../hooks/useLanding";
 
 export function SolutionSection() {

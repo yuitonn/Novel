@@ -211,13 +211,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!user) throw new Error("ログインが必要です");
 
     // Edge Functionを呼び出してauth.usersから削除
-    const { data: sessionData } = await supabase.auth.getSession();
+    // getSessionにタイムアウトを設定（ハング防止）
+    const sessionResult = await Promise.race([
+      supabase.auth.getSession(),
+      new Promise<{ data: { session: null } }>((resolve) =>
+        setTimeout(() => resolve({ data: { session: null } }), 5000)
+      ),
+    ]);
+
+    const accessToken =
+      sessionResult.data.session?.access_token || session?.access_token;
+    if (!accessToken) {
+      throw new Error("セッションが無効です");
+    }
+
     const response = await fetch(
       `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/delete-user`,
       {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${sessionData.session?.access_token}`,
+          Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
         },
       }
@@ -251,7 +264,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const resetPassword = async (email: string) => {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth?mode=reset`,
+      redirectTo: `${window.location.origin}/auth/reset-password`,
     });
     if (error) throw error;
   };

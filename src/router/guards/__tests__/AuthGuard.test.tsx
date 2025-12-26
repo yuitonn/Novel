@@ -1,7 +1,14 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthGuard } from "../AuthGuard";
+
+// useSupabaseAuthをモック
+const mockUseSupabaseAuth = vi.fn();
+
+vi.mock("@/lib/auth-context", () => ({
+  useSupabaseAuth: () => mockUseSupabaseAuth(),
+}));
 
 /**
  * AuthGuard テスト
@@ -31,9 +38,28 @@ describe("AuthGuard", () => {
     );
   };
 
+  beforeEach(() => {
+    vi.clearAllMocks();
+    // デフォルトは認証済み状態
+    mockUseSupabaseAuth.mockReturnValue({
+      user: { id: "test-user-id", email: "test@example.com" },
+      session: { access_token: "test-token" },
+      profile: null,
+      loading: false,
+      signUp: vi.fn(),
+      signIn: vi.fn(),
+      signInWithGoogle: vi.fn(),
+      signOut: vi.fn(),
+      updateProfile: vi.fn(),
+      refreshProfile: vi.fn(),
+      deleteAccount: vi.fn(),
+      resendConfirmationEmail: vi.fn(),
+      resetPassword: vi.fn(),
+    });
+  });
+
   describe("Property 3: AuthGuard Render Behavior", () => {
     it("認証済みユーザーは保護されたコンテンツを表示できる", () => {
-      // 現在の実装では常にisAuthenticated = true
       renderWithRouter("/protected");
 
       expect(screen.getByText("Protected Content")).toBeInTheDocument();
@@ -47,19 +73,52 @@ describe("AuthGuard", () => {
     });
   });
 
-  // TODO: 認証機能実装後に有効化
-  describe.skip("Property 2: AuthGuard Redirect Behavior", () => {
+  describe("Property 2: AuthGuard Redirect Behavior", () => {
     it("未認証ユーザーは/authへリダイレクトされる", () => {
-      // isAuthenticated = false の場合のテスト
+      // 未認証状態に設定
+      mockUseSupabaseAuth.mockReturnValue({
+        user: null,
+        session: null,
+        profile: null,
+        loading: false,
+        signUp: vi.fn(),
+        signIn: vi.fn(),
+        signInWithGoogle: vi.fn(),
+        signOut: vi.fn(),
+        updateProfile: vi.fn(),
+        refreshProfile: vi.fn(),
+        deleteAccount: vi.fn(),
+        resendConfirmationEmail: vi.fn(),
+        resetPassword: vi.fn(),
+      });
+
       renderWithRouter("/protected");
 
       expect(screen.getByText("Login Page")).toBeInTheDocument();
       expect(screen.queryByText("Protected Content")).not.toBeInTheDocument();
     });
 
-    it("リダイレクト時に元のURLがlocation.stateに保存される", () => {
-      // location.state.from のテスト
-      // 認証機能実装後に実装
+    it("ローディング中は何も表示しない", () => {
+      mockUseSupabaseAuth.mockReturnValue({
+        user: null,
+        session: null,
+        profile: null,
+        loading: true,
+        signUp: vi.fn(),
+        signIn: vi.fn(),
+        signInWithGoogle: vi.fn(),
+        signOut: vi.fn(),
+        updateProfile: vi.fn(),
+        refreshProfile: vi.fn(),
+        deleteAccount: vi.fn(),
+        resendConfirmationEmail: vi.fn(),
+        resetPassword: vi.fn(),
+      });
+
+      renderWithRouter("/protected");
+
+      expect(screen.queryByText("Login Page")).not.toBeInTheDocument();
+      expect(screen.queryByText("Protected Content")).not.toBeInTheDocument();
     });
   });
 });

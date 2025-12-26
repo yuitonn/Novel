@@ -1,4 +1,4 @@
-import { logoImage } from "../constants";
+import { logoImage } from "../domain";
 
 interface FooterSectionProps {
   onTerms: () => void;

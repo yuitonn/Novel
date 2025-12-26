@@ -4,12 +4,14 @@ interface DangerZoneProps {
   showDeleteConfirm: boolean;
   setShowDeleteConfirm: (value: boolean) => void;
   handleDeleteAccount: () => void;
+  isDeleting?: boolean;
 }
 
 export function DangerZone({
   showDeleteConfirm,
   setShowDeleteConfirm,
   handleDeleteAccount,
+  isDeleting = false,
 }: DangerZoneProps) {
   return (
     <details className="group">
@@ -47,13 +49,15 @@ export function DangerZone({
             <div className="flex gap-2">
               <button
                 onClick={handleDeleteAccount}
-                className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-xs text-white transition-colors hover:bg-red-700 md:text-sm"
+                disabled={isDeleting}
+                className="flex-1 rounded-lg bg-red-600 px-3 py-2 text-xs text-white transition-colors hover:bg-red-700 disabled:opacity-50 md:text-sm"
               >
-                削除する
+                {isDeleting ? "削除中..." : "削除する"}
               </button>
               <button
                 onClick={() => setShowDeleteConfirm(false)}
-                className="flex-1 rounded-lg bg-gray-200 px-3 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-300 md:text-sm"
+                disabled={isDeleting}
+                className="flex-1 rounded-lg bg-gray-200 px-3 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-300 disabled:opacity-50 md:text-sm"
               >
                 キャンセル
               </button>

@@ -1,22 +1,21 @@
-import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 
 /**
  * useAppNavigation - アプリケーション全体のナビゲーションを管理するカスタムフック
  */
 export const useAppNavigation = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const location = useLocation();
 
   return {
     /** ランディングページへ遷移 */
     goToLanding: () => navigate("/"),
 
-    /**
-     * 認証ページへ遷移
-     * @param mode - 'login' または 'signup'
-     */
-    goToAuth: (mode: "login" | "signup") => navigate(`/auth?mode=${mode}`),
+    /** ログインページへ遷移 */
+    goToLogin: () => navigate("/auth/login"),
+
+    /** サインアップページへ遷移 */
+    goToSignup: () => navigate("/auth/signup"),
 
     /** 利用規約ページへ遷移（戻り先を記憶） */
     goToTerms: () => navigate("/terms", { state: { from: location.pathname } }),
@@ -40,12 +39,5 @@ export const useAppNavigation = () => {
         navigate(fallback);
       }
     },
-
-    /**
-     * 認証モードを取得
-     * @returns 'login' | 'signup' | 'reset' | null
-     */
-    getAuthMode: () =>
-      searchParams.get("mode") as "login" | "signup" | "reset" | null,
   };
 };

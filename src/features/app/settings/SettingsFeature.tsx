@@ -16,6 +16,7 @@ export function SettingsFeature() {
     showDeleteConfirm,
     setShowDeleteConfirm,
     handleDeleteAccount,
+    isDeleting,
     handleLogout,
     isLoggingOut,
   } = useSettings();
@@ -43,6 +44,7 @@ export function SettingsFeature() {
             showDeleteConfirm={showDeleteConfirm}
             setShowDeleteConfirm={setShowDeleteConfirm}
             handleDeleteAccount={handleDeleteAccount}
+            isDeleting={isDeleting}
           />
         </div>
       </div>

@@ -4,7 +4,7 @@ import {
   hobbitScreenshot,
   novelScreenshot,
   projectorScreenshot,
-} from "../constants";
+} from "../domain";
 
 export function ScreenshotsSection() {
   return (
