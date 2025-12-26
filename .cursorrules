@@ -1,473 +1,349 @@
-# Novel App - Development Rules & Best Practices
+# Novel App - Development Rules & Guardrails
 
-## 🎯 Project Overview
-Novel is a task management app for students and freelancers using React + TypeScript + Vite + Convex + Stripe.
+## 🎯 概要
 
-## 📁 Architecture Principles
+Novel は学生・フリーランス向けタスク管理アプリ。React + TypeScript + Vite + Zustand を使用。
 
-### Directory Structure (MANDATORY)
+## � 絶対c禁止事項（NEVER DO）
+
+### アーキテクチャ違反
+
+- ❌ `pages/` ディレクトリを作成しない（Router → Layout → Feature パターン）
+- ❌ `App.tsx` に useState でルーティング状態を持たない
+- ❌ Feature 外に Feature 固有のコンポーネントを置かない
+- ❌ 深い相対パス `../../../` を使わない（`@/` エイリアスを使用）
+- ❌ Feature の index.ts 以外から直接インポートしない
+
+### コード品質違反
+
+- ❌ `any` 型を使用しない
+- ❌ `console.log` を本番コードに残さない
+- ❌ マジックナンバー・マジックストリングを使用しない
+- ❌ 1ファイル200行を超えない（超えたら分割）
+- ❌ Props のスプレッド `{...props}` を安易に使わない
+
+## 📁 ディレクトリ構造（厳守）
+
 ```
 src/
-├── components/          # Shared UI components only
-├── config/             # Environment variables, constants, SDK setup
-├── features/           # Feature-based modules (MAIN ARCHITECTURE)
-│   └── [feature]/
-│       ├── api/        # API calls & loaders specific to this feature
-│       ├── components/ # Feature-specific components
-│       ├── hooks/      # Feature-specific custom hooks
-│       ├── routes.tsx  # Feature-specific route definitions
-│       ├── types/      # Feature-specific type definitions
-│       └── index.ts    # Barrel export (public interface)
-├── hooks/              # Shared custom hooks
-├── layouts/            # App-wide layout components
-├── pages/              # Route components (thin wrappers)
-├── services/           # Shared API clients
-├── stores/             # Global state management
-├── types/              # Shared type definitions
-└── utils/              # Pure utility functions
+├── components/       # 共通UIのみ（Modal, Header, Sidebar等）
+├── features/         # 機能モジュール（メインアーキテクチャ）
+│   ├── app/          # アプリ本体
+│   │   ├── project/
+│   │   ├── hobbit/
+│   │   ├── design/
+│   │   ├── action/
+│   │   ├── novel/
+│   │   └── settings/
+│   ├── auth/
+│   └── marketing/
+│       ├── landing/
+│       ├── pricing/
+│       ├── checkout/
+│       └── legal/
+├── router/           # ルーティング
+│   ├── routes/       # ルート定義
+│   └── guards/       # 認証ガード
+├── layouts/          # レイアウト（AppLayout, MarketingLayout等）
+├── hooks/            # 共通フック
+├── stores/           # Zustand ストア
+├── types/            # 共通型定義
+└── styles/           # グローバルスタイル
 ```
 
-### NEVER DO (Anti-patterns)
-- ❌ Giant App.tsx with multiple useState for routing
-- ❌ All components in one directory
-- ❌ Inline route definitions in main router file
-- ❌ Magic strings for routes/paths
-- ❌ Components mixing data fetching with presentation
-- ❌ Deep relative imports (../../../)
+## 🧩 Feature 構造（厳守）
 
-## 🛣️ Routing Rules
+新しい Feature を作成する場合、必ずこの構造に従う：
 
-### Use createBrowserRouter (MANDATORY)
-```typescript
-// ✅ CORRECT - Modern React Router v6
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <RootLayout />,
-    children: [...publicRoutes],
-  },
-  {
-    path: "/app", 
-    element: <ProtectedRoute />,
-    children: [...appRoutes],
-  },
-]);
-
-// ❌ WRONG - Legacy pattern
-<BrowserRouter>
-  <Routes>
-    <Route path="/" element={<Page />} />
-  </Routes>
-</BrowserRouter>
+```
+features/app/[feature-name]/
+├── [FeatureName]Feature.tsx   # メインコンポーネント（エントリーポイント）
+├── index.ts                   # バレルエクスポート（必須）
+├── domain.ts                  # 定数・設定（オプション）
+├── components/                # 内部コンポーネント
+│   ├── ComponentA.tsx
+│   ├── ComponentB.tsx
+│   └── index.ts               # コンポーネントのバレルエクスポート
+├── hooks/                     # カスタムフック
+│   └── use[FeatureName].ts
+└── schemas/                   # Zod スキーマ（オプション）
 ```
 
-### Route Organization (MANDATORY)
-```typescript
-// ✅ CORRECT - Feature-based route splitting
-// features/projects/routes.tsx
-export const projectRoutes = {
-  path: "projects",
-  children: [
-    { index: true, lazy: () => import('./pages/ProjectList') },
-    { path: ":id", lazy: () => import('./pages/ProjectDetail') },
-  ],
-};
+### Feature の index.ts テンプレート
 
-// ❌ WRONG - Monolithic router file
-// All routes in one giant array
+```typescript
+// features/app/[feature-name]/index.ts
+export { [FeatureName]Feature } from './[FeatureName]Feature';
 ```
 
-### Lazy Loading (MANDATORY for all routes except index)
+### Feature コンポーネントテンプレート
+
 ```typescript
-// ✅ CORRECT
-{
-  path: "projects/:id",
-  lazy: () => import("./pages/ProjectDetail").then(m => ({
-    Component: m.ProjectDetailPage,
-    loader: m.projectDetailLoader,
-  })),
+// features/app/[feature-name]/[FeatureName]Feature.tsx
+import { use[FeatureName] } from './hooks/use[FeatureName]';
+import { ComponentA, ComponentB } from './components';
+
+export function [FeatureName]Feature() {
+  const { data, handlers } = use[FeatureName]();
+
+  return (
+    <div>
+      <ComponentA data={data} {...handlers} />
+    </div>
+  );
 }
-
-// ❌ WRONG - Eager loading everything
-element: <ProjectDetailPage />
 ```
 
-### Type-safe Path Management (MANDATORY)
+## 🔀 ルーティング規則（厳守）
+
+### ルート追加手順
+
+1. `router/routes/` 内の適切なファイルに追加
+2. Feature を `@/features/` からインポート
+3. 認証が必要なルートは `app.tsx` に追加
+
 ```typescript
-// ✅ CORRECT - Path constants
-export const PATHS = {
-  PROJECT_DETAIL: (id: string) => `/app/projects/${id}`,
-} as const;
+// router/routes/app.tsx
+import { [FeatureName]Feature } from '@/features/app/[feature-name]';
 
-// Usage
-navigate(PATHS.PROJECT_DETAIL(projectId));
-
-// ❌ WRONG - Magic strings
-navigate(`/app/projects/${projectId}`);
+// children 配列に追加
+{ path: '[feature-name]', element: <[FeatureName]Feature /> }
 ```
 
-## 🏗️ Component Architecture
+### パス定数（hooks/useAppNavigation.ts で管理）
 
-### Container/Presentation Pattern (MANDATORY)
 ```typescript
-// ✅ CORRECT - Separated concerns
-// ProjectContainer.tsx (logic)
-export const ProjectContainer = () => {
-  const { projects, loading, error } = useProjects();
-  return <ProjectPresentation projects={projects} loading={loading} />;
-};
+// ✅ 正しい - useAppNavigation を使用
+const { goToProject, goToHobbit } = useAppNavigation();
+goToProject(projectId);
 
-// ProjectPresentation.tsx (UI only)
-type Props = { projects: Project[]; loading: boolean; };
-export const ProjectPresentation = ({ projects, loading }: Props) => {
-  if (loading) return <Skeleton />;
-  return <div>{projects.map(...)}</div>;
-};
+// ❌ 間違い - マジックストリング
+navigate(`/projects/${projectId}`);
+```
 
-// ❌ WRONG - Mixed concerns
-export const ProjectList = () => {
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(false);
-  
-  useEffect(() => {
-    fetchProjects().then(setProjects); // Logic mixed with UI
+## 🪝 カスタムフック規則
+
+### ロジック分離（必須）
+
+Feature のロジックは必ずカスタムフックに分離する：
+
+```typescript
+// hooks/use[FeatureName].ts
+export function use[FeatureName]() {
+  const [state, setState] = useState();
+
+  const handleAction = useCallback(() => {
+    // ロジック
   }, []);
-  
-  return <div>...</div>;
-};
+
+  return {
+    // 状態
+    state,
+    // ハンドラー（handlers オブジェクトにまとめる）
+    handlers: {
+      handleAction,
+    },
+  };
+}
 ```
 
-### Barrel Exports (MANDATORY)
+### 状態管理
+
 ```typescript
-// ✅ CORRECT - features/auth/index.ts
-export { AuthContainer as Auth } from './components/AuthContainer';
-export { useAuth } from './hooks/useAuth';
-export type { AuthUser } from './types';
-
-// Usage
-import { Auth, useAuth } from '@/features/auth';
-
-// ❌ WRONG - Direct imports
-import { AuthContainer } from '@/features/auth/components/AuthContainer';
-```
-
-## 📝 Code Style Rules
-
-### Import Organization (MANDATORY)
-```typescript
-// ✅ CORRECT order
-// 1. React & external libraries
-import React, { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-
-// 2. Internal absolute imports (@/)
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/features/auth';
-
-// 3. Relative imports
-import { LocalComponent } from './LocalComponent';
-
-// 4. Type-only imports
-import type { User } from '@/types';
-
-// ❌ WRONG - Random order or missing type keywords
-```
-
-### State Management (MANDATORY)
-```typescript
-// ✅ CORRECT - Functional updates
+// ✅ 正しい - 関数型更新
 setCount(prev => prev + 1);
+setItems(prev => [...prev, newItem]);
 
-// ✅ CORRECT - Derived state
-const canSave = useMemo(() => 
-  name.length > 0 && email.includes('@'), [name, email]
-);
-
-// ❌ WRONG - Direct state updates
+// ❌ 間違い - 直接更新
 setCount(count + 1);
-
-// ❌ WRONG - Unnecessary state for derived values
-const [canSave, setCanSave] = useState(false);
 ```
 
-### Conditional Rendering (MANDATORY)
+## 🎨 コンポーネント規則
+
+### 分割基準
+
+- 150行を超えたら分割を検討
+- 200行を超えたら必ず分割
+- 再利用性がなくても、可読性のために分割
+
+### 条件付きレンダリング
+
 ```typescript
-// ✅ CORRECT - Early return for complex conditions
-if (isError) return <ErrorPage />;
-if (isLoading) return <LoadingSpinner />;
-return <DataComponent data={data} />;
+// ✅ 正しい - Early Return
+if (isLoading) return <Loading />;
+if (error) return <Error />;
+return <Content />;
 
-// ✅ CORRECT - Simple boolean conditions
-{isActive && <StatusBadge />}
-
-// ✅ CORRECT - Avoid 0 display bug
+// ✅ 正しい - 0 表示バグ回避
 {items.length > 0 && <List items={items} />}
 
-// ❌ WRONG - Nested ternary
-{isError ? <Error /> : isLoading ? <Loading /> : <Data />}
+// ❌ 間違い - ネストした三項演算子
+{isLoading ? <Loading /> : error ? <Error /> : <Content />}
 
-// ❌ WRONG - 0 display bug
+// ❌ 間違い - 0 表示バグ
 {items.length && <List items={items} />}
 ```
 
-### Props & Component Design (MANDATORY)
+### Props 設計
+
 ```typescript
-// ✅ CORRECT - Explicit prop destructuring with defaults
+// ✅ 正しい - 明示的な型定義とデフォルト値
 type Props = {
   title: string;
-  size?: 'small' | 'large';
+  size?: 'sm' | 'md' | 'lg';
+  onClose: () => void;
 };
 
-export const Header = ({ title, size = 'small' }: Props) => {
-  return <h1 className={cn('header', size)}>{title}</h1>;
-};
+export function Component({ title, size = 'md', onClose }: Props) {
+  // ...
+}
 
-// ✅ CORRECT - Boolean props
-<Button isPrimary disabled={false} />
-
-// ❌ WRONG - Spread props without knowing what's passed
-export const Component = (props: any) => <div {...props} />;
-
-// ❌ WRONG - Verbose boolean props
-<Button isPrimary={true} disabled={false} />
+// ❌ 間違い - any や不明確な型
+export function Component(props: any) {
+  // ...
+}
 ```
 
-## 🗃️ Data Fetching Rules
+## 📝 インポート規則
 
-### Use React Router Loaders (MANDATORY)
+### 順序（厳守）
+
 ```typescript
-// ✅ CORRECT - Preload data with route
-export const projectLoader = async ({ params }: LoaderFunctionArgs) => {
-  const [project, hobbits] = await Promise.all([
-    getProject(params.id),
-    getHobbits(params.id),
-  ]);
-  return { project, hobbits };
-};
+// 1. React・外部ライブラリ
+import { useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-// Component receives pre-loaded data
-export const ProjectPage = () => {
-  const { project, hobbits } = useLoaderData();
-  return <div>{project.name}</div>; // No loading state needed
-};
+// 2. 内部絶対パス（@/）
+import { useProjects } from '@/features/app/project';
+import { Modal } from '@/components';
 
-// ❌ WRONG - Fetch in component
-export const ProjectPage = () => {
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
-  useEffect(() => {
-    getProject(id).then(setProject).finally(() => setLoading(false));
-  }, [id]);
-  
-  if (loading) return <Loading />;
-  return <div>{project.name}</div>;
-};
+// 3. 相対パス
+import { LocalComponent } from './LocalComponent';
+
+// 4. 型のみ（type キーワード必須）
+import type { Project } from '@/types';
 ```
 
-### Custom Hooks for Shared Logic (MANDATORY)
+### バレルエクスポート経由（必須）
+
 ```typescript
-// ✅ CORRECT - Return array for simple hooks
-export const useToggle = (initial = false) => {
-  const [state, setState] = useState(initial);
-  const toggle = useCallback(() => setState(prev => !prev), []);
-  return [state, toggle] as const;
-};
+// ✅ 正しい - index.ts 経由
+import { HobbitFeature } from '@/features/app/hobbit';
+import { Modal, DeleteConfirmModal } from '@/components';
 
-// Usage with custom names
-const [isModalOpen, toggleModal] = useToggle();
-const [isMenuOpen, toggleMenu] = useToggle();
-
-// ✅ CORRECT - Return object for complex hooks
-export const useProjects = () => {
-  const projects = useQuery(api.projects.list);
-  const createProject = useMutation(api.projects.create);
-  
-  return { projects, createProject, isLoading: projects.isLoading };
-};
+// ❌ 間違い - 直接インポート
+import { HobbitFeature } from '@/features/app/hobbit/HobbitFeature';
+import { Modal } from '@/components/Modal';
 ```
 
-## 🎨 Styling Rules
+## 🗄️ 状態管理（Zustand）
 
-### Use Tailwind with cn() helper (MANDATORY)
+### ストア使用
+
 ```typescript
-// ✅ CORRECT - Conditional classes with cn()
-import { cn } from '@/lib/utils';
+// ✅ 正しい - Feature 専用フック経由
+import { useProjects } from '@/features/app/project';
+const { projects, createProject } = useProjects();
 
-<div className={cn(
-  'base-styles',
-  isActive && 'active-styles',
-  variant === 'primary' && 'primary-styles'
-)} />
-
-// ❌ WRONG - Template literals
-<div className={`base-styles ${isActive ? 'active' : ''}`} />
+// ❌ 間違い - ストア直接アクセス（Feature 外から）
+import { useAppStore } from '@/stores/appStore';
 ```
 
-## 🔒 Type Safety Rules
+## 🎯 共通コンポーネント使用
 
-### Strict TypeScript (MANDATORY)
+### モーダル
+
 ```typescript
-// ✅ CORRECT - Explicit types
+// 削除確認には DeleteConfirmModal を使用
+import { DeleteConfirmModal } from '@/components';
+
+<DeleteConfirmModal
+  title={item.title}
+  message="この操作は取り消せません"
+  onConfirm={handleDelete}
+  onCancel={closeModal}
+/>
+
+// カスタムモーダルには ModalOverlay + ModalContainer を使用
+import { ModalOverlay, ModalContainer } from '@/components';
+
+<ModalOverlay onClose={handleClose}>
+  <ModalContainer size="md">
+    {/* コンテンツ */}
+  </ModalContainer>
+</ModalOverlay>
+```
+
+## 🔒 型安全性
+
+### 型定義
+
+```typescript
+// ✅ 正しい - type を使用（interface より推奨）
 type User = {
   id: string;
   name: string;
-  email: string;
 };
 
-// ✅ CORRECT - Type assertions only when necessary
-const data = response as ApiResponse<User>;
+// ✅ 正しい - as const で定数を型安全に
+const LABELS = ['達成', '学んだ', 'リトライ'] as const;
+type Label = typeof LABELS[number];
 
-// ❌ WRONG - any types
-const user: any = getUserData();
-
-// ❌ WRONG - Excessive type assertions
-const name = (user as any).name as string;
+// ❌ 間違い - any
+const data: any = fetchData();
 ```
 
-### Event Handlers (MANDATORY)
+### イベントハンドラー
+
 ```typescript
-// ✅ CORRECT - Proper event typing
-const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-  event.preventDefault();
-  // handle click
-};
-
-const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-  event.preventDefault();
-  // handle form
-};
+// ✅ 正しい - 適切な型
+const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {};
+const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {};
+const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {};
 ```
 
-## 🧹 Code Organization
+## 📋 コミット前チェックリスト
 
-### File Naming (MANDATORY)
-- Components: PascalCase (ProjectCard.tsx)
-- Hooks: camelCase starting with 'use' (useProjects.ts)
-- Utilities: camelCase (formatDate.ts)
-- Types: PascalCase (User.ts)
-- Constants: UPPER_SNAKE_CASE (API_ENDPOINTS.ts)
+- [ ] `npm run build` が成功する
+- [ ] `any` 型を使用していない
+- [ ] `console.log` を残していない
+- [ ] 200行を超えるファイルがない
+- [ ] Feature は正しい構造になっている
+- [ ] インポートは index.ts 経由
+- [ ] マジックストリングを使用していない
+- [ ] JSX のセクションコメントは残している
 
-### Function Naming (MANDATORY)
+## 🎯 Novel 固有ルール
+
+### 4象限（Quadrant）
+
 ```typescript
-// ✅ CORRECT - Event handlers
-const handleClick = () => {};
-const handleSubmit = () => {};
-const handleUserDelete = () => {};
-
-// ✅ CORRECT - Props for event handlers
-type Props = {
-  onClick: () => void;
-  onSubmit: (data: FormData) => void;
-  onUserDelete: (id: string) => void;
-};
-
-// ❌ WRONG - Generic names
-const click = () => {};
-const submit = () => {};
+type QuadrantType = 'design' | 'action' | 'hold_delete' | 'leave_action';
 ```
 
-## 🚨 Error Handling
+### ラベル（Novel）
 
-### Use Error Boundaries (MANDATORY)
 ```typescript
-// ✅ CORRECT - Route-level error handling
-{
-  path: "/app",
-  element: <AppLayout />,
-  errorElement: <AppErrorPage />,
-  children: [...routes],
-}
-
-// ✅ CORRECT - Component error boundaries for critical sections
-<ErrorBoundary fallback={<ErrorFallback />}>
-  <CriticalComponent />
-</ErrorBoundary>
+type NovelLabelType = '学んだ' | '挑戦' | 'リトライ' | '分析' | '達成' | '感謝';
 ```
 
-## 📱 Performance Rules
+### 認証ガード
 
-### Avoid Premature Optimization (MANDATORY)
 ```typescript
-// ✅ CORRECT - Only memoize when you have proof of performance issues
-const ExpensiveComponent = memo(({ data }: Props) => {
-  return <div>{processExpensiveData(data)}</div>;
-});
-
-// ✅ CORRECT - Move static functions outside component
-const processData = (data: Data) => {
-  // expensive operation
-};
-
-const Component = ({ data }: Props) => {
-  const processed = processData(data);
-  return <div>{processed}</div>;
-};
-
-// ❌ WRONG - Premature useMemo/useCallback
-const Component = ({ data }: Props) => {
-  const onClick = useCallback(() => {
-    console.log('clicked');
-  }, []); // Unnecessary memoization
-  
-  return <button onClick={onClick}>Click</button>;
-};
+// router/guards/AuthGuard.tsx を使用
+// 認証が必要なルートは自動的に保護される
 ```
 
-## 🔧 Tools & Quality
+## 🚀 新機能追加フロー
 
-### ESLint Rules (MANDATORY)
-- react-hooks/exhaustive-deps: error
-- @typescript-eslint/no-unused-vars: error  
-- @typescript-eslint/no-explicit-any: error
+1. `features/app/[name]/` ディレクトリ作成
+2. `[Name]Feature.tsx` 作成
+3. `hooks/use[Name].ts` 作成
+4. `components/` に UI コンポーネント作成
+5. `index.ts` でエクスポート
+6. `router/routes/app.tsx` にルート追加
+7. 必要に応じて `useAppNavigation.ts` にナビゲーション追加
 
-### Pre-commit Hooks (MANDATORY)
-```json
-{
-  "scripts": {
-    "lint": "eslint . --report-unused-disable-directives",
-    "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\""
-  }
-}
-```
+---
 
-## 📋 Before Every Commit Checklist
-
-- [ ] No console.log statements in production code
-- [ ] All imports organized correctly
-- [ ] No unused variables/imports
-- [ ] TypeScript errors resolved
-- [ ] Components under 200 lines (split if larger)
-- [ ] Proper error boundaries in place
-- [ ] No magic strings/numbers (use constants)
-- [ ] Tests for critical business logic
-- [ ] Accessibility considerations (keyboard navigation, ARIA labels)
-
-## 🎯 Novel-Specific Rules
-
-### Authentication Flow (MANDATORY)
-```typescript
-// ✅ CORRECT - ProtectedRoute pattern
-const ProtectedRoute = () => {
-  const { user, loading } = useAuth();
-  
-  if (loading) return <LoadingScreen />;
-  if (!user) return <Navigate to="/auth" replace />;
-  
-  return <Outlet />;
-};
-```
-
-### Convex Integration (MANDATORY)
-```typescript
-// ✅ CORRECT - Use Convex hooks
-const projects = useQuery(api.projects.list);
-const createProject = useMutation(api.projects.create);
-
-// ❌ WRONG - Direct API calls
-fetch('/api/projects').then(res => res.json());
-```
-
-This document should be referenced for every PR review and feature development to maintain consistency and quality.
+このルールに従わないコードはレビューで却下される。
