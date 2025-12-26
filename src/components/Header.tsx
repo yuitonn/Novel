@@ -86,14 +86,12 @@ export function Header({
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         {/* Section Info with Icon */}
         <div className="flex items-center gap-4">
-          {/* Icon */}
           <div
             className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${sectionInfo.color} flex items-center justify-center border shadow-lg ${sectionInfo.borderColor}`}
           >
             <Icon className={`h-7 w-7 ${sectionInfo.iconColor}`} />
           </div>
 
-          {/* Title and Description */}
           <div className="flex flex-col">
             <h1 className="tracking-wide text-gray-900">{sectionInfo.title}</h1>
             <p className="mt-0.5 text-sm tracking-wide text-gray-600">

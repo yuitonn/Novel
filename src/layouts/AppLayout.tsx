@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import { ProjectForm, useProjects } from "@/features/app/project";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Outlet, useLocation, useParams } from "react-router";
 
 /**
@@ -16,25 +16,25 @@ function useCurrentView():
   const location = useLocation();
   const path = location.pathname;
 
-  if (path.includes("/settings")) return "settings";
-  if (path.includes("/novels")) return "novel";
-  if (path.includes("/hobbits")) return "hobbit";
-  if (path.includes("/designs")) return "design";
-  return "project";
+  return useMemo(() => {
+    if (path.includes("/settings")) return "settings";
+    if (path.includes("/novels")) return "novel";
+    if (path.includes("/hobbits")) return "hobbit";
+    if (path.includes("/designs")) return "design";
+    return "project";
+  }, [path]);
 }
 
 /**
  * AppLayout - アプリケーション用共通レイアウト
  * Sidebar, Header, Outletを配置
- * 認証済みユーザー向けのページで使用
  */
 export function AppLayout() {
   const { projectId } = useParams();
   const currentView = useCurrentView();
   const [showProjectForm, setShowProjectForm] = useState(false);
 
-  // Zustandストアからデータを取得
-  const { projects, createProject, getProjectById } = useProjects();
+  const { createProject, getProjectById } = useProjects();
 
   const selectedProject = getProjectById(projectId || "");
 
@@ -45,7 +45,7 @@ export function AppLayout() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
-      <Sidebar projects={projects} selectedProjectId={projectId || null} />
+      <Sidebar />
 
       <div className="relative z-20 flex flex-1 flex-col overflow-auto">
         <Header

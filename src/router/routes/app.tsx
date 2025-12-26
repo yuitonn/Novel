@@ -1,7 +1,7 @@
 import { DesignFeature } from "@/features/app/design";
 import { HobbitFeature } from "@/features/app/hobbit";
 import { NovelFeature } from "@/features/app/novel";
-import { ProjectFeature, ProjectListFeature } from "@/features/app/project";
+import { ProjectFeature, ProjectRedirect } from "@/features/app/project";
 import { SettingsFeature } from "@/features/app/settings";
 import { AppLayout } from "@/layouts";
 import { Navigate } from "react-router";
@@ -20,7 +20,7 @@ export const appRoutes: AppRouteObject[] = [
       </AuthGuard>
     ),
     children: [
-      { path: "/projects", element: <ProjectListFeature /> },
+      { path: "/projects", element: <ProjectRedirect /> },
       { path: "/projects/:projectId", element: <ProjectFeature /> },
       { path: "/projects/:projectId/hobbits", element: <HobbitFeature /> },
       {

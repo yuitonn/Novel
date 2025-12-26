@@ -1,20 +1,169 @@
-import type { Project } from "@/types";
+import { useProjects } from "@/features/app/project";
 import { ChevronDown, Menu, User, X } from "lucide-react";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-// 画像パスを定数として定義（ローカル開発用）
 const logoImage = "/images/logo.png";
 
-interface SidebarProps {
-  projects: Project[];
-  selectedProjectId?: string | null;
+/**
+ * URLパスからcurrentViewを判定するフック
+ */
+function useCurrentView():
+  | "project"
+  | "hobbit"
+  | "design"
+  | "novel"
+  | "settings" {
+  const location = useLocation();
+  const path = location.pathname;
+
+  return useMemo(() => {
+    if (path.includes("/settings")) return "settings";
+    if (path.includes("/novels")) return "novel";
+    if (path.includes("/hobbits")) return "hobbit";
+    if (path.includes("/designs")) return "design";
+    return "project";
+  }, [path]);
+}
+
+/**
+ * Sidebar - サイドバーコンポーネント
+ * 内部でuseProjectsを使用してプロジェクト一覧を取得
+ */
+export function Sidebar() {
+  const navigate = useNavigate();
+  const { projectId: urlProjectId } = useParams();
+  const currentView = useCurrentView();
+  const { projects, getProjectById } = useProjects();
+
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const selectedProjectId = urlProjectId || null;
+  const selectedProject = getProjectById(selectedProjectId || "");
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const handleSelectProject = (projectId: string) => {
+    navigate(`/projects/${projectId}`);
+    setIsDropdownOpen(false);
+    setIsMobileOpen(false);
+  };
+
+  const handleNavigate = (
+    view: "project" | "hobbit" | "design" | "novel" | "settings"
+  ) => {
+    switch (view) {
+      case "project":
+        navigate(
+          selectedProjectId ? `/projects/${selectedProjectId}` : "/projects"
+        );
+        break;
+      case "hobbit":
+        if (selectedProjectId) {
+          navigate(`/projects/${selectedProjectId}/hobbits`);
+        } else {
+          navigate("/projects");
+        }
+        break;
+      case "design":
+        if (selectedProjectId) {
+          navigate(`/projects/${selectedProjectId}/designs`);
+        } else {
+          navigate("/projects");
+        }
+        break;
+      case "novel":
+        if (selectedProjectId) {
+          navigate(`/projects/${selectedProjectId}/novels`);
+        } else {
+          navigate("/projects");
+        }
+        break;
+      case "settings":
+        navigate("/settings");
+        break;
+    }
+    setIsMobileOpen(false);
+  };
+
+  const sidebarContentProps = {
+    projects,
+    selectedProjectId,
+    selectedProject,
+    isDropdownOpen,
+    setIsDropdownOpen,
+    currentView,
+    dropdownRef,
+    handleSelectProject,
+    handleNavigate,
+  };
+
+  return (
+    <>
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setIsMobileOpen(true)}
+        className="fixed bottom-6 right-6 z-40 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 p-4 text-white shadow-2xl transition-transform hover:scale-110 md:hidden"
+      >
+        <Menu className="h-6 w-6" />
+      </button>
+
+      {/* Desktop Sidebar */}
+      <aside className="relative z-10 m-8 hidden w-72 flex-col overflow-hidden rounded-3xl border border-white/60 bg-white/80 px-6 py-6 shadow-xl backdrop-blur-sm md:flex">
+        <SidebarContent {...sidebarContentProps} />
+      </aside>
+
+      {/* Mobile Drawer */}
+      {isMobileOpen && (
+        <>
+          <div
+            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
+            onClick={() => setIsMobileOpen(false)}
+          />
+          <div className="animate-slide-up fixed inset-x-0 bottom-0 z-50 md:hidden">
+            <div className="flex max-h-[85vh] flex-col rounded-t-3xl border-t border-gray-200/50 bg-white/95 shadow-2xl backdrop-blur-md">
+              <div className="flex justify-center pb-2 pt-3">
+                <div className="h-1.5 w-12 rounded-full bg-gray-300" />
+              </div>
+              <button
+                onClick={() => setIsMobileOpen(false)}
+                className="absolute right-4 top-4 p-2 text-gray-500 transition-colors hover:text-gray-700"
+              >
+                <X className="h-6 w-6" />
+              </button>
+              <div className="flex-1 overflow-y-auto px-6 py-4">
+                <SidebarContent {...sidebarContentProps} />
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </>
+  );
 }
 
 interface SidebarContentProps {
-  projects: Project[];
+  projects: ReturnType<typeof useProjects>["projects"];
   selectedProjectId: string | null;
-  selectedProject: Project | undefined;
+  selectedProject: ReturnType<typeof useProjects>["getProjectById"] extends (
+    id: string
+  ) => infer R
+    ? R
+    : never;
   isDropdownOpen: boolean;
   setIsDropdownOpen: (open: boolean) => void;
   currentView: "project" | "hobbit" | "design" | "novel" | "settings";
@@ -25,7 +174,31 @@ interface SidebarContentProps {
   ) => void;
 }
 
-const SidebarContent: React.FC<SidebarContentProps> = ({
+const menuItems = [
+  {
+    id: "project" as const,
+    label: "Projector",
+    color: "from-blue-100 to-blue-50",
+  },
+  {
+    id: "hobbit" as const,
+    label: "Hobbit",
+    color: "from-purple-100 to-purple-50",
+  },
+  {
+    id: "design" as const,
+    label: "Design",
+    color: "from-pink-100 to-pink-50",
+  },
+  {
+    id: "novel" as const,
+    label: "Novel",
+    color: "from-yellow-100 to-yellow-50",
+    italic: true,
+  },
+];
+
+function SidebarContent({
   projects,
   selectedProjectId,
   selectedProject,
@@ -35,34 +208,10 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
   dropdownRef,
   handleSelectProject,
   handleNavigate,
-}) => {
-  const menuItems = [
-    {
-      id: "project" as const,
-      label: "Projector",
-      color: "from-blue-100 to-blue-50",
-    },
-    {
-      id: "hobbit" as const,
-      label: "Hobbit",
-      color: "from-purple-100 to-purple-50",
-    },
-    {
-      id: "design" as const,
-      label: "Design",
-      color: "from-pink-100 to-pink-50",
-    },
-    {
-      id: "novel" as const,
-      label: "Novel",
-      color: "from-yellow-100 to-yellow-50",
-      italic: true,
-    },
-  ];
-
+}: SidebarContentProps) {
   return (
     <>
-      {/* Logo / Brand */}
+      {/* Logo */}
       <div className="mb-6 flex-shrink-0">
         <div className="flex items-center gap-3">
           <img
@@ -161,180 +310,6 @@ const SidebarContent: React.FC<SidebarContentProps> = ({
           </div>
         </button>
       </div>
-    </>
-  );
-};
-
-/**
- * URLパスからcurrentViewを判定するフック
- * Requirements: 7.3
- */
-function useCurrentView():
-  | "project"
-  | "hobbit"
-  | "design"
-  | "novel"
-  | "settings" {
-  const location = useLocation();
-  const path = location.pathname;
-
-  return useMemo(() => {
-    if (path.includes("/settings")) return "settings";
-    if (path.includes("/novels")) return "novel";
-    if (path.includes("/hobbits")) return "hobbit";
-    if (path.includes("/designs")) return "design";
-    return "project";
-  }, [path]);
-}
-
-/**
- * Sidebar - サイドバーコンポーネント
- * URLベースのナビゲーションを使用
- * Requirements: 7.1, 7.2, 7.3
- */
-export function Sidebar({
-  projects,
-  selectedProjectId: propSelectedProjectId,
-}: SidebarProps) {
-  const navigate = useNavigate();
-  const { projectId: urlProjectId } = useParams();
-  const currentView = useCurrentView();
-
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // URLパラメータまたはpropsからprojectIdを取得
-  const selectedProjectId = urlProjectId || propSelectedProjectId || null;
-  const selectedProject = projects.find((p) => p.id === selectedProjectId);
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsDropdownOpen(false);
-      }
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  /**
-   * プロジェクト選択時のハンドラ
-   * URLを更新してナビゲート
-   */
-  const handleSelectProject = (projectId: string) => {
-    navigate(`/projects/${projectId}`);
-    setIsDropdownOpen(false);
-    setIsMobileOpen(false);
-  };
-
-  /**
-   * ビュー切り替え時のハンドラ
-   * URLベースでナビゲート
-   * Requirements: 7.1, 7.2
-   */
-  const handleNavigate = (
-    view: "project" | "hobbit" | "design" | "novel" | "settings"
-  ) => {
-    switch (view) {
-      case "project":
-        navigate(
-          selectedProjectId ? `/projects/${selectedProjectId}` : "/projects"
-        );
-        break;
-      case "hobbit":
-        if (selectedProjectId) {
-          navigate(`/projects/${selectedProjectId}/hobbits`);
-        } else {
-          navigate("/projects");
-        }
-        break;
-      case "design":
-        if (selectedProjectId) {
-          navigate(`/projects/${selectedProjectId}/designs`);
-        } else {
-          navigate("/projects");
-        }
-        break;
-      case "novel":
-        if (selectedProjectId) {
-          navigate(`/projects/${selectedProjectId}/novels`);
-        } else {
-          navigate("/projects");
-        }
-        break;
-      case "settings":
-        navigate("/settings");
-        break;
-    }
-    setIsMobileOpen(false);
-  };
-
-  const sidebarContentProps = {
-    projects,
-    selectedProjectId,
-    selectedProject,
-    isDropdownOpen,
-    setIsDropdownOpen,
-    currentView,
-    dropdownRef,
-    handleSelectProject,
-    handleNavigate,
-  };
-
-  return (
-    <>
-      {/* Mobile Menu Button */}
-      <button
-        onClick={() => setIsMobileOpen(true)}
-        className="fixed bottom-6 right-6 z-40 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 p-4 text-white shadow-2xl transition-transform hover:scale-110 md:hidden"
-      >
-        <Menu className="h-6 w-6" />
-      </button>
-
-      {/* Desktop Sidebar */}
-      <aside className="relative z-10 m-8 hidden w-72 flex-col overflow-hidden rounded-3xl border border-white/60 bg-white/80 px-6 py-6 shadow-xl backdrop-blur-sm md:flex">
-        <SidebarContent {...sidebarContentProps} />
-      </aside>
-
-      {/* Mobile Drawer */}
-      {isMobileOpen && (
-        <>
-          {/* Backdrop */}
-          <div
-            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
-            onClick={() => setIsMobileOpen(false)}
-          />
-
-          {/* Drawer */}
-          <div className="animate-slide-up fixed inset-x-0 bottom-0 z-50 md:hidden">
-            <div className="flex max-h-[85vh] flex-col rounded-t-3xl border-t border-gray-200/50 bg-white/95 shadow-2xl backdrop-blur-md">
-              {/* Handle bar */}
-              <div className="flex justify-center pb-2 pt-3">
-                <div className="h-1.5 w-12 rounded-full bg-gray-300" />
-              </div>
-
-              {/* Close button */}
-              <button
-                onClick={() => setIsMobileOpen(false)}
-                className="absolute right-4 top-4 p-2 text-gray-500 transition-colors hover:text-gray-700"
-              >
-                <X className="h-6 w-6" />
-              </button>
-
-              {/* Content */}
-              <div className="flex-1 overflow-y-auto px-6 py-4">
-                <SidebarContent {...sidebarContentProps} />
-              </div>
-            </div>
-          </div>
-        </>
-      )}
     </>
   );
 }
