@@ -1,4 +1,5 @@
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { getActionAreaConfig } from "@/features/app/action/domain";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, HobbitCheckItem, Novel } from "@/types";
 import { CheckCircle2, Circle, Plus, Sparkles, Trash2 } from "lucide-react";
@@ -21,43 +22,7 @@ export function HobbitCheckView({
   const [isActionSelectModalOpen, setIsActionSelectModalOpen] = useState(false);
   const [newItemTitle, setNewItemTitle] = useState("");
 
-  const getQuadrantConfig = () => {
-    switch (hobbit.quadrant) {
-      case "leave_action":
-        return {
-          gradient: "from-yellow-50 to-yellow-100/50",
-          border: "border-yellow-200/50",
-          text: "text-yellow-900",
-          subtext: "text-yellow-700",
-          badge: "text-yellow-700 border-yellow-200",
-          button: "from-yellow-500 to-yellow-400",
-          label: "Leave or Action",
-          title: "Leave or Action（リリース/削除）",
-          description: "リリース作業を進めるか、削除するか選択しましょう",
-          completeButton:
-            hobbit.status === "released" ? "完全完了" : "リリース完了",
-          showNovel: hobbit.status === "released",
-        };
-      case "hold_delete":
-        return {
-          gradient: "from-purple-50 to-purple-100/50",
-          border: "border-purple-200/50",
-          text: "text-purple-900",
-          subtext: "text-purple-700",
-          badge: "text-purple-700 border-purple-200",
-          button: "from-purple-500 to-purple-400",
-          label: "Hold or delete",
-          title: "Hold or delete（削除）",
-          description: "タスクを整理しましょう",
-          completeButton: "完了する",
-          showNovel: false,
-        };
-      default:
-        return null;
-    }
-  };
-
-  const config = getQuadrantConfig();
+  const config = getActionAreaConfig(hobbit.area, hobbit.status);
   if (!config) return null;
 
   const checkItems = hobbit.checkItems || [];
@@ -99,7 +64,7 @@ export function HobbitCheckView({
     }
 
     // Leave or Actionの場合は選択モーダル表示
-    if (hobbit.quadrant === "leave_action") {
+    if (hobbit.area === "leave_action") {
       if (hobbit.status === "active") {
         // 第1段階: リリースか削除か選択
         setIsActionSelectModalOpen(true);

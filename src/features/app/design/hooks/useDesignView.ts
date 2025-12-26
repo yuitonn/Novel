@@ -55,7 +55,7 @@ export function useDesignView({
   };
 
   const handleConfirmMoveToAction = () => {
-    onUpdateHobbit({ quadrant: "action" });
+    onUpdateHobbit({ area: "action" });
     setIsMoveToActionModalOpen(false);
   };
 

@@ -68,7 +68,7 @@ export type Database = {
           project_id: string;
           title: string;
           description: string | null;
-          quadrant: "design" | "action" | "hold_delete" | "leave_action";
+          area: "design" | "action" | "hold_delete" | "leave_action";
           has_design: boolean;
           is_left: boolean;
           left_to_note: string | null;
@@ -83,7 +83,7 @@ export type Database = {
           project_id: string;
           title: string;
           description?: string | null;
-          quadrant: "design" | "action" | "hold_delete" | "leave_action";
+          area: "design" | "action" | "hold_delete" | "leave_action";
           has_design?: boolean;
           is_left?: boolean;
           left_to_note?: string | null;
@@ -96,7 +96,7 @@ export type Database = {
         Update: {
           title?: string;
           description?: string | null;
-          quadrant?: "design" | "action" | "hold_delete" | "leave_action";
+          area?: "design" | "action" | "hold_delete" | "leave_action";
           has_design?: boolean;
           is_left?: boolean;
           left_to_note?: string | null;

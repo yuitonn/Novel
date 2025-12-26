@@ -1,7 +1,7 @@
-import type { QuadrantConfig } from "../domain";
+import type { ActionAreaConfig } from "../domain";
 
 interface ActionProgressProps {
-  config: QuadrantConfig;
+  config: ActionAreaConfig;
   completedCount: number;
   totalCount: number;
   progressPercent: number;

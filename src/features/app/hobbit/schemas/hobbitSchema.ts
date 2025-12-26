@@ -9,12 +9,12 @@ export const hobbitSchema = z
   .object({
     title: z.string().min(1, "タイトルを入力してください"),
     description: z.string().optional(),
-    quadrant: z.enum(["design", "action", "hold_delete", "leave_action"]),
+    area: z.enum(["design", "action", "hold_delete", "leave_action"]),
     designs: z.array(designItemSchema).optional(),
   })
   .refine(
     (data) => {
-      if (data.quadrant === "action") {
+      if (data.area === "action") {
         return (
           data.designs &&
           data.designs.length > 0 &&

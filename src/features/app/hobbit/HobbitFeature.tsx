@@ -41,8 +41,8 @@ export function HobbitFeature() {
       return <Navigate to={`/projects/${projectId}/hobbits`} replace />;
     }
 
-    // quadrantに応じて適切なビューを表示
-    if (selectedHobbit.quadrant === "design") {
+    // areaに応じて適切なビューを表示
+    if (selectedHobbit.area === "design") {
       return (
         <DesignView
           hobbitId={hobbitId}
@@ -56,8 +56,8 @@ export function HobbitFeature() {
     }
 
     if (
-      selectedHobbit.quadrant === "hold_delete" ||
-      selectedHobbit.quadrant === "leave_action"
+      selectedHobbit.area === "hold_delete" ||
+      selectedHobbit.area === "leave_action"
     ) {
       return (
         <HobbitCheckView

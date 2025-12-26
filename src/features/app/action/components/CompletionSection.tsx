@@ -1,8 +1,8 @@
 import { Sparkles } from "lucide-react";
-import type { QuadrantConfig } from "../domain";
+import type { ActionAreaConfig } from "../domain";
 
 interface CompletionSectionProps {
-  config: QuadrantConfig;
+  config: ActionAreaConfig;
   isReleased: boolean;
   onComplete: () => void;
 }

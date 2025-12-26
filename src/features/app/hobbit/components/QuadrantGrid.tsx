@@ -1,19 +1,10 @@
-import type { Hobbit } from "@/types";
+import { HOBBIT_AREAS } from "@/domain";
+import type { Hobbit, HobbitAreaType } from "@/types";
 import { Plus } from "lucide-react";
 import { HobbitCard } from "./HobbitCard";
 
 interface QuadrantGridProps {
-  quadrant: {
-    id: string;
-    label: string;
-    description: string;
-    color: string;
-    hoverColor: string;
-    textColor: string;
-    borderColor: string;
-    badge: string | null;
-    badgeColor: string;
-  };
+  areaId: HobbitAreaType;
   hobbits: Hobbit[];
   onSelectHobbit: (hobbitId: string) => void;
   onAddHobbit: () => void;
@@ -22,28 +13,34 @@ interface QuadrantGridProps {
 }
 
 export function QuadrantGrid({
-  quadrant,
+  areaId,
   hobbits,
   onSelectHobbit,
   onAddHobbit,
   onUpdateHobbit,
   onDeleteHobbit,
 }: QuadrantGridProps) {
+  const area = HOBBIT_AREAS[areaId];
+
   return (
     <div
-      className={`${quadrant.color} border-2 ${quadrant.borderColor} min-h-[400px] rounded-lg p-6`}
+      className="min-h-[400px] rounded-lg border-2 p-6"
+      style={{
+        backgroundColor: area.colors.bg,
+        borderColor: area.colors.border,
+      }}
     >
       <div className="mb-4">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className={`${quadrant.textColor}`}>{quadrant.label}</h3>
+          <h3 style={{ color: area.colors.text }}>{area.label}</h3>
           <button
             onClick={onAddHobbit}
-            className={`rounded p-1 ${quadrant.hoverColor} transition-colors`}
+            className="rounded p-1 transition-colors hover:bg-white/50"
           >
-            <Plus className={`h-5 w-5 ${quadrant.textColor}`} />
+            <Plus className="h-5 w-5" style={{ color: area.colors.text }} />
           </button>
         </div>
-        <p className="text-sm text-gray-600">{quadrant.description}</p>
+        <p className="text-sm text-gray-600">{area.description}</p>
       </div>
 
       <div className="space-y-3">
@@ -51,7 +48,7 @@ export function QuadrantGrid({
           <HobbitCard
             key={hobbit.id}
             hobbit={hobbit}
-            quadrant={quadrant}
+            quadrant={area}
             onSelect={() => onSelectHobbit(hobbit.id)}
             onUpdate={(updates) => onUpdateHobbit(hobbit.id, updates)}
             onDelete={() => onDeleteHobbit(hobbit.id)}

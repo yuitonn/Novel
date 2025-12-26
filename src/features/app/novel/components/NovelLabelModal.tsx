@@ -1,5 +1,5 @@
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
-import { NOVEL_LABELS } from "@/domain";
+import { getLabelList } from "@/domain";
 import type { Novel, NovelLabelType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X } from "lucide-react";
@@ -75,17 +75,26 @@ export function NovelLabelModal({
               ラベルを選択
             </label>
             <div className="grid grid-cols-2 gap-2">
-              {NOVEL_LABELS.map((label) => (
+              {getLabelList().map((label) => (
                 <button
                   key={label.id}
                   type="button"
                   onClick={() =>
                     setValue("label", label.id as NovelLabelFormData["label"])
                   }
-                  className={`rounded-xl px-3 py-2.5 tracking-wide transition-all duration-200 ${
+                  style={
                     selectedLabel === label.id
-                      ? `${label.color} ${label.textColor} scale-105 shadow-lg ring-2 ring-offset-2`
-                      : "bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100"
+                      ? {
+                          backgroundColor: label.colors.bg,
+                          color: label.colors.text,
+                          borderColor: label.colors.border,
+                        }
+                      : undefined
+                  }
+                  className={`rounded-xl border px-3 py-2.5 tracking-wide transition-all duration-200 ${
+                    selectedLabel === label.id
+                      ? "scale-105 border-2 shadow-lg"
+                      : "border-gray-200 bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100"
                   }`}
                 >
                   {label.label}

@@ -35,7 +35,7 @@ CREATE TABLE public.hobbits (
   project_id UUID NOT NULL REFERENCES public.projects(id) ON DELETE CASCADE,
   title TEXT NOT NULL,
   description TEXT,
-  quadrant TEXT NOT NULL CHECK (quadrant IN ('design', 'action', 'hold_delete', 'leave_action')),
+  area TEXT NOT NULL CHECK (area IN ('design', 'action', 'hold_delete', 'leave_action')),
   has_design BOOLEAN DEFAULT FALSE,
   is_left BOOLEAN DEFAULT FALSE,
   left_to_note TEXT,

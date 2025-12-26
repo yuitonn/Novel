@@ -11,7 +11,7 @@ export type DbHobbit = {
   project_id: string;
   title: string;
   description: string | null;
-  quadrant: "design" | "action" | "hold_delete" | "leave_action";
+  area: "design" | "action" | "hold_delete" | "leave_action";
   has_design: boolean;
   is_left: boolean;
   left_to_note: string | null;
@@ -27,7 +27,7 @@ export const mapDbToHobbit = (row: DbHobbit): Hobbit => ({
   projectId: row.project_id,
   title: row.title,
   description: row.description ?? undefined,
-  quadrant: row.quadrant,
+  area: row.area,
   hasDesign: row.has_design,
   isLeft: row.is_left,
   leftToNote: row.left_to_note ?? undefined,
@@ -43,7 +43,7 @@ export const mapHobbitToDbInsert = (hobbit: Hobbit) => ({
   project_id: hobbit.projectId,
   title: hobbit.title,
   description: hobbit.description ?? null,
-  quadrant: hobbit.quadrant,
+  area: hobbit.area,
   has_design: hobbit.hasDesign,
   is_left: hobbit.isLeft,
   left_to_note: hobbit.leftToNote ?? null,
@@ -57,7 +57,7 @@ export const mapHobbitToDbUpdate = (updates: Partial<Hobbit>) => {
   if (updates.title !== undefined) dbUpdates.title = updates.title;
   if (updates.description !== undefined)
     dbUpdates.description = updates.description ?? null;
-  if (updates.quadrant !== undefined) dbUpdates.quadrant = updates.quadrant;
+  if (updates.area !== undefined) dbUpdates.area = updates.area;
   if (updates.hasDesign !== undefined) dbUpdates.has_design = updates.hasDesign;
   if (updates.isLeft !== undefined) dbUpdates.is_left = updates.isLeft;
   if (updates.leftToNote !== undefined)

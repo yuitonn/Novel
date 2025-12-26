@@ -1,6 +1,10 @@
-import type { QuadrantType } from "@/types";
+import type { HobbitAreaType } from "@/types";
 
-export interface QuadrantConfig {
+/**
+ * Action feature固有のHobbitArea設定
+ * UI表示用のTailwindクラスを含む
+ */
+export interface ActionAreaConfig {
   gradient: string;
   border: string;
   text: string;
@@ -14,9 +18,12 @@ export interface QuadrantConfig {
   showNovel: boolean;
 }
 
-export const QUADRANT_CONFIGS: Record<
-  Exclude<QuadrantType, "design">,
-  Omit<QuadrantConfig, "completeButton" | "showNovel">
+/**
+ * Action画面用のArea設定（design以外）
+ */
+const ACTION_AREA_STYLES: Record<
+  Exclude<HobbitAreaType, "design">,
+  Omit<ActionAreaConfig, "completeButton" | "showNovel">
 > = {
   action: {
     gradient: "from-blue-50 to-blue-100/50",
@@ -54,57 +61,55 @@ export const QUADRANT_CONFIGS: Record<
 };
 
 /**
- * Quadrantごとの動的設定を取得
+ * Areaごとの動的設定
  */
-const getQuadrantDynamicConfig = (
-  quadrant: Exclude<QuadrantType, "design">,
-  status: string
-): { completeButton: string; showNovel: boolean } => {
-  const configs: Record<
-    Exclude<QuadrantType, "design">,
-    {
-      completeButton: string | ((s: string) => string);
-      showNovel: boolean | ((s: string) => boolean);
-    }
-  > = {
-    action: {
-      completeButton: "完了する",
-      showNovel: true,
-    },
-    leave_action: {
-      completeButton: (s) => (s === "released" ? "完全完了" : "リリース完了"),
-      showNovel: (s) => s === "released",
-    },
-    hold_delete: {
-      completeButton: "完了する",
-      showNovel: false,
-    },
-  };
-
-  const config = configs[quadrant];
-  return {
-    completeButton:
-      typeof config.completeButton === "function"
-        ? config.completeButton(status)
-        : config.completeButton,
-    showNovel:
-      typeof config.showNovel === "function"
-        ? config.showNovel(status)
-        : config.showNovel,
-  };
+const DYNAMIC_CONFIGS: Record<
+  Exclude<HobbitAreaType, "design">,
+  {
+    completeButton: string | ((status: string) => string);
+    showNovel: boolean | ((status: string) => boolean);
+  }
+> = {
+  action: {
+    completeButton: "完了する",
+    showNovel: true,
+  },
+  leave_action: {
+    completeButton: (s) => (s === "released" ? "完全完了" : "リリース完了"),
+    showNovel: (s) => s === "released",
+  },
+  hold_delete: {
+    completeButton: "完了する",
+    showNovel: false,
+  },
 };
 
-export function getQuadrantConfig(
-  quadrant: QuadrantType,
+/**
+ * Action画面用のArea設定を取得
+ */
+export function getActionAreaConfig(
+  area: HobbitAreaType,
   status: string
-): QuadrantConfig | null {
-  if (quadrant === "design") return null;
+): ActionAreaConfig | null {
+  if (area === "design") return null;
 
-  const baseConfig = QUADRANT_CONFIGS[quadrant];
-  const dynamicConfig = getQuadrantDynamicConfig(quadrant, status);
+  const baseConfig = ACTION_AREA_STYLES[area];
+  const dynamicConfig = DYNAMIC_CONFIGS[area];
 
   return {
     ...baseConfig,
-    ...dynamicConfig,
+    completeButton:
+      typeof dynamicConfig.completeButton === "function"
+        ? dynamicConfig.completeButton(status)
+        : dynamicConfig.completeButton,
+    showNovel:
+      typeof dynamicConfig.showNovel === "function"
+        ? dynamicConfig.showNovel(status)
+        : dynamicConfig.showNovel,
   };
 }
+
+/** @deprecated Use ActionAreaConfig instead */
+export type ActionQuadrantConfig = ActionAreaConfig;
+/** @deprecated Use getActionAreaConfig instead */
+export const getActionQuadrantConfig = getActionAreaConfig;

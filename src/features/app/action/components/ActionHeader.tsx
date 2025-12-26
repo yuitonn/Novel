@@ -1,9 +1,9 @@
 import type { Hobbit } from "@/types";
-import type { QuadrantConfig } from "../domain";
+import type { ActionAreaConfig } from "../domain";
 
 interface ActionHeaderProps {
   hobbit: Hobbit;
-  config: QuadrantConfig;
+  config: ActionAreaConfig;
 }
 
 export function ActionHeader({ hobbit, config }: ActionHeaderProps) {

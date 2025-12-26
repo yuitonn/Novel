@@ -1,4 +1,9 @@
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import {
+  getHobbitAreaColors,
+  getHobbitAreaLabel,
+  getLabelColors,
+} from "@/domain";
 import type { Design, Hobbit, Novel } from "@/types";
 import {
   BookOpen,
@@ -9,13 +14,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
-import {
-  formatDate,
-  getLabelColor,
-  getQuadrantColor,
-  getQuadrantLabel,
-  truncateText,
-} from "../domain";
+import { formatDate, truncateText } from "../domain";
 
 interface NovelListViewProps {
   projectId: string;
@@ -119,14 +118,14 @@ function HobbitNovelCard({
   onSelectNovel,
   onDeleteHobbit,
 }: HobbitNovelCardProps) {
-  const quadrantColor = getQuadrantColor(hobbit.quadrant);
+  const areaColors = getHobbitAreaColors(hobbit.area);
 
   return (
     <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-lg backdrop-blur-sm transition-all duration-300 hover:shadow-xl">
       {/* Hobbit Header */}
       <div
         className="border-b border-gray-200/50 p-6"
-        style={{ backgroundColor: `${quadrantColor.bg}40` }}
+        style={{ backgroundColor: `${areaColors.bg}40` }}
       >
         <div className="mb-3 flex items-start justify-between">
           <div className="flex-1">
@@ -135,12 +134,12 @@ function HobbitNovelCard({
               <span
                 className="rounded-full px-3 py-1 text-sm tracking-wide"
                 style={{
-                  backgroundColor: quadrantColor.bg,
-                  color: quadrantColor.text,
-                  border: `1px solid ${quadrantColor.border}`,
+                  backgroundColor: areaColors.bg,
+                  color: areaColors.text,
+                  border: `1px solid ${areaColors.border}`,
                 }}
               >
-                {getQuadrantLabel(hobbit.quadrant)}
+                {getHobbitAreaLabel(hobbit.area)}
               </span>
             </div>
             {hobbit.description && (
@@ -200,7 +199,7 @@ interface NovelItemProps {
 }
 
 function NovelItem({ novel, onSelect }: NovelItemProps) {
-  const labelColor = getLabelColor(novel.label);
+  const labelColor = getLabelColors(novel.label);
   const truncatedNote = novel.note ? truncateText(novel.note, 100) : null;
 
   return (

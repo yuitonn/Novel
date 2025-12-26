@@ -1,6 +1,6 @@
 import type { Design, Hobbit, Novel } from "@/types";
 import { useState } from "react";
-import { getQuadrantConfig } from "../domain";
+import { getActionAreaConfig } from "../domain";
 
 interface UseActionProps {
   hobbit: Hobbit;
@@ -20,7 +20,7 @@ export function useAction({
   const [isNovelModalOpen, setIsNovelModalOpen] = useState(false);
   const [selectedDesignId, setSelectedDesignId] = useState<string | null>(null);
 
-  const config = getQuadrantConfig(hobbit.quadrant, hobbit.status);
+  const config = getActionAreaConfig(hobbit.area, hobbit.status);
 
   const completedCount = designs.reduce(
     (sum, d) => sum + d.items.filter((item) => item.completed).length,
@@ -51,7 +51,7 @@ export function useAction({
       return;
     }
 
-    if (hobbit.quadrant === "leave_action") {
+    if (hobbit.area === "leave_action") {
       if (hobbit.status === "active") {
         onUpdateHobbit({ status: "released" });
         alert("リリース完了しました！次は完全完了を目指しましょう。");

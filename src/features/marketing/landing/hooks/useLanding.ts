@@ -73,12 +73,9 @@ export const principles = [
 ];
 
 export function useLanding() {
-  const { goToAuth, goToTerms, goToPrivacy } = useAppNavigation();
+  const { goToLogin, goToSignup, goToTerms, goToPrivacy } = useAppNavigation();
   const [selectedPrinciple, setSelectedPrinciple] = useState<number | null>(0);
   const [selectedFeature, setSelectedFeature] = useState<number | null>(null);
-
-  const handleLogin = () => goToAuth("login");
-  const handleSignup = () => goToAuth("signup");
 
   return {
     principles,
@@ -86,8 +83,8 @@ export function useLanding() {
     setSelectedPrinciple,
     selectedFeature,
     setSelectedFeature,
-    handleLogin,
-    handleSignup,
+    handleLogin: goToLogin,
+    handleSignup: goToSignup,
     goToTerms,
     goToPrivacy,
   };

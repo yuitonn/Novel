@@ -1,11 +1,8 @@
-import type { Hobbit, Novel, QuadrantType } from "@/types";
+import { getHobbitAreaFromPosition, HOBBIT_AREAS } from "@/domain";
+import type { Hobbit, HobbitAreaType, Novel } from "@/types";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import React, { useRef, useState } from "react";
-import {
-  getDefaultPosition,
-  getQuadrantFromPosition,
-  QUADRANTS,
-} from "../domain";
+import { getDefaultPosition } from "../domain";
 import { HobbitDot } from "./HobbitDot";
 import { HobbitForm } from "./HobbitForm";
 
@@ -33,8 +30,7 @@ export function HobbitCanvasView({
 }: HobbitCanvasViewProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
   const [showForm, setShowForm] = useState(false);
-  const [selectedQuadrant, setSelectedQuadrant] =
-    useState<QuadrantType>("design");
+  const [selectedArea, setSelectedArea] = useState<HobbitAreaType>("design");
   const [clickPosition, setClickPosition] = useState<{
     x: number;
     y: number;
@@ -57,7 +53,7 @@ export function HobbitCanvasView({
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
 
-    setSelectedQuadrant(getQuadrantFromPosition(x, y));
+    setSelectedArea(getHobbitAreaFromPosition(x, y));
     setClickPosition({ x, y });
     setShowForm(true);
   };
@@ -70,7 +66,7 @@ export function HobbitCanvasView({
   const handleCreateHobbit = (data: {
     title: string;
     description?: string;
-    quadrant: QuadrantType;
+    area: HobbitAreaType;
     designs?: Array<{ title: string; items: string[] }>;
   }) => {
     const newHobbit: Hobbit = {
@@ -78,9 +74,9 @@ export function HobbitCanvasView({
       projectId,
       title: data.title,
       description: data.description,
-      quadrant: data.quadrant,
+      area: data.area,
       position: clickPosition || undefined,
-      hasDesign: data.quadrant === "action",
+      hasDesign: data.area === "action",
       isLeft: false,
       status: "active",
       createdAt: Date.now(),
@@ -94,10 +90,8 @@ export function HobbitCanvasView({
   const getPositionForHobbit = (hobbit: Hobbit, index: number) => {
     if (hobbit.position) return hobbit.position;
 
-    const totalInQuadrant = hobbits.filter(
-      (h) => h.quadrant === hobbit.quadrant
-    ).length;
-    return getDefaultPosition(hobbit.quadrant, index, totalInQuadrant);
+    const totalInArea = hobbits.filter((h) => h.area === hobbit.area).length;
+    return getDefaultPosition(hobbit.area, index, totalInArea);
   };
 
   const activeHobbits = hobbits.filter(
@@ -120,10 +114,10 @@ export function HobbitCanvasView({
               className="relative grid h-[500px] w-full cursor-crosshair grid-cols-2 grid-rows-2 md:h-[700px]"
               style={{ overflow: "visible" }}
             >
-              <QuadrantCell quadrant="design" position="border-b border-r" />
-              <QuadrantCell quadrant="action" position="border-b" />
-              <QuadrantCell quadrant="hold_delete" position="border-r" />
-              <QuadrantCell quadrant="leave_action" position="" />
+              <QuadrantCell area="design" position="border-b border-r" />
+              <QuadrantCell area="action" position="border-b" />
+              <QuadrantCell area="hold_delete" position="border-r" />
+              <QuadrantCell area="leave_action" position="" />
 
               {activeHobbits.map((hobbit, index) => {
                 const pos = getPositionForHobbit(hobbit, index);
@@ -134,8 +128,8 @@ export function HobbitCanvasView({
                     position={{ x: pos.x, y: pos.y }}
                     onSelect={() => {
                       if (
-                        hobbit.quadrant !== "hold_delete" &&
-                        hobbit.quadrant !== "leave_action"
+                        hobbit.area !== "hold_delete" &&
+                        hobbit.area !== "leave_action"
                       ) {
                         onSelectHobbit(hobbit.id);
                       }
@@ -154,7 +148,7 @@ export function HobbitCanvasView({
 
       {showForm && (
         <HobbitForm
-          initialQuadrant={selectedQuadrant}
+          initialArea={selectedArea}
           onSubmit={handleCreateHobbit}
           onCancel={() => setShowForm(false)}
         />
@@ -201,21 +195,21 @@ function AxisLabels() {
 }
 
 function QuadrantCell({
-  quadrant,
+  area,
   position,
 }: {
-  quadrant: QuadrantType;
+  area: HobbitAreaType;
   position: string;
 }) {
-  const config = QUADRANTS[quadrant];
+  const config = HOBBIT_AREAS[area];
   const rotation =
-    quadrant === "design" || quadrant === "leave_action"
+    area === "design" || area === "leave_action"
       ? "rotate(-1deg)"
       : "rotate(1deg)";
   const displayLabel =
-    quadrant === "hold_delete"
+    area === "hold_delete"
       ? "Hold"
-      : quadrant === "leave_action"
+      : area === "leave_action"
         ? "Leave"
         : config.label;
 
@@ -223,7 +217,7 @@ function QuadrantCell({
     <div
       className={`quadrant-bg relative p-3 md:p-10 ${position}`}
       style={{
-        backgroundColor: config.bgColor,
+        backgroundColor: config.colors.bg,
         borderColor: "#e5e7eb",
         borderStyle: "dashed",
       }}
@@ -231,8 +225,8 @@ function QuadrantCell({
       <div
         className="inline-block select-none rounded-full bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
         style={{
-          borderColor: config.borderColor,
-          color: config.textColor,
+          borderColor: config.colors.border,
+          color: config.colors.text,
           transform: rotation,
         }}
       >

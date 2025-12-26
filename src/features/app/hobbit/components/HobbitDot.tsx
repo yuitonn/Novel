@@ -1,5 +1,6 @@
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { getActionAreaConfig } from "@/features/app/action/domain";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, Novel } from "@/types";
 import { Eye, Sparkles, Trash2 } from "lucide-react";
@@ -40,7 +41,6 @@ export function HobbitDot({
   const tooltipRef = useRef<HTMLDivElement>(null);
   const hideTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // ツールチップの位置を更新
   const updateTooltipPosition = () => {
     if (!dotRef.current) return;
     const rect = dotRef.current.getBoundingClientRect();
@@ -50,7 +50,6 @@ export function HobbitDot({
     });
   };
 
-  // ツールチップを表示
   const handleShowTooltip = () => {
     if (hideTimeoutRef.current) {
       clearTimeout(hideTimeoutRef.current);
@@ -60,14 +59,12 @@ export function HobbitDot({
     setShowTooltip(true);
   };
 
-  // ツールチップを隠す（遅延付き）
   const handleHideTooltip = () => {
     hideTimeoutRef.current = setTimeout(() => {
       setShowTooltip(false);
     }, 200);
   };
 
-  // クリーンアップ
   useEffect(() => {
     return () => {
       if (hideTimeoutRef.current) {
@@ -87,19 +84,18 @@ export function HobbitDot({
       const x = ((e.clientX - rect.left) / rect.width) * 100;
       const y = ((e.clientY - rect.top) / rect.height) * 100;
 
-      // quadrantを位置から判定
-      let newQuadrant = hobbit.quadrant;
-      if (x < 50 && y < 50) newQuadrant = "design";
-      else if (x >= 50 && y < 50) newQuadrant = "action";
-      else if (x < 50 && y >= 50) newQuadrant = "hold_delete";
-      else if (x >= 50 && y >= 50) newQuadrant = "leave_action";
+      let newArea = hobbit.area;
+      if (x < 50 && y < 50) newArea = "design";
+      else if (x >= 50 && y < 50) newArea = "action";
+      else if (x < 50 && y >= 50) newArea = "hold_delete";
+      else if (x >= 50 && y >= 50) newArea = "leave_action";
 
       onUpdate({
         position: {
           x: Math.max(0, Math.min(100, x)),
           y: Math.max(0, Math.min(100, y)),
         },
-        quadrant: newQuadrant,
+        area: newArea,
       });
     };
 
@@ -117,7 +113,7 @@ export function HobbitDot({
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseup", handleMouseUp);
     };
-  }, [isDragging, hobbit.quadrant, onUpdate, onDragEnd]);
+  }, [isDragging, hobbit.area, onUpdate, onDragEnd]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -135,21 +131,18 @@ export function HobbitDot({
     setIsDeleteConfirmModalOpen(true);
   };
 
-  const isChecklistQuadrant =
-    hobbit.quadrant === "hold_delete" || hobbit.quadrant === "leave_action";
+  const isChecklistArea =
+    hobbit.area === "hold_delete" || hobbit.area === "leave_action";
 
   const handleComplete = (e: React.MouseEvent) => {
     e.stopPropagation();
-
-    // Leave or Actionの場合はモーダル表示
-    if (hobbit.quadrant === "leave_action") {
+    if (hobbit.area === "leave_action") {
       setIsLeaveActionModalOpen(true);
     }
   };
 
   const handleHoldDeleteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    // Hold or delete → モーダル表示
     setIsHoldDeleteModalOpen(true);
   };
 
@@ -159,27 +152,7 @@ export function HobbitDot({
     setIsNovelModalOpen(false);
   };
 
-  const getQuadrantConfig = () => {
-    switch (hobbit.quadrant) {
-      case "leave_action":
-        return {
-          button: "from-yellow-500 to-yellow-400",
-          completeButton:
-            hobbit.status === "released" ? "完全完了" : "リリース完了",
-          showNovel: hobbit.status === "released",
-        };
-      case "hold_delete":
-        return {
-          button: "from-purple-500 to-purple-400",
-          completeButton: "完了する",
-          showNovel: false,
-        };
-      default:
-        return null;
-    }
-  };
-
-  const config = getQuadrantConfig();
+  const config = getActionAreaConfig(hobbit.area, hobbit.status);
 
   return (
     <>
@@ -196,17 +169,16 @@ export function HobbitDot({
           backgroundColor:
             hobbit.status === "released"
               ? "#9E9E9E"
-              : hobbit.quadrant === "design"
+              : hobbit.area === "design"
                 ? "#C2185B"
-                : hobbit.quadrant === "action"
+                : hobbit.area === "action"
                   ? "#1976D2"
-                  : hobbit.quadrant === "hold_delete"
+                  : hobbit.area === "hold_delete"
                     ? "#7B1FA2"
                     : "#F57C00",
         }}
       />
 
-      {/* Tooltip - Portal で body 直下に表示 */}
       {showTooltip &&
         !isDragging &&
         tooltipPosition &&
@@ -221,8 +193,8 @@ export function HobbitDot({
               left: `${tooltipPosition.left}px`,
               top: `${tooltipPosition.top - 8}px`,
               transform: "translate(-50%, -100%)",
-              minWidth: isChecklistQuadrant ? "240px" : "200px",
-              maxWidth: isChecklistQuadrant ? "280px" : "240px",
+              minWidth: isChecklistArea ? "240px" : "200px",
+              maxWidth: isChecklistArea ? "280px" : "240px",
               maxHeight: "400px",
               overflowY: "auto",
             }}
@@ -245,8 +217,7 @@ export function HobbitDot({
                 </p>
               )}
 
-              {/* Leave or Actionの完了ボタン */}
-              {hobbit.quadrant === "leave_action" && (
+              {hobbit.area === "leave_action" && (
                 <div className="mt-3 space-y-2 border-t pt-3">
                   <button
                     onClick={handleComplete}
@@ -268,8 +239,7 @@ export function HobbitDot({
                 </div>
               )}
 
-              {/* Hold or Deleteの削除ボタン */}
-              {hobbit.quadrant === "hold_delete" && (
+              {hobbit.area === "hold_delete" && (
                 <div className="mt-3 border-t pt-3">
                   <button
                     onClick={handleHoldDeleteClick}
@@ -281,8 +251,7 @@ export function HobbitDot({
                 </div>
               )}
 
-              {/* アクションボタン（Design/Actionのみ） */}
-              {!isChecklistQuadrant && (
+              {!isChecklistArea && (
                 <div className="mt-3 flex gap-2 border-t border-gray-200 pt-3">
                   <button
                     onClick={handleViewClick}
@@ -305,21 +274,18 @@ export function HobbitDot({
           document.body
         ) as unknown as React.ReactNode)}
 
-      {/* Novelモーダル */}
       {isNovelModalOpen && (
         <NovelLabelModal
           designId={hobbit.id}
           hobbitId={hobbit.id}
           onCreateNovel={handleNovelComplete}
           onClose={() => {
-            // Novel記録せずに完了
             onUpdate({ status: "completed" });
             setIsNovelModalOpen(false);
           }}
         />
       )}
 
-      {/* 削除確認モーダル */}
       {isDeleteConfirmModalOpen && (
         <DeleteConfirmModal
           title={hobbit.title}
@@ -328,7 +294,6 @@ export function HobbitDot({
         />
       )}
 
-      {/* Hold or Delete削除確認モーダル */}
       {isHoldDeleteModalOpen && (
         <DeleteConfirmModal
           title={hobbit.title}
@@ -340,46 +305,45 @@ export function HobbitDot({
         />
       )}
 
-      {/* Leave or Action モーダル */}
       {isLeaveActionModalOpen && (
         <ModalOverlay
           onClose={() => setIsLeaveActionModalOpen(false)}
           zIndex={100000}
         >
-          <ModalContainer size="sm" className="space-y-4 p-6">
-            <h3 className="text-xl text-gray-900">
-              {hobbit.status === "released"
-                ? "完全完了しますか？"
-                : "リリース完了しますか？"}
-            </h3>
-            <p className="text-sm text-gray-600">
-              {hobbit.status === "released"
-                ? "このタスクを完全完了にして、Novelを獲得します。"
-                : "このタスクをリリース完了状態にします。その後、完全完了を目指すことができます。"}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => {
-                  if (hobbit.status === "released") {
-                    // 完全完了 → Novel表示
-                    setIsLeaveActionModalOpen(false);
-                    setIsNovelModalOpen(true);
-                  } else {
-                    // リリース完了
-                    onUpdate({ status: "released" });
-                    setIsLeaveActionModalOpen(false);
-                  }
-                }}
-                className="flex-1 rounded-lg bg-gradient-to-r from-yellow-500 to-yellow-400 py-2.5 text-white shadow-md transition-all duration-300 hover:shadow-lg"
-              >
-                {hobbit.status === "released" ? "完全完了" : "リリース完了"}
-              </button>
-              <button
-                onClick={() => setIsLeaveActionModalOpen(false)}
-                className="flex-1 rounded-lg bg-gray-100 py-2.5 text-gray-700 transition-all duration-300 hover:bg-gray-200"
-              >
-                キャンセル
-              </button>
+          <ModalContainer size="sm" className="p-6">
+            <div className="space-y-4">
+              <h3 className="text-xl text-gray-900">
+                {hobbit.status === "released"
+                  ? "完全完了しますか？"
+                  : "リリース完了しますか？"}
+              </h3>
+              <p className="text-sm text-gray-600">
+                {hobbit.status === "released"
+                  ? "このタスクを完全完了にして、Novelを獲得します。"
+                  : "このタスクをリリース完了状態にします。その後、完全完了を目指すことができます。"}
+              </p>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => {
+                    if (hobbit.status === "released") {
+                      setIsLeaveActionModalOpen(false);
+                      setIsNovelModalOpen(true);
+                    } else {
+                      onUpdate({ status: "released" });
+                      setIsLeaveActionModalOpen(false);
+                    }
+                  }}
+                  className="flex-1 rounded-lg bg-gradient-to-r from-yellow-500 to-yellow-400 py-2.5 text-white shadow-md transition-all duration-300 hover:shadow-lg"
+                >
+                  {hobbit.status === "released" ? "完全完了" : "リリース完了"}
+                </button>
+                <button
+                  onClick={() => setIsLeaveActionModalOpen(false)}
+                  className="flex-1 rounded-lg bg-gray-100 py-2.5 text-gray-700 transition-all duration-300 hover:bg-gray-200"
+                >
+                  キャンセル
+                </button>
+              </div>
             </div>
           </ModalContainer>
         </ModalOverlay>

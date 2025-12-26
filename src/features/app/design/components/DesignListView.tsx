@@ -13,7 +13,7 @@ export function DesignListView({
   onSelectHobbit,
 }: DesignListViewProps) {
   const designHobbits = hobbits.filter(
-    (h) => h.projectId === projectId && h.quadrant === "design"
+    (h) => h.projectId === projectId && h.area === "design"
   );
 
   return (

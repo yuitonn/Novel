@@ -1,35 +1,24 @@
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
-import { QUADRANTS } from "@/domain";
-import type { QuadrantType } from "@/types";
+import { HOBBIT_AREAS } from "@/domain";
+import type { HobbitAreaType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2, X } from "lucide-react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { hobbitSchema, type HobbitFormData } from "../schemas/hobbitSchema";
 
-// フォーム用のスタイルマッピング
-const QUADRANT_STYLES: Record<
-  QuadrantType,
-  { bgColor: string; borderColor: string }
-> = {
-  design: { bgColor: "#FCE4EC", borderColor: "#F8BBD0" },
-  action: { bgColor: "#E3F2FD", borderColor: "#90CAF9" },
-  hold_delete: { bgColor: "#F3E5F5", borderColor: "#CE93D8" },
-  leave_action: { bgColor: "#FFF9C4", borderColor: "#FFF59D" },
-};
-
 interface HobbitFormProps {
-  initialQuadrant: QuadrantType;
+  initialArea: HobbitAreaType;
   onSubmit: (data: {
     title: string;
     description?: string;
-    quadrant: QuadrantType;
+    area: HobbitAreaType;
     designs?: Array<{ title: string; items: string[] }>;
   }) => void;
   onCancel: () => void;
 }
 
 export function HobbitForm({
-  initialQuadrant,
+  initialArea,
   onSubmit,
   onCancel,
 }: HobbitFormProps) {
@@ -45,8 +34,8 @@ export function HobbitForm({
     defaultValues: {
       title: "",
       description: "",
-      quadrant: initialQuadrant,
-      designs: initialQuadrant === "action" ? [{ title: "", items: [""] }] : [],
+      area: initialArea,
+      designs: initialArea === "action" ? [{ title: "", items: [""] }] : [],
     },
   });
 
@@ -55,19 +44,19 @@ export function HobbitForm({
     name: "designs",
   });
 
-  const quadrant = watch("quadrant");
+  const area = watch("area");
   const designs = watch("designs");
 
   // actionに変更した時にdesignsが空なら初期値を追加
-  const handleQuadrantChange = (newQuadrant: QuadrantType) => {
-    setValue("quadrant", newQuadrant);
-    if (newQuadrant === "action" && (!designs || designs.length === 0)) {
+  const handleAreaChange = (newArea: HobbitAreaType) => {
+    setValue("area", newArea);
+    if (newArea === "action" && (!designs || designs.length === 0)) {
       setValue("designs", [{ title: "", items: [""] }]);
     }
   };
 
   const handleFormSubmit = (data: HobbitFormData) => {
-    if (data.quadrant === "action" && data.designs) {
+    if (data.area === "action" && data.designs) {
       const validDesigns = data.designs
         .filter((d) => d.title.trim() && d.items.some((i) => i.trim()))
         .map((d) => ({
@@ -77,14 +66,14 @@ export function HobbitForm({
       onSubmit({
         title: data.title.trim(),
         description: data.description?.trim() || undefined,
-        quadrant: data.quadrant,
+        area: data.area,
         designs: validDesigns,
       });
     } else {
       onSubmit({
         title: data.title.trim(),
         description: data.description?.trim() || undefined,
-        quadrant: data.quadrant,
+        area: data.area,
       });
     }
   };
@@ -144,35 +133,34 @@ export function HobbitForm({
               象限
             </label>
             <div className="grid grid-cols-2 gap-4">
-              {Object.values(QUADRANTS).map((q) => {
-                const styles = QUADRANT_STYLES[q.id];
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    onClick={() => handleQuadrantChange(q.id)}
-                    className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${
-                      quadrant === q.id
-                        ? "scale-105 shadow-lg ring-2 ring-offset-2"
-                        : "shadow-sm hover:scale-[1.02]"
-                    }`}
-                    style={{
-                      backgroundColor:
-                        quadrant === q.id ? styles.bgColor : "white",
-                      borderColor: styles.borderColor,
-                    }}
-                  >
-                    <span className="text-base tracking-wide">{q.label}</span>
-                  </button>
-                );
-              })}
+              {Object.values(HOBBIT_AREAS).map((q) => (
+                <button
+                  key={q.id}
+                  type="button"
+                  onClick={() => handleAreaChange(q.id)}
+                  className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${
+                    area === q.id
+                      ? "scale-105 shadow-lg ring-2 ring-offset-2"
+                      : "shadow-sm hover:scale-[1.02]"
+                  }`}
+                  style={{
+                    backgroundColor: area === q.id ? q.colors.bg : "white",
+                    borderColor: q.colors.border,
+                  }}
+                >
+                  <span className="text-base tracking-wide">{q.label}</span>
+                </button>
+              ))}
             </div>
           </div>
 
-          {quadrant === "action" && (
+          {area === "action" && (
             <div
               className="mb-8 rounded-2xl border-2 p-6 shadow-sm"
-              style={{ backgroundColor: "#FCE4EC", borderColor: "#F8BBD0" }}
+              style={{
+                backgroundColor: HOBBIT_AREAS.design.colors.bg,
+                borderColor: HOBBIT_AREAS.design.colors.border,
+              }}
             >
               <div className="mb-5 flex items-center justify-between">
                 <label className="text-sm tracking-wide text-gray-700">

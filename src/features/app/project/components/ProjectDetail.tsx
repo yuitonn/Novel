@@ -62,12 +62,8 @@ export function ProjectDetail({
     (h) => h.status === "active" || h.status === "released"
   );
   const completedHobbits = hobbits.filter((h) => h.status === "completed");
-  const designQuadrantHobbits = activeHobbits.filter(
-    (h) => h.quadrant === "design"
-  );
-  const actionQuadrantHobbits = activeHobbits.filter(
-    (h) => h.quadrant === "action"
-  );
+  const designAreaHobbits = activeHobbits.filter((h) => h.area === "design");
+  const actionAreaHobbits = activeHobbits.filter((h) => h.area === "action");
 
   const formatDate = (timestamp: number) => {
     const date = new Date(timestamp);
@@ -160,8 +156,8 @@ export function ProjectDetail({
                 {activeHobbits.length}
               </div>
               <div className="mt-2 space-y-1 text-xs text-blue-600 md:mt-3">
-                <div>Design: {designQuadrantHobbits.length}個</div>
-                <div>Action: {actionQuadrantHobbits.length}個</div>
+                <div>Design: {designAreaHobbits.length}個</div>
+                <div>Action: {actionAreaHobbits.length}個</div>
               </div>
             </div>
 

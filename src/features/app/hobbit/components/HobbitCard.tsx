@@ -1,5 +1,5 @@
-import { QUADRANTS } from "@/domain";
-import type { Hobbit, QuadrantType } from "@/types";
+import { HOBBIT_AREAS } from "@/domain";
+import type { Hobbit, HobbitAreaType } from "@/types";
 import {
   CheckCircle2,
   Circle,
@@ -44,8 +44,9 @@ export function HobbitCard({
     ((quadrant.id === "design" && !hobbit.hasDesign) ||
       (quadrant.id === "leave_action" && !hobbit.isLeft));
 
-  const handleMoveQuadrant = (newQuadrant: QuadrantType) => {
-    onUpdate({ quadrant: newQuadrant });
+  const handleMoveArea = (newArea: HobbitAreaType) => {
+    console.log("Moving hobbit to area:", newArea, "from:", hobbit.area);
+    onUpdate({ area: newArea });
     setShowQuadrantMenu(false);
     setShowMenu(false);
   };
@@ -74,13 +75,14 @@ export function HobbitCard({
             </button>
             {showQuadrantMenu && (
               <div className="border-t">
-                {Object.values(QUADRANTS).map(
+                {Object.values(HOBBIT_AREAS).map(
                   (q) =>
-                    q.id !== hobbit.quadrant && (
+                    q.id !== hobbit.area && (
                       <button
                         key={q.id}
-                        onClick={() => handleMoveQuadrant(q.id)}
-                        className={`w-full px-8 py-2 text-left text-sm ${q.textColor} hover:bg-gray-50`}
+                        onClick={() => handleMoveArea(q.id)}
+                        className={`w-full px-8 py-2 text-left text-sm hover:bg-gray-50`}
+                        style={{ color: q.colors.text }}
                       >
                         {q.label}
                       </button>
@@ -117,7 +119,7 @@ export function HobbitCard({
         )}
 
         <div className="flex items-start gap-2 pr-6">
-          {hobbit.quadrant === "design" && (
+          {hobbit.area === "design" && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -133,7 +135,7 @@ export function HobbitCard({
             </button>
           )}
 
-          {hobbit.quadrant === "leave_action" && (
+          {hobbit.area === "leave_action" && (
             <button
               onClick={(e) => {
                 e.stopPropagation();

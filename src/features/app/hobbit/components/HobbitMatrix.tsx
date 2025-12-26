@@ -1,5 +1,5 @@
-import { QUADRANT_LAYOUT } from "@/domain";
-import type { Hobbit, QuadrantType } from "@/types";
+import { HOBBIT_AREA_LAYOUT } from "@/domain";
+import type { Hobbit, HobbitAreaType } from "@/types";
 import { useState } from "react";
 import { HobbitForm } from "./HobbitForm";
 import { QuadrantGrid } from "./QuadrantGrid";
@@ -22,20 +22,19 @@ export function HobbitMatrix({
   onDeleteHobbit,
 }: HobbitMatrixProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [selectedQuadrant, setSelectedQuadrant] =
-    useState<QuadrantType>("design");
+  const [selectedArea, setSelectedArea] = useState<HobbitAreaType>("design");
 
   const handleCreate = (data: {
     title: string;
     description?: string;
-    quadrant: QuadrantType;
+    area: HobbitAreaType;
   }) => {
     const newHobbit: Hobbit = {
       id: crypto.randomUUID(),
       projectId,
       title: data.title,
       description: data.description,
-      quadrant: data.quadrant,
+      area: data.area,
       hasDesign: false,
       isLeft: false,
       status: "active",
@@ -46,8 +45,8 @@ export function HobbitMatrix({
     setIsFormOpen(false);
   };
 
-  const handleOpenForm = (quadrant: QuadrantType) => {
-    setSelectedQuadrant(quadrant);
+  const handleOpenForm = (area: HobbitAreaType) => {
+    setSelectedArea(area);
     setIsFormOpen(true);
   };
 
@@ -70,18 +69,16 @@ export function HobbitMatrix({
 
         {/* Grid */}
         <div className="grid grid-cols-2 gap-4">
-          {QUADRANT_LAYOUT.map(({ quadrant }) => {
-            const quadrantHobbits = hobbits.filter(
-              (h) => h.quadrant === quadrant.id
-            );
+          {HOBBIT_AREA_LAYOUT.map(({ id }) => {
+            const areaHobbits = hobbits.filter((h) => h.area === id);
 
             return (
               <QuadrantGrid
-                key={quadrant.id}
-                quadrant={quadrant}
-                hobbits={quadrantHobbits}
+                key={id}
+                areaId={id}
+                hobbits={areaHobbits}
                 onSelectHobbit={onSelectHobbit}
-                onAddHobbit={() => handleOpenForm(quadrant.id)}
+                onAddHobbit={() => handleOpenForm(id)}
                 onUpdateHobbit={onUpdateHobbit}
                 onDeleteHobbit={onDeleteHobbit}
               />
@@ -92,7 +89,7 @@ export function HobbitMatrix({
 
       {isFormOpen && (
         <HobbitForm
-          initialQuadrant={selectedQuadrant}
+          initialArea={selectedArea}
           onSubmit={handleCreate}
           onCancel={() => setIsFormOpen(false)}
         />
