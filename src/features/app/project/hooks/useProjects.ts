@@ -11,10 +11,10 @@ import useSWR from "swr";
  * Requirements: 4.1, 4.2
  */
 export const useProjects = () => {
-  const { user } = useSupabaseAuth();
+  const { user, session } = useSupabaseAuth();
 
   const { data, error, isLoading, mutate } = useSWR(
-    user ? swrKeys.projects(user.id) : null,
+    user && session ? swrKeys.projects(user.id) : null,
     () => projectApi.fetchByUserId(user!.id),
     { revalidateOnFocus: false }
   );

@@ -310,19 +310,25 @@ export function HobbitDot({
           onClose={() => setIsLeaveActionModalOpen(false)}
           zIndex={100000}
         >
-          <ModalContainer size="sm" className="p-6">
-            <div className="space-y-4">
-              <h3 className="text-xl text-gray-900">
+          <ModalContainer size="sm">
+            <div className="p-6">
+              <h3 className="mb-3 text-xl text-gray-900">
                 {hobbit.status === "released"
                   ? "完全完了しますか？"
                   : "リリース完了しますか？"}
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="mb-5 text-sm leading-relaxed text-gray-600">
                 {hobbit.status === "released"
                   ? "このタスクを完全完了にして、Novelを獲得します。"
                   : "このタスクをリリース完了状態にします。その後、完全完了を目指すことができます。"}
               </p>
               <div className="flex gap-3">
+                <button
+                  onClick={() => setIsLeaveActionModalOpen(false)}
+                  className="flex-1 rounded-xl bg-gray-100 py-2.5 text-gray-700 transition-all duration-200 hover:bg-gray-200"
+                >
+                  キャンセル
+                </button>
                 <button
                   onClick={() => {
                     if (hobbit.status === "released") {
@@ -333,15 +339,9 @@ export function HobbitDot({
                       setIsLeaveActionModalOpen(false);
                     }
                   }}
-                  className="flex-1 rounded-lg bg-gradient-to-r from-yellow-500 to-yellow-400 py-2.5 text-white shadow-md transition-all duration-300 hover:shadow-lg"
+                  className="flex-1 rounded-xl bg-gradient-to-r from-yellow-500 to-yellow-400 py-2.5 text-white shadow-md transition-all duration-200 hover:shadow-lg"
                 >
                   {hobbit.status === "released" ? "完全完了" : "リリース完了"}
-                </button>
-                <button
-                  onClick={() => setIsLeaveActionModalOpen(false)}
-                  className="flex-1 rounded-lg bg-gray-100 py-2.5 text-gray-700 transition-all duration-300 hover:bg-gray-200"
-                >
-                  キャンセル
                 </button>
               </div>
             </div>

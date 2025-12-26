@@ -1,5 +1,6 @@
 import { useHobbits } from "@/features/app/hobbit";
 import { useNovels } from "@/features/app/novel";
+import { useSupabaseAuth } from "@/lib/auth-context";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { ProjectDetail } from "./components/ProjectDetail";
 import { useProjects } from "./hooks/useProjects";
@@ -10,12 +11,13 @@ import { useProjects } from "./hooks/useProjects";
 export function ProjectFeature() {
   const { projectId } = useParams();
   const navigate = useNavigate();
+  const { loading: authLoading } = useSupabaseAuth();
   const { projects, isLoading, updateProject, deleteProject } = useProjects();
   const { hobbits } = useHobbits(projectId);
   const { novels } = useNovels(projectId);
 
-  // ローディング中
-  if (isLoading) {
+  // 認証ローディング中またはデータローディング中
+  if (authLoading || isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-purple-500 border-t-transparent" />

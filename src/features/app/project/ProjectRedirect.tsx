@@ -1,4 +1,7 @@
+import { useSupabaseAuth } from "@/lib/auth-context";
+import { supabase } from "@/lib/supabase";
 import { Projector } from "lucide-react";
+import { useEffect } from "react";
 import { Navigate } from "react-router";
 import { useProjects } from "./hooks/useProjects";
 
@@ -6,7 +9,41 @@ import { useProjects } from "./hooks/useProjects";
  * ProjectRedirect - /projects へのアクセスを最初のプロジェクトにリダイレクト
  */
 export function ProjectRedirect() {
-  const { projects } = useProjects();
+  const { loading: authLoading, user } = useSupabaseAuth();
+  const { projects, isLoading } = useProjects();
+
+  // デバッグ: 直接Supabaseをテスト
+  useEffect(() => {
+    console.log("[DEBUG] useEffect running, user:", user?.id);
+    if (user) {
+      console.log("[DEBUG] Testing direct Supabase call...");
+      supabase
+        .from("projects")
+        .select("*")
+        .eq("user_id", user.id)
+        .then(({ data, error }) => {
+          console.log("[DEBUG] Direct Supabase result:", { data, error });
+        });
+    }
+  }, [user]);
+
+  console.log(
+    "[ProjectRedirect] authLoading:",
+    authLoading,
+    "isLoading:",
+    isLoading,
+    "user:",
+    user?.id
+  );
+
+  // 認証ローディング中またはデータローディング中
+  if (authLoading || isLoading) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-purple-500 border-t-transparent" />
+      </div>
+    );
+  }
 
   // プロジェクトがあれば最初のプロジェクトへリダイレクト
   if (projects.length > 0) {

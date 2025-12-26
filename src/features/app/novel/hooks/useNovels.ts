@@ -11,7 +11,7 @@ import { useHobbits } from "../../hobbit/hooks/useHobbits";
  * Requirements: 4.7, 4.8
  */
 export const useNovels = (projectId?: string) => {
-  const { user } = useSupabaseAuth();
+  const { user, session } = useSupabaseAuth();
   const { hobbits } = useHobbits(projectId);
   const { mutate: globalMutate } = useSWRConfig();
 
@@ -19,7 +19,7 @@ export const useNovels = (projectId?: string) => {
   const hobbitIds = useMemo(() => hobbits.map((h) => h.id), [hobbits]);
 
   const { data, error, isLoading, mutate } = useSWR(
-    user && projectId && hobbitIds.length > 0
+    user && session && projectId && hobbitIds.length > 0
       ? swrKeys.novels(hobbitIds)
       : null,
     () => novelApi.fetchByHobbitIds(hobbitIds),

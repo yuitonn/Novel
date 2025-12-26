@@ -56,77 +56,65 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let isMounted = true;
+    let hasInitialized = false;
 
-    // タイムアウト: 5秒後にloadingをfalseに（フォールバック）
-    const timeout = setTimeout(() => {
-      if (isMounted && loading) {
-        setLoading(false);
-      }
-    }, 5000);
-
-    // Get initial session
-    supabase.auth
-      .getSession()
-      .then(async ({ data: { session } }) => {
-        if (!isMounted) return;
-        clearTimeout(timeout);
-        setSession(session);
-        setUser(session?.user ?? null);
-        setLoading(false);
-
-        if (session?.user) {
-          fetchProfile(session.user.id).then(setProfile);
-        }
-      })
-      .catch((err) => {
-        if (!isMounted) return;
-        console.error("[Auth] getSession error:", err);
-        clearTimeout(timeout);
-        setLoading(false);
-      });
-
-    // Listen for auth changes
+    // Listen for auth changes - this will also fire immediately with current session
+    // IMPORTANT: onAuthStateChange内でSupabase操作を行うとデッドロックが発生する (auth-js#762)
+    // そのため、プロフィール取得はsetTimeoutで遅延実行する
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!isMounted) return;
+
+      // 初回イベントでloadingをfalseに
+      if (!hasInitialized) {
+        hasInitialized = true;
+        setLoading(false);
+      }
+
       setSession(session);
       setUser(session?.user ?? null);
 
-      // プロフィールも更新（非同期）
+      // プロフィールも更新（setTimeoutで遅延実行してデッドロック回避）
       if (session?.user) {
-        // プロフィールを取得、なければ作成
-        const existingProfile = await fetchProfile(session.user.id);
-        if (existingProfile) {
-          setProfile(existingProfile);
-        } else {
-          // 初回ログイン時（メール確認後）にプロフィールを作成
-          const metadata = session.user.user_metadata;
-          const { error: insertError } = await supabase.from("users").insert({
-            id: session.user.id,
-            email: session.user.email || "",
-            name: metadata?.name || metadata?.full_name || "ユーザー",
-          });
-          if (!insertError) {
-            const newProfile = await fetchProfile(session.user.id);
-            setProfile(newProfile);
-          }
-        }
+        const userId = session.user.id;
+        const metadata = session.user.user_metadata;
+        const email = session.user.email || "";
 
-        // パスワードリセットの場合はリダイレクトしない（useAuthで処理）
-        // 通常のログイン/メール確認の場合のみリダイレクト
-        if (
-          event === "SIGNED_IN" &&
-          !window.location.hash.includes("type=recovery")
-        ) {
-          if (window.location.pathname === "/auth") {
-            // 認証ページからのログインの場合のみリダイレクト
-            // ハッシュにaccess_tokenがある場合はSupabaseに処理を任せる
+        // setTimeout(fn, 0)でコールバック外に処理を移動
+        setTimeout(async () => {
+          if (!isMounted) return;
+
+          // プロフィールを取得、なければ作成
+          const existingProfile = await fetchProfile(userId);
+          if (!isMounted) return;
+
+          if (existingProfile) {
+            setProfile(existingProfile);
+          } else {
+            // 初回ログイン時（メール確認後）にプロフィールを作成
+            const { error: insertError } = await supabase.from("users").insert({
+              id: userId,
+              email: email,
+              name: metadata?.name || metadata?.full_name || "ユーザー",
+            });
+            if (!insertError && isMounted) {
+              const newProfile = await fetchProfile(userId);
+              setProfile(newProfile);
+            }
           }
-        }
+        }, 0);
       } else {
         setProfile(null);
       }
     });
+
+    // フォールバック: 5秒後にまだloadingならfalseに
+    const timeout = setTimeout(() => {
+      if (isMounted && !hasInitialized) {
+        setLoading(false);
+      }
+    }, 5000);
 
     return () => {
       isMounted = false;
@@ -136,7 +124,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signUp = async (email: string, password: string, name: string) => {
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: { name } },

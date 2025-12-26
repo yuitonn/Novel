@@ -10,11 +10,11 @@ import useSWR, { useSWRConfig } from "swr";
  * Requirements: 4.3, 4.4
  */
 export const useHobbits = (projectId?: string) => {
-  const { user } = useSupabaseAuth();
+  const { user, session } = useSupabaseAuth();
   const { mutate: globalMutate } = useSWRConfig();
 
   const { data, error, isLoading, mutate } = useSWR(
-    user && projectId ? swrKeys.hobbits(projectId) : null,
+    user && session && projectId ? swrKeys.hobbits(projectId) : null,
     () => hobbitApi.fetchByProjectId(projectId!),
     { revalidateOnFocus: false }
   );

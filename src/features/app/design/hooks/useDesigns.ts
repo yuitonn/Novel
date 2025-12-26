@@ -10,10 +10,10 @@ import useSWR from "swr";
  * Requirements: 4.5, 4.6
  */
 export const useDesigns = (hobbitId?: string) => {
-  const { user } = useSupabaseAuth();
+  const { user, session } = useSupabaseAuth();
 
   const { data, error, isLoading, mutate } = useSWR(
-    user && hobbitId ? swrKeys.designs(hobbitId) : null,
+    user && session && hobbitId ? swrKeys.designs(hobbitId) : null,
     () => designApi.fetchByHobbitId(hobbitId!),
     { revalidateOnFocus: false }
   );
