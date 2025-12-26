@@ -24,9 +24,9 @@ function useCurrentView():
 }
 
 /**
- * AppLayout - 共通レイアウトコンポーネント
+ * AppLayout - アプリケーション用共通レイアウト
  * Sidebar, Header, Outletを配置
- * Requirements: 1.1, 1.2, 9.1
+ * 認証済みユーザー向けのページで使用
  */
 export function AppLayout() {
   const { projectId } = useParams();
