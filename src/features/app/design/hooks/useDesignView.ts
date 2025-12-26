@@ -27,7 +27,7 @@ export function useDesignView({
     items: string[];
   }) => {
     const newDesign: Design = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       hobbitId,
       title: data.title,
       description: data.description,

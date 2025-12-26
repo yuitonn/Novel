@@ -1,4 +1,5 @@
 import { useProjects } from "@/features/app/project";
+import { useSupabaseAuth } from "@/lib/auth-context";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
@@ -35,6 +36,7 @@ export function Sidebar() {
   const { projectId: urlProjectId } = useParams();
   const currentView = useCurrentView();
   const { projects, getProjectById } = useProjects();
+  const { profile, user } = useSupabaseAuth();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -42,6 +44,9 @@ export function Sidebar() {
 
   const selectedProjectId = urlProjectId || null;
   const selectedProject = getProjectById(selectedProjectId || "");
+
+  // ユーザー名を取得（profile > user_metadata > デフォルト）
+  const userName = profile?.name || user?.user_metadata?.name || "ゲスト";
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -110,6 +115,7 @@ export function Sidebar() {
     dropdownRef,
     handleSelectProject,
     handleNavigate,
+    userName,
   };
 
   return (
@@ -172,6 +178,7 @@ interface SidebarContentProps {
   handleNavigate: (
     view: "project" | "hobbit" | "design" | "novel" | "settings"
   ) => void;
+  userName: string;
 }
 
 const menuItems = [
@@ -194,7 +201,6 @@ const menuItems = [
     id: "novel" as const,
     label: "Novel",
     color: "from-yellow-100 to-yellow-50",
-    italic: true,
   },
 ];
 
@@ -208,6 +214,7 @@ function SidebarContent({
   dropdownRef,
   handleSelectProject,
   handleNavigate,
+  userName,
 }: SidebarContentProps) {
   return (
     <>
@@ -278,7 +285,7 @@ function SidebarContent({
                       isActive
                         ? `bg-gradient-to-r ${item.color} scale-[1.02] transform text-gray-900 shadow-md`
                         : "text-gray-600 hover:scale-[1.01] hover:bg-gray-50/50"
-                    } ${item.italic ? "italic" : ""} `}
+                    } `}
                   >
                     <span className="text-base tracking-wide">
                       {item.label}
@@ -302,7 +309,7 @@ function SidebarContent({
           </div>
           <div className="min-w-0 flex-1 text-left">
             <div className="truncate text-sm tracking-wide text-gray-800">
-              Guest User
+              {userName}
             </div>
             <div className="mt-0.5 text-xs tracking-wide text-gray-500">
               プロフィール

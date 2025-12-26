@@ -4,7 +4,6 @@ interface ProfileSectionProps {
   name: string;
   setName: (value: string) => void;
   email: string;
-  setEmail: (value: string) => void;
   isEditing: boolean;
   setIsEditing: (value: boolean) => void;
   handleSave: () => void;
@@ -15,7 +14,6 @@ export function ProfileSection({
   name,
   setName,
   email,
-  setEmail,
   isEditing,
   setIsEditing,
   handleSave,
@@ -31,7 +29,7 @@ export function ProfileSection({
         {!isEditing && (
           <button
             onClick={() => setIsEditing(true)}
-            className="bg-purple-600-2 rounded-xl text-sm text-white transition-colors hover:bg-purple-700 md:text-base"
+            className="rounded-xl bg-purple-600 px-4 py-2 text-sm text-white transition-colors hover:bg-purple-700 md:text-base"
           >
             編集
           </button>
@@ -59,9 +57,8 @@ export function ProfileSection({
           <input
             type="email"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={!isEditing}
-            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-transparent focus:ring-2 focus:ring-purple-500 disabled:bg-gray-50 disabled:text-gray-500 md:text-base"
+            disabled
+            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm disabled:bg-gray-50 disabled:text-gray-500 md:text-base"
           />
         </div>
 

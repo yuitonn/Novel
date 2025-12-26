@@ -23,7 +23,7 @@ interface NovelListViewProps {
   designs: Design[];
   novels: Novel[];
   onSelectNovel: (novelId: string) => void;
-  onDeleteNovel: (novelId: string) => void;
+  onDeleteHobbit: (hobbitId: string) => void;
 }
 
 export function NovelListView({
@@ -31,7 +31,7 @@ export function NovelListView({
   hobbits,
   novels,
   onSelectNovel,
-  onDeleteNovel,
+  onDeleteHobbit,
 }: NovelListViewProps) {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
 
@@ -57,7 +57,7 @@ export function NovelListView({
               hobbit={hobbit}
               novels={getHobbitNovels(hobbit.id)}
               onSelectNovel={onSelectNovel}
-              onDeleteNovel={(id) => setDeleteConfirmId(id)}
+              onDeleteHobbit={(id) => setDeleteConfirmId(id)}
             />
           ))}
         </div>
@@ -65,10 +65,10 @@ export function NovelListView({
 
       {deleteConfirmId && (
         <DeleteConfirmModal
-          title="この振り返り"
-          message="この操作は取り消せません。"
+          title="このHobbit"
+          message="関連する振り返りも一緒に削除されます。この操作は取り消せません。"
           onConfirm={() => {
-            onDeleteNovel(deleteConfirmId);
+            onDeleteHobbit(deleteConfirmId);
             setDeleteConfirmId(null);
           }}
           onCancel={() => setDeleteConfirmId(null)}
@@ -110,14 +110,14 @@ interface HobbitNovelCardProps {
   hobbit: Hobbit;
   novels: Novel[];
   onSelectNovel: (novelId: string) => void;
-  onDeleteNovel: (novelId: string) => void;
+  onDeleteHobbit: (hobbitId: string) => void;
 }
 
 function HobbitNovelCard({
   hobbit,
   novels,
   onSelectNovel,
-  onDeleteNovel,
+  onDeleteHobbit,
 }: HobbitNovelCardProps) {
   const quadrantColor = getQuadrantColor(hobbit.quadrant);
 
@@ -149,9 +149,19 @@ function HobbitNovelCard({
               </p>
             )}
           </div>
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <Calendar className="h-4 w-4" />
-            <span>{formatDate(hobbit.updatedAt)}</span>
+          {/* 日時と削除ボタン */}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              <Calendar className="h-4 w-4" />
+              <span>{formatDate(hobbit.updatedAt)}</span>
+            </div>
+            <button
+              onClick={() => onDeleteHobbit(hobbit.id)}
+              className="rounded-lg p-2 transition-colors hover:bg-red-50"
+              title="Hobbitを削除"
+            >
+              <Trash2 className="h-4 w-4 text-gray-400 transition-colors hover:text-red-500" />
+            </button>
           </div>
         </div>
       </div>
@@ -171,7 +181,6 @@ function HobbitNovelCard({
                 key={novel.id}
                 novel={novel}
                 onSelect={() => onSelectNovel(novel.id)}
-                onDelete={() => onDeleteNovel(novel.id)}
               />
             ))}
           </div>
@@ -188,48 +197,35 @@ function HobbitNovelCard({
 interface NovelItemProps {
   novel: Novel;
   onSelect: () => void;
-  onDelete: () => void;
 }
 
-function NovelItem({ novel, onSelect, onDelete }: NovelItemProps) {
+function NovelItem({ novel, onSelect }: NovelItemProps) {
   const labelColor = getLabelColor(novel.label);
   const truncatedNote = novel.note ? truncateText(novel.note, 100) : null;
 
   return (
-    <div className="group relative w-full rounded-xl border border-gray-200/50 bg-gradient-to-r from-white to-gray-50/50 p-4 transition-all duration-300 hover:border-purple-300 hover:bg-purple-50/30 hover:shadow-md">
-      <div className="flex items-start justify-between gap-3">
-        <button
-          className="flex min-w-0 flex-1 items-start gap-3 text-left"
-          onClick={onSelect}
-        >
-          <span
-            className="flex-shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm tracking-wide"
-            style={{
-              backgroundColor: labelColor.bg,
-              color: labelColor.text,
-              border: `1px solid ${labelColor.border}`,
-            }}
-          >
-            {novel.label}
-          </span>
-          {truncatedNote && (
-            <p className="line-clamp-2 flex-1 text-sm leading-relaxed tracking-wide text-gray-700">
-              {truncatedNote}
-            </p>
-          )}
-          <ChevronRight className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-400 transition-colors group-hover:text-purple-600" />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete();
+    <button
+      className="group relative w-full rounded-xl border border-gray-200/50 bg-gradient-to-r from-white to-gray-50/50 p-4 text-left transition-all duration-300 hover:border-purple-300 hover:bg-purple-50/30 hover:shadow-md"
+      onClick={onSelect}
+    >
+      <div className="flex items-start gap-3">
+        <span
+          className="flex-shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm tracking-wide"
+          style={{
+            backgroundColor: labelColor.bg,
+            color: labelColor.text,
+            border: `1px solid ${labelColor.border}`,
           }}
-          className="flex-shrink-0 rounded-lg p-2 transition-colors hover:bg-red-50"
-          title="削除"
         >
-          <Trash2 className="h-4 w-4 text-gray-400 transition-colors hover:text-red-500" />
-        </button>
+          {novel.label}
+        </span>
+        {truncatedNote && (
+          <p className="line-clamp-2 flex-1 text-sm leading-relaxed tracking-wide text-gray-700">
+            {truncatedNote}
+          </p>
+        )}
+        <ChevronRight className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-400 transition-colors group-hover:text-purple-600" />
       </div>
-    </div>
+    </button>
   );
 }

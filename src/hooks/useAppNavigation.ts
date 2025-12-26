@@ -43,8 +43,9 @@ export const useAppNavigation = () => {
 
     /**
      * 認証モードを取得
-     * @returns 'login' | 'signup' | null
+     * @returns 'login' | 'signup' | 'reset' | null
      */
-    getAuthMode: () => searchParams.get("mode") as "login" | "signup" | null,
+    getAuthMode: () =>
+      searchParams.get("mode") as "login" | "signup" | "reset" | null,
   };
 };

@@ -1,10 +1,14 @@
-import { LogOut } from "lucide-react";
+import { Loader2, LogOut } from "lucide-react";
 
 interface LogoutSectionProps {
   handleLogout: () => void;
+  isLoggingOut?: boolean;
 }
 
-export function LogoutSection({ handleLogout }: LogoutSectionProps) {
+export function LogoutSection({
+  handleLogout,
+  isLoggingOut,
+}: LogoutSectionProps) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
       <h2 className="mb-4 flex items-center gap-3 text-xl text-gray-900 md:text-2xl">
@@ -15,11 +19,22 @@ export function LogoutSection({ handleLogout }: LogoutSectionProps) {
         アカウントからログアウトします。再度ログインするには、メールアドレスとパスワードが必要です。
       </p>
       <button
+        type="button"
         onClick={handleLogout}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm text-white transition-colors hover:bg-orange-600 md:text-base"
+        disabled={isLoggingOut}
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm text-white transition-colors hover:bg-orange-600 disabled:opacity-50 md:text-base"
       >
-        <LogOut className="h-4 w-4 md:h-5 md:w-5" />
-        ログアウト
+        {isLoggingOut ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin md:h-5 md:w-5" />
+            ログアウト中...
+          </>
+        ) : (
+          <>
+            <LogOut className="h-4 w-4 md:h-5 md:w-5" />
+            ログアウト
+          </>
+        )}
       </button>
     </div>
   );

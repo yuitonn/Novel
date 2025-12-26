@@ -37,7 +37,7 @@ export function NovelLabelModal({
 
   const onSubmit = (data: NovelLabelFormData) => {
     const newNovel: Novel = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       designId,
       hobbitId,
       label: data.label as NovelLabelType,

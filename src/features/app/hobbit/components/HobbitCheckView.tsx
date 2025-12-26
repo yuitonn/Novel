@@ -76,7 +76,7 @@ export function HobbitCheckView({
     if (!newItemTitle.trim()) return;
 
     const newItem: HobbitCheckItem = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       title: newItemTitle.trim(),
       completed: false,
       createdAt: Date.now(),

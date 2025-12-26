@@ -1,4 +1,3 @@
-import { useDesigns } from "@/features/app/design";
 import { useHobbits } from "@/features/app/hobbit";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { NovelDetail, NovelListView } from "./components";
@@ -11,8 +10,7 @@ import { useNovels } from "./hooks/useNovels";
 export function NovelFeature() {
   const { projectId, novelId } = useParams();
   const navigate = useNavigate();
-  const { allHobbits, deleteHobbit } = useHobbits();
-  const { allDesigns } = useDesigns();
+  const { hobbits, deleteHobbit } = useHobbits(projectId);
   const { novels, updateNovel, deleteNovel, getNovelById } =
     useNovels(projectId);
 
@@ -37,6 +35,15 @@ export function NovelFeature() {
     }
   };
 
+  const handleDeleteHobbitWithNovels = (hobbitId: string) => {
+    // Hobbitに紐づくNovelも削除
+    const hobbitNovels = novels.filter((n) => n.hobbitId === hobbitId);
+    for (const novel of hobbitNovels) {
+      deleteNovel(novel.id);
+    }
+    deleteHobbit(hobbitId);
+  };
+
   // Novel詳細表示
   if (novelId) {
     const selectedNovel = getNovelById(novelId);
@@ -45,8 +52,7 @@ export function NovelFeature() {
       return <Navigate to={`/projects/${projectId}/novels`} replace />;
     }
 
-    const novelHobbit = allHobbits.find((h) => h.id === selectedNovel.hobbitId);
-    const novelDesign = allDesigns.find((d) => d.id === selectedNovel.designId);
+    const novelHobbit = hobbits.find((h) => h.id === selectedNovel.hobbitId);
 
     if (!novelHobbit) {
       return (
@@ -60,7 +66,7 @@ export function NovelFeature() {
       <NovelDetail
         novel={selectedNovel}
         hobbit={novelHobbit}
-        design={novelDesign}
+        design={undefined}
         onUpdate={updateNovel}
         onDelete={(id) => {
           handleDeleteNovelWithHobbit(id);
@@ -75,11 +81,11 @@ export function NovelFeature() {
   return (
     <NovelListView
       projectId={projectId}
-      hobbits={allHobbits}
-      designs={allDesigns}
+      hobbits={hobbits}
+      designs={[]}
       novels={novels}
       onSelectNovel={handleSelectNovel}
-      onDeleteNovel={handleDeleteNovelWithHobbit}
+      onDeleteHobbit={handleDeleteHobbitWithNovels}
     />
   );
 }

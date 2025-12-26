@@ -1,47 +1,115 @@
-import { useAppStore } from "@/stores/appStore";
+import { useSupabaseAuth } from "@/lib/auth-context";
+import { designApi, novelApi } from "@/lib/supabase-helpers";
+import { swrKeys } from "@/lib/swr-config";
 import type { Novel } from "@/types";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
+import useSWR, { useSWRConfig } from "swr";
+import { useHobbits } from "../../hobbit/hooks/useHobbits";
 
 /**
- * useNovels - Novel管理カスタムフック
- * Requirements: 4.1, 4.2, 4.3, 4.4
+ * useNovels - Novel管理カスタムフック（SWR版）
+ * Requirements: 4.7, 4.8
  */
 export const useNovels = (projectId?: string) => {
-  const allNovels = useAppStore((state) => state.novels);
-  const allHobbits = useAppStore((state) => state.hobbits);
-  const addNovel = useAppStore((state) => state.addNovel);
-  const updateNovel = useAppStore((state) => state.updateNovel);
-  const deleteNovel = useAppStore((state) => state.deleteNovel);
-  const deleteDesignsByHobbitId = useAppStore(
-    (state) => state.deleteDesignsByHobbitId
+  const { user } = useSupabaseAuth();
+  const { hobbits } = useHobbits(projectId);
+  const { mutate: globalMutate } = useSWRConfig();
+
+  // hobbitIdsを取得
+  const hobbitIds = useMemo(() => hobbits.map((h) => h.id), [hobbits]);
+
+  const { data, error, isLoading, mutate } = useSWR(
+    user && projectId && hobbitIds.length > 0
+      ? swrKeys.novels(hobbitIds)
+      : null,
+    () => novelApi.fetchByHobbitIds(hobbitIds),
+    { revalidateOnFocus: false }
   );
 
-  // projectIdでフィルタリング（hobbit経由）
-  const novels = useMemo(() => {
-    if (!projectId) return allNovels;
+  // nullの場合は空配列にフォールバック
+  const novels = data ?? [];
 
-    return allNovels.filter((n) => {
-      const hobbit = allHobbits.find((h) => h.id === n.hobbitId);
-      return hobbit?.projectId === projectId;
-    });
-  }, [allNovels, allHobbits, projectId]);
+  const createNovel = useCallback(
+    async (novel: Novel) => {
+      // 楽観的更新
+      await mutate(
+        async (current) => {
+          const success = await novelApi.create(novel);
+          if (!success) return current;
 
-  const createNovel = (novel: Novel) => {
-    addNovel(novel);
-    // Novelを作成したらDesignを削除
-    deleteDesignsByHobbitId(novel.hobbitId);
-  };
+          // Supabaseからdesignsも削除
+          await designApi.deleteByHobbitId(novel.hobbitId);
+          // designsキャッシュを無効化
+          globalMutate(swrKeys.designs(novel.hobbitId));
 
-  const getNovelById = (id: string): Novel | undefined => {
-    return allNovels.find((n) => n.id === id);
-  };
+          return [...(current || []), novel];
+        },
+        {
+          optimisticData: [...novels, novel],
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [novels, mutate, globalMutate]
+  );
+
+  const updateNovel = useCallback(
+    async (id: string, updates: Partial<Novel>) => {
+      // 楽観的更新
+      await mutate(
+        async (current) => {
+          const success = await novelApi.update(id, updates);
+          if (!success) return current;
+          return current?.map((n) =>
+            n.id === id ? { ...n, ...updates, updatedAt: Date.now() } : n
+          );
+        },
+        {
+          optimisticData: novels.map((n) =>
+            n.id === id ? { ...n, ...updates, updatedAt: Date.now() } : n
+          ),
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [novels, mutate]
+  );
+
+  const deleteNovel = useCallback(
+    async (id: string) => {
+      // 楽観的更新
+      await mutate(
+        async (current) => {
+          const success = await novelApi.delete(id);
+          if (!success) return current;
+          return current?.filter((n) => n.id !== id);
+        },
+        {
+          optimisticData: novels.filter((n) => n.id !== id),
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [novels, mutate]
+  );
+
+  const getNovelById = useCallback(
+    (id: string): Novel | undefined => novels.find((n) => n.id === id),
+    [novels]
+  );
 
   return {
     novels,
-    allNovels,
+    allNovels: novels, // 後方互換性のため
+    isLoading,
+    error,
     createNovel,
     updateNovel,
     deleteNovel,
     getNovelById,
+    refetch: mutate,
   };
 };

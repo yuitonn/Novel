@@ -31,7 +31,7 @@ export function HobbitMatrix({
     quadrant: QuadrantType;
   }) => {
     const newHobbit: Hobbit = {
-      id: Date.now().toString(),
+      id: crypto.randomUUID(),
       projectId,
       title: data.title,
       description: data.description,

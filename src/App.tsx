@@ -1,3 +1,4 @@
+import { Toaster } from "sonner";
 import { AppRouter } from "./router";
 
 /**
@@ -6,5 +7,18 @@ import { AppRouter } from "./router";
  * Requirements: 1.1, 1.3
  */
 export default function App() {
-  return <AppRouter />;
+  return (
+    <>
+      <AppRouter />
+      <Toaster
+        position="top-center"
+        richColors
+        toastOptions={{
+          style: {
+            borderRadius: "8px",
+          },
+        }}
+      />
+    </>
+  );
 }

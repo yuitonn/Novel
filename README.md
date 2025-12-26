@@ -124,15 +124,226 @@ feature/
 
 ## 🛠️ 技術スタック
 
-| カテゴリ       | 技術                  |
-| -------------- | --------------------- |
-| フレームワーク | React 18 + Vite       |
-| 言語           | TypeScript            |
-| スタイリング   | Tailwind CSS          |
-| 状態管理       | Zustand               |
-| ルーティング   | React Router v7       |
-| アイコン       | Lucide React          |
-| フォーム       | Zod（バリデーション） |
+| カテゴリ             | 技術                      |
+| -------------------- | ------------------------- |
+| フレームワーク       | React 18 + Vite           |
+| 言語                 | TypeScript                |
+| スタイリング         | Tailwind CSS              |
+| サーバーステート     | SWR                       |
+| クライアントステート | Zustand（UIステートのみ） |
+| バックエンド         | Supabase                  |
+| ルーティング         | React Router v7           |
+| アイコン             | Lucide React              |
+| 通知                 | Sonner                    |
+| フォーム             | Zod（バリデーション）     |
+
+## 📡 データフェッチパターン（SWR）
+
+### 基本構造
+
+```
+src/lib/
+├── supabase.ts          # Supabaseクライアント
+├── supabase-helpers.ts  # API関数 & マッパー
+└── swr-config.tsx       # SWR設定 & キー定義
+```
+
+### SWRキー定義
+
+```typescript
+// src/lib/swr-config.tsx
+export const swrKeys = {
+  projects: (userId: string) => `projects-${userId}`,
+  hobbits: (projectId: string) => `hobbits-${projectId}`,
+  designs: (hobbitId: string) => `designs-${hobbitId}`,
+  novels: (hobbitIds: string[]) => `novels-${hobbitIds.sort().join(",")}`,
+};
+```
+
+### データフェッチhookテンプレート
+
+```typescript
+// src/features/app/xxx/hooks/useXxx.ts
+import { useSupabaseAuth } from "@/lib/auth-context";
+import { xxxApi } from "@/lib/supabase-helpers";
+import { swrKeys } from "@/lib/swr-config";
+import type { Xxx } from "@/types";
+import { useCallback } from "react";
+import useSWR from "swr";
+
+export const useXxx = (parentId?: string) => {
+  const { user } = useSupabaseAuth();
+
+  // データ取得
+  const { data, error, isLoading, mutate } = useSWR(
+    user && parentId ? swrKeys.xxx(parentId) : null,  // 条件付きフェッチ
+    () => xxxApi.fetchByParentId(parentId!),
+    { revalidateOnFocus: false }
+  );
+
+  // nullフォールバック
+  const items = data ?? [];
+
+  // 作成（楽観的更新）
+  const createXxx = useCallback(
+    async (item: Xxx) => {
+      await mutate(
+        async (current) => {
+          const success = await xxxApi.create(item);
+          if (!success) return current;
+          return [...(current || []), item];
+        },
+        {
+          optimisticData: [...items, item],
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [items, mutate]
+  );
+
+  // 更新（楽観的更新）
+  const updateXxx = useCallback(
+    async (id: string, updates: Partial<Xxx>) => {
+      await mutate(
+        async (current) => {
+          const success = await xxxApi.update(id, updates);
+          if (!success) return current;
+          return current?.map((x) =>
+            x.id === id ? { ...x, ...updates, updatedAt: Date.now() } : x
+          );
+        },
+        {
+          optimisticData: items.map((x) =>
+            x.id === id ? { ...x, ...updates, updatedAt: Date.now() } : x
+          ),
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [items, mutate]
+  );
+
+  // 削除（楽観的更新）
+  const deleteXxx = useCallback(
+    async (id: string) => {
+      await mutate(
+        async (current) => {
+          const success = await xxxApi.delete(id);
+          if (!success) return current;
+          return current?.filter((x) => x.id !== id);
+        },
+        {
+          optimisticData: items.filter((x) => x.id !== id),
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [items, mutate]
+  );
+
+  return {
+    items,
+    isLoading,
+    error,
+    createXxx,
+    updateXxx,
+    deleteXxx,
+    refetch: mutate,
+  };
+};
+```
+
+### API関数テンプレート
+
+```typescript
+// src/lib/supabase-helpers.ts に追加
+
+// 型定義
+export type DbXxx = {
+  id: string;
+  parent_id: string;
+  name: string;
+  created_at: string;
+  updated_at: string;
+};
+
+// マッパー（DB → アプリ型）
+export const mapDbToXxx = (row: DbXxx): Xxx => ({
+  id: row.id,
+  parentId: row.parent_id,
+  name: row.name,
+  createdAt: new Date(row.created_at).getTime(),
+  updatedAt: new Date(row.updated_at).getTime(),
+});
+
+// API関数
+export const xxxApi = {
+  async fetchByParentId(parentId: string) {
+    const { data, error } = await supabase
+      .from("xxxs")
+      .select("*")
+      .eq("parent_id", parentId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      toast.error("取得に失敗しました");
+      return null;
+    }
+    return (data as DbXxx[]).map(mapDbToXxx);
+  },
+
+  async create(item: Xxx) {
+    const { error } = await supabase.from("xxxs").insert({
+      id: item.id,
+      parent_id: item.parentId,
+      name: item.name,
+    });
+
+    if (error) {
+      toast.error("作成に失敗しました");
+      return false;
+    }
+    return true;
+  },
+
+  async update(id: string, updates: Partial<Xxx>) {
+    const dbUpdates: Record<string, unknown> = {};
+    if (updates.name !== undefined) dbUpdates.name = updates.name;
+
+    const { error } = await supabase
+      .from("xxxs")
+      .update(dbUpdates)
+      .eq("id", id);
+
+    if (error) {
+      toast.error("更新に失敗しました");
+      return false;
+    }
+    return true;
+  },
+
+  async delete(id: string) {
+    const { error } = await supabase.from("xxxs").delete().eq("id", id);
+
+    if (error) {
+      toast.error("削除に失敗しました");
+      return false;
+    }
+    return true;
+  },
+};
+```
+
+### ステート管理の使い分け
+
+| 種類             | 管理方法 | 例                                 |
+| ---------------- | -------- | ---------------------------------- |
+| サーバーステート | SWR      | projects, hobbits, designs, novels |
+| UIステート       | Zustand  | sidebarOpen, selectedProjectId     |
 
 ## 🤝 コントリビュート
 

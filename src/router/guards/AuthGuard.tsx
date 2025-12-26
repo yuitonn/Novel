@@ -1,3 +1,4 @@
+import { useSupabaseAuth } from "@/lib/auth-context";
 import { Navigate, useLocation } from "react-router";
 
 interface AuthGuardProps {
@@ -8,18 +9,22 @@ interface AuthGuardProps {
  * AuthGuard - 認証ガードコンポーネント
  * 未認証ユーザーを/authへリダイレクト
  * 元のURLをlocation.stateに保存してログイン後のリダイレクトに使用
- *
- * TODO: 認証機能実装時にisAuthenticatedの判定を実装
  */
 export function AuthGuard({ children }: AuthGuardProps) {
   const location = useLocation();
+  const { user, loading } = useSupabaseAuth();
 
-  // TODO: 認証状態の判定を実装
-  // 現時点では常に認証済みとして扱う（認証機能未実装のため）
-  const isAuthenticated = true;
+  // ローディング中はスピナーを表示
+  if (loading) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <div className="border-primary h-8 w-8 animate-spin rounded-full border-4 border-t-transparent" />
+      </div>
+    );
+  }
 
-  if (!isAuthenticated) {
-    // 元のURLを保存してリダイレクト
+  // 未認証の場合は/authへリダイレクト
+  if (!user) {
     return <Navigate to="/auth" state={{ from: location.pathname }} replace />;
   }
 

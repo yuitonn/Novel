@@ -10,9 +10,18 @@ import { useProjects } from "./hooks/useProjects";
 export function ProjectFeature() {
   const { projectId } = useParams();
   const navigate = useNavigate();
-  const { projects, updateProject, deleteProject } = useProjects();
+  const { projects, isLoading, updateProject, deleteProject } = useProjects();
   const { hobbits } = useHobbits(projectId);
   const { novels } = useNovels(projectId);
+
+  // ローディング中
+  if (isLoading) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-purple-500 border-t-transparent" />
+      </div>
+    );
+  }
 
   const project = projects.find((p) => p.id === projectId);
 
