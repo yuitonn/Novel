@@ -1,3 +1,4 @@
+import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 import type { Hobbit, Novel, Project } from "@/types";
 import { Calendar, Edit2, Folder, Trash2, TrendingUp } from "lucide-react";
 import { useState } from "react";
@@ -224,33 +225,15 @@ export function ProjectDetail({
 
           {/* Delete Confirmation Modal */}
           {showDeleteConfirm && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-              <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl md:p-8">
-                <h3 className="mb-4 text-xl tracking-wide text-gray-900">
-                  プロジェクトを削除しますか？
-                </h3>
-                <p className="mb-6 text-sm text-gray-600">
-                  この操作は取り消せません。プロジェクトに紐づくすべてのHobbit、Design、Novelも削除されます。
-                </p>
-                <div className="flex justify-end gap-3">
-                  <button
-                    onClick={() => setShowDeleteConfirm(false)}
-                    className="rounded-xl bg-gray-200 px-6 py-2.5 tracking-wide text-gray-700 transition-colors hover:bg-gray-300"
-                  >
-                    キャンセル
-                  </button>
-                  <button
-                    onClick={() => {
-                      onDeleteProject(project.id);
-                      setShowDeleteConfirm(false);
-                    }}
-                    className="rounded-xl bg-gradient-to-r from-red-500 to-red-600 px-6 py-2.5 tracking-wide text-white transition-all hover:from-red-600 hover:to-red-700"
-                  >
-                    削除
-                  </button>
-                </div>
-              </div>
-            </div>
+            <DeleteConfirmModal
+              title={project.name}
+              message="プロジェクトに紐づくすべてのHobbit、Design、Novelも削除されます。"
+              onConfirm={() => {
+                onDeleteProject(project.id);
+                setShowDeleteConfirm(false);
+              }}
+              onCancel={() => setShowDeleteConfirm(false)}
+            />
           )}
         </div>
       </div>

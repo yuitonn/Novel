@@ -1,3 +1,4 @@
+import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { NOVEL_LABELS } from "@/domain";
 import type { Novel, NovelLabelType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -51,8 +52,8 @@ export function NovelLabelModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/60 bg-white shadow-2xl">
+    <ModalOverlay onClose={onClose}>
+      <ModalContainer size="md">
         <div className="flex items-center justify-between border-b border-gray-200/50 p-5">
           <div>
             <h2 className="mb-1 text-gray-900">振り返りを記録</h2>
@@ -134,7 +135,7 @@ export function NovelLabelModal({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </ModalContainer>
+    </ModalOverlay>
   );
 }

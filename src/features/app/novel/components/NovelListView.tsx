@@ -1,3 +1,4 @@
+import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 import type { Design, Hobbit, Novel } from "@/types";
 import {
   BookOpen,
@@ -64,6 +65,8 @@ export function NovelListView({
 
       {deleteConfirmId && (
         <DeleteConfirmModal
+          title="この振り返り"
+          message="この操作は取り消せません。"
           onConfirm={() => {
             onDeleteNovel(deleteConfirmId);
             setDeleteConfirmId(null);
@@ -226,38 +229,6 @@ function NovelItem({ novel, onSelect, onDelete }: NovelItemProps) {
         >
           <Trash2 className="h-4 w-4 text-gray-400 transition-colors hover:text-red-500" />
         </button>
-      </div>
-    </div>
-  );
-}
-
-interface DeleteConfirmModalProps {
-  onConfirm: () => void;
-  onCancel: () => void;
-}
-
-function DeleteConfirmModal({ onConfirm, onCancel }: DeleteConfirmModalProps) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl md:p-8">
-        <h3 className="mb-4 text-xl text-gray-900">
-          この振り返りを削除しますか？
-        </h3>
-        <p className="mb-6 text-gray-600">この操作は取り消せません。</p>
-        <div className="flex justify-end gap-3">
-          <button
-            onClick={onCancel}
-            className="rounded-xl bg-gray-200 px-6 py-2.5 tracking-wide text-gray-700 transition-colors hover:bg-gray-300"
-          >
-            キャンセル
-          </button>
-          <button
-            onClick={onConfirm}
-            className="rounded-xl bg-gradient-to-r from-red-500 to-red-600 px-6 py-2.5 tracking-wide text-white transition-all hover:from-red-600 hover:to-red-700"
-          >
-            削除
-          </button>
-        </div>
       </div>
     </div>
   );

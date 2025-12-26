@@ -1,3 +1,4 @@
+import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 import type { Design, Hobbit, Novel } from "@/types";
 import {
   Calendar,
@@ -331,29 +332,15 @@ const example = "コードブロック";
 
       {/* Delete Confirmation */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="rounded-2xl bg-white p-8 shadow-lg">
-            <h3 className="mb-4 text-xl text-gray-900">記事を削除しますか？</h3>
-            <p className="mb-6 text-gray-600">この操作は取り消せません。</p>
-            <div className="flex justify-end gap-4">
-              <button
-                onClick={() => setShowDeleteConfirm(false)}
-                className="rounded-xl bg-gray-300 px-4 py-2 text-sm text-gray-700 shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:rounded-2xl md:text-base"
-              >
-                キャンセル
-              </button>
-              <button
-                onClick={() => {
-                  onDelete(novel.id);
-                  setShowDeleteConfirm(false);
-                }}
-                className="rounded-xl bg-red-500 px-4 py-2 text-sm text-white shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:rounded-2xl md:text-base"
-              >
-                削除
-              </button>
-            </div>
-          </div>
-        </div>
+        <DeleteConfirmModal
+          title="この記事"
+          message="この操作は取り消せません。"
+          onConfirm={() => {
+            onDelete(novel.id);
+            setShowDeleteConfirm(false);
+          }}
+          onCancel={() => setShowDeleteConfirm(false)}
+        />
       )}
     </div>
   );

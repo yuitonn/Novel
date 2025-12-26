@@ -1,4 +1,5 @@
 import { Trash2, X } from "lucide-react";
+import { ModalContainer, ModalOverlay } from "./Modal";
 
 interface DeleteConfirmModalProps {
   title: string;
@@ -14,8 +15,8 @@ export function DeleteConfirmModal({
   onCancel,
 }: DeleteConfirmModalProps) {
   return (
-    <div className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/40 backdrop-blur-sm">
-      <div className="bg-white/98 mx-4 w-full max-w-md overflow-hidden rounded-3xl border border-white/60 shadow-2xl">
+    <ModalOverlay onClose={onCancel} zIndex={2000}>
+      <ModalContainer size="md">
         {/* Header */}
         <div className="border-b border-gray-200/50 px-8 pb-6 pt-8">
           <div className="flex items-start justify-between">
@@ -68,7 +69,7 @@ export function DeleteConfirmModal({
             削除する
           </button>
         </div>
-      </div>
-    </div>
+      </ModalContainer>
+    </ModalOverlay>
   );
 }

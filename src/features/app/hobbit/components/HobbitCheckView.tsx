@@ -1,3 +1,4 @@
+import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, HobbitCheckItem, Novel } from "@/types";
 import { CheckCircle2, Circle, Plus, Sparkles, Trash2 } from "lucide-react";
@@ -287,8 +288,8 @@ export function HobbitCheckView({
       )}
 
       {isActionSelectModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
+        <ModalOverlay onClose={() => setIsActionSelectModalOpen(false)}>
+          <ModalContainer size="sm" className="p-8">
             <h3 className="mb-4 text-center text-gray-900">
               このタスクをどうしますか？
             </h3>
@@ -318,8 +319,8 @@ export function HobbitCheckView({
                 キャンセル
               </button>
             </div>
-          </div>
-        </div>
+          </ModalContainer>
+        </ModalOverlay>
       )}
     </div>
   );

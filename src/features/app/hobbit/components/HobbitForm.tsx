@@ -1,3 +1,4 @@
+import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { QUADRANTS } from "@/domain";
 import type { QuadrantType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -89,8 +90,8 @@ export function HobbitForm({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/60 bg-white/95 p-10 shadow-2xl backdrop-blur-md">
+    <ModalOverlay onClose={onCancel}>
+      <ModalContainer size="lg" className="p-10">
         <div className="mb-8 flex items-center justify-between">
           <h2 className="tracking-tight text-gray-900">新規Hobbit</h2>
           <button
@@ -223,8 +224,8 @@ export function HobbitForm({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </ModalContainer>
+    </ModalOverlay>
   );
 }
 

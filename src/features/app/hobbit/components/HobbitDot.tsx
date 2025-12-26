@@ -1,4 +1,5 @@
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, Novel } from "@/types";
 import { Eye, Sparkles, Trash2 } from "lucide-react";
@@ -341,8 +342,11 @@ export function HobbitDot({
 
       {/* Leave or Action モーダル */}
       {isLeaveActionModalOpen && (
-        <div className="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
+        <ModalOverlay
+          onClose={() => setIsLeaveActionModalOpen(false)}
+          zIndex={100000}
+        >
+          <ModalContainer size="sm" className="space-y-4 p-6">
             <h3 className="text-xl text-gray-900">
               {hobbit.status === "released"
                 ? "完全完了しますか？"
@@ -377,8 +381,8 @@ export function HobbitDot({
                 キャンセル
               </button>
             </div>
-          </div>
-        </div>
+          </ModalContainer>
+        </ModalOverlay>
       )}
     </>
   );

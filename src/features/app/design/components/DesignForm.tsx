@@ -1,3 +1,4 @@
+import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2, X } from "lucide-react";
 import { useFieldArray, useForm } from "react-hook-form";
@@ -38,8 +39,8 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/60 bg-white/95 shadow-2xl backdrop-blur-md">
+    <ModalOverlay onClose={onCancel}>
+      <ModalContainer size="lg">
         <div className="sticky top-0 flex items-center justify-between rounded-t-3xl border-b border-gray-200/50 bg-white/95 p-8 backdrop-blur-md">
           <h2 className="tracking-tight text-gray-900">新規Design</h2>
           <button
@@ -146,7 +147,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
             </button>
           </div>
         </form>
-      </div>
-    </div>
+      </ModalContainer>
+    </ModalOverlay>
   );
 }
