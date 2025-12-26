@@ -50,6 +50,17 @@ export function getQuadrantFromPosition(x: number, y: number): QuadrantType {
 }
 
 /**
+ * 各Quadrantの基準位置
+ */
+const QUADRANT_BASE_POSITIONS: Record<QuadrantType, { x: number; y: number }> =
+  {
+    design: { x: 25, y: 25 },
+    action: { x: 75, y: 25 },
+    hold_delete: { x: 25, y: 75 },
+    leave_action: { x: 75, y: 75 },
+  };
+
+/**
  * Hobbitのデフォルト位置を計算
  */
 export function getDefaultPosition(
@@ -57,28 +68,7 @@ export function getDefaultPosition(
   index: number,
   totalInQuadrant: number
 ): { x: number; y: number } {
-  let baseX = 0;
-  let baseY = 0;
-
-  switch (quadrant) {
-    case "design":
-      baseX = 25;
-      baseY = 25;
-      break;
-    case "action":
-      baseX = 75;
-      baseY = 25;
-      break;
-    case "hold_delete":
-      baseX = 25;
-      baseY = 75;
-      break;
-    case "leave_action":
-      baseX = 75;
-      baseY = 75;
-      break;
-  }
-
+  const base = QUADRANT_BASE_POSITIONS[quadrant];
   const offset = (index - Math.floor(totalInQuadrant / 2)) * 8;
-  return { x: baseX + offset, y: baseY + (index % 2 === 0 ? 5 : -5) };
+  return { x: base.x + offset, y: base.y + (index % 2 === 0 ? 5 : -5) };
 }

@@ -1,4 +1,16 @@
 /**
+ * Supabaseエラーメッセージと日本語訳のマッピング
+ */
+const ERROR_TRANSLATIONS: Record<string, string> = {
+  "invalid login credentials": "メールアドレスまたはパスワードが正しくありません",
+  "email not confirmed": "メールアドレスの確認が完了していません",
+  "user already registered": "このメールアドレスは既に登録されています",
+  "password should be at least": "パスワードは8文字以上で入力してください",
+  "invalid email": "有効なメールアドレスを入力してください",
+  network: "ネットワークエラーが発生しました",
+};
+
+/**
  * Supabaseエラーメッセージを日本語に変換
  */
 export const translateAuthError = (error: unknown): string => {
@@ -8,23 +20,10 @@ export const translateAuthError = (error: unknown): string => {
 
   const message = error.message.toLowerCase();
 
-  if (message.includes("invalid login credentials")) {
-    return "メールアドレスまたはパスワードが正しくありません";
-  }
-  if (message.includes("email not confirmed")) {
-    return "メールアドレスの確認が完了していません";
-  }
-  if (message.includes("user already registered")) {
-    return "このメールアドレスは既に登録されています";
-  }
-  if (message.includes("password should be at least")) {
-    return "パスワードは8文字以上で入力してください";
-  }
-  if (message.includes("invalid email")) {
-    return "有効なメールアドレスを入力してください";
-  }
-  if (message.includes("network")) {
-    return "ネットワークエラーが発生しました";
+  for (const [key, translation] of Object.entries(ERROR_TRANSLATIONS)) {
+    if (message.includes(key)) {
+      return translation;
+    }
   }
 
   return error.message;

@@ -53,6 +53,47 @@ export const QUADRANT_CONFIGS: Record<
   },
 };
 
+/**
+ * Quadrantごとの動的設定を取得
+ */
+const getQuadrantDynamicConfig = (
+  quadrant: Exclude<QuadrantType, "design">,
+  status: string
+): { completeButton: string; showNovel: boolean } => {
+  const configs: Record<
+    Exclude<QuadrantType, "design">,
+    {
+      completeButton: string | ((s: string) => string);
+      showNovel: boolean | ((s: string) => boolean);
+    }
+  > = {
+    action: {
+      completeButton: "完了する",
+      showNovel: true,
+    },
+    leave_action: {
+      completeButton: (s) => (s === "released" ? "完全完了" : "リリース完了"),
+      showNovel: (s) => s === "released",
+    },
+    hold_delete: {
+      completeButton: "完了する",
+      showNovel: false,
+    },
+  };
+
+  const config = configs[quadrant];
+  return {
+    completeButton:
+      typeof config.completeButton === "function"
+        ? config.completeButton(status)
+        : config.completeButton,
+    showNovel:
+      typeof config.showNovel === "function"
+        ? config.showNovel(status)
+        : config.showNovel,
+  };
+};
+
 export function getQuadrantConfig(
   quadrant: QuadrantType,
   status: string
@@ -60,27 +101,10 @@ export function getQuadrantConfig(
   if (quadrant === "design") return null;
 
   const baseConfig = QUADRANT_CONFIGS[quadrant];
+  const dynamicConfig = getQuadrantDynamicConfig(quadrant, status);
 
-  switch (quadrant) {
-    case "action":
-      return {
-        ...baseConfig,
-        completeButton: "完了する",
-        showNovel: true,
-      };
-    case "leave_action":
-      return {
-        ...baseConfig,
-        completeButton: status === "released" ? "完全完了" : "リリース完了",
-        showNovel: status === "released",
-      };
-    case "hold_delete":
-      return {
-        ...baseConfig,
-        completeButton: "完了する",
-        showNovel: false,
-      };
-    default:
-      return null;
-  }
+  return {
+    ...baseConfig,
+    ...dynamicConfig,
+  };
 }

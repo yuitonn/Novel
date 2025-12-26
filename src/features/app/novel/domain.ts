@@ -36,19 +36,15 @@ export function getLabelColor(label: string): ColorConfig {
   return LABEL_COLORS[label] || DEFAULT_COLOR;
 }
 
+const QUADRANT_LABELS: Record<QuadrantType, string> = {
+  design: "Design",
+  action: "Action",
+  hold_delete: "Hold or delete",
+  leave_action: "Leave or Action",
+};
+
 export function getQuadrantLabel(quadrant: QuadrantType): string {
-  switch (quadrant) {
-    case "design":
-      return "Design";
-    case "action":
-      return "Action";
-    case "hold_delete":
-      return "Hold or delete";
-    case "leave_action":
-      return "Leave or Action";
-    default:
-      return quadrant;
-  }
+  return QUADRANT_LABELS[quadrant] || quadrant;
 }
 
 export function formatDate(timestamp: number): string {
