@@ -1,7 +1,7 @@
-import { ConfirmModal } from "@/components/ConfirmModal";
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import type { Design, Hobbit } from "@/types";
-import { ArrowRight, CheckCircle, PenTool, Plus } from "lucide-react";
+import { ArrowRight, CheckCircle, PenTool, Plus, X } from "lucide-react";
 import { useDesignView } from "../hooks/useDesignView";
 import { DesignCard } from "./DesignCard";
 import { DesignForm } from "./DesignForm";
@@ -70,17 +70,46 @@ export function DesignView({
       )}
 
       {isMoveToActionModalOpen && (
-        <ConfirmModal
-          title="Actionに移動"
-          message="設計を完了してActionに移動しますか？"
-          icon={ArrowRight}
-          iconColor="text-blue-600"
-          iconBgColor="from-blue-100 to-blue-50"
-          confirmText="Actionに移動"
-          confirmButtonClass="bg-gradient-to-r from-blue-500 to-blue-400"
-          onConfirm={handleConfirmMoveToAction}
-          onCancel={closeMoveToActionModal}
-        />
+        <ModalOverlay onClose={closeMoveToActionModal} zIndex={2000}>
+          <ModalContainer size="md">
+            <div className="border-b border-gray-200/50 px-8 pb-6 pt-8">
+              <div className="flex items-start justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50">
+                    <ArrowRight className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <h3 className="tracking-wide text-gray-900">Actionに移動</h3>
+                </div>
+                <button
+                  onClick={closeMoveToActionModal}
+                  className="rounded-xl p-2 transition-colors hover:bg-gray-100"
+                >
+                  <X className="h-5 w-5 text-gray-500" />
+                </button>
+              </div>
+            </div>
+            <div className="px-8 py-6">
+              <p className="leading-relaxed tracking-wide text-gray-700">
+                設計を完了してActionに移動しますか？
+              </p>
+            </div>
+            <div className="flex gap-3 px-8 pb-8">
+              <button
+                onClick={closeMoveToActionModal}
+                className="flex-1 rounded-xl bg-gray-100 px-6 py-3 tracking-wide text-gray-700 transition-all duration-200 hover:bg-gray-200"
+              >
+                キャンセル
+              </button>
+              <button
+                onClick={handleConfirmMoveToAction}
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-400 px-6 py-3 tracking-wide text-white transition-all duration-200 hover:shadow-lg"
+              >
+                <ArrowRight className="h-4 w-4" />
+                Actionに移動
+              </button>
+            </div>
+          </ModalContainer>
+        </ModalOverlay>
       )}
     </div>
   );

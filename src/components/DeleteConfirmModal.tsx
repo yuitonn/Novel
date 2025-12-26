@@ -17,19 +17,13 @@ export function DeleteConfirmModal({
   return (
     <ModalOverlay onClose={onCancel} zIndex={2000}>
       <ModalContainer size="md">
-        {/* Header */}
         <div className="border-b border-gray-200/50 px-8 pb-6 pt-8">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-red-100 to-red-50">
                 <Trash2 className="h-6 w-6 text-red-600" />
               </div>
-              <div>
-                <h3 className="tracking-wide text-gray-900">削除確認</h3>
-                <p className="mt-1 text-sm text-gray-500">
-                  この操作は取り消せません
-                </p>
-              </div>
+              <h3 className="tracking-wide text-gray-900">削除確認</h3>
             </div>
             <button
               onClick={onCancel}
@@ -39,11 +33,9 @@ export function DeleteConfirmModal({
             </button>
           </div>
         </div>
-
-        {/* Content */}
         <div className="px-8 py-6">
           <p className="leading-relaxed tracking-wide text-gray-700">
-            <span className="text-gray-900">&quot;{title}&quot;</span>
+            <span className="text-gray-900">"{title}"</span>
             を削除しますか？
           </p>
           {message && (
@@ -52,8 +44,6 @@ export function DeleteConfirmModal({
             </p>
           )}
         </div>
-
-        {/* Actions */}
         <div className="flex gap-3 px-8 pb-8">
           <button
             onClick={onCancel}
