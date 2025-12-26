@@ -1,3 +1,4 @@
+export { HobbitCanvasView } from "./HobbitCanvasView";
 export { HobbitCard } from "./HobbitCard";
 export { HobbitCheckView } from "./HobbitCheckView";
 export { HobbitDot } from "./HobbitDot";

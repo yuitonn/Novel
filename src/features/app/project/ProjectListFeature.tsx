@@ -53,6 +53,3 @@ export function ProjectListFeature() {
     </div>
   );
 }
-
-// 後方互換性のためのエイリアス
-export { ProjectListFeature as ProjectList };
