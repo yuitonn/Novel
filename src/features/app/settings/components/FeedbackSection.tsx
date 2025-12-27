@@ -183,12 +183,12 @@ export function FeedbackSection() {
 
   return (
     <>
-      <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
-        <h2 className="mb-4 flex items-center gap-3 text-xl text-gray-900 md:text-2xl">
+      <div className="border-border bg-card/80 rounded-2xl border p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
+        <h2 className="text-foreground mb-4 flex items-center gap-3 text-xl md:text-2xl">
           <MessageSquare className="h-5 w-5 text-blue-500 md:h-6 md:w-6" />
           フィードバック
         </h2>
-        <p className="mb-4 text-sm text-gray-600 md:text-base">
+        <p className="text-muted-foreground mb-4 text-sm md:text-base">
           ご意見・ご要望をお聞かせください。より良いサービス改善に役立てます。
         </p>
         <button

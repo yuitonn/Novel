@@ -117,7 +117,7 @@ export function HobbitCanvasView({
         data-area-id={area.id}
       >
         <div
-          className="inline-block select-none rounded-full bg-white/90 px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
+          className="bg-card/90 inline-block select-none rounded-full px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
           style={{
             borderColor: config.colors.border,
             color: config.colors.text,
@@ -139,7 +139,7 @@ export function HobbitCanvasView({
           <AxisLabels />
 
           <div
-            className="rounded-2xl border border-white/60 bg-white/90 shadow-xl backdrop-blur-sm md:rounded-3xl"
+            className="border-border/60 bg-card/90 rounded-2xl border shadow-xl backdrop-blur-sm md:rounded-3xl"
             style={{ minHeight: "500px", overflow: "visible" }}
           >
             <MatrixCanvas

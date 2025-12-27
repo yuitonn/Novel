@@ -41,13 +41,15 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
   return (
     <ModalOverlay onClose={onCancel}>
       <ModalContainer size="lg">
-        <div className="sticky top-0 flex items-center justify-between rounded-t-3xl border-b border-gray-200/50 bg-white/95 p-8 backdrop-blur-md">
-          <h2 className="tracking-tight text-gray-900">新規Design</h2>
+        <div className="dark:border-dark-border dark:bg-dark-sidebar/95 sticky top-0 flex items-center justify-between rounded-t-3xl border-b border-gray-200/50 bg-white/95 p-8 backdrop-blur-md">
+          <h2 className="dark:text-dark-text tracking-tight text-gray-900">
+            新規Design
+          </h2>
           <button
             onClick={onCancel}
-            className="rounded-xl p-2.5 transition-colors hover:bg-gray-100/80"
+            className="dark:hover:bg-dark-hover rounded-xl p-2.5 transition-colors hover:bg-gray-100/80"
           >
-            <X className="h-5 w-5 text-gray-500" />
+            <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           </button>
         </div>
 
@@ -55,7 +57,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
           <div className="mb-6">
             <label
               htmlFor="title"
-              className="mb-3 block text-sm tracking-wide text-gray-700"
+              className="mb-3 block text-sm tracking-wide text-gray-700 dark:text-gray-300"
             >
               タイトル
             </label>
@@ -63,7 +65,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
               type="text"
               id="title"
               {...register("title")}
-              className="w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+              className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
               placeholder="タスク (必要な作業)"
             />
             {errors.title && (
@@ -76,27 +78,27 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
           <div className="mb-8">
             <label
               htmlFor="description"
-              className="mb-3 block text-sm tracking-wide text-gray-700"
+              className="mb-3 block text-sm tracking-wide text-gray-700 dark:text-gray-300"
             >
               説明（任意）
             </label>
             <textarea
               id="description"
               {...register("description")}
-              className="min-h-[100px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+              className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text min-h-[100px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
               placeholder="手順、条件、疑問点など"
             />
           </div>
 
           <div className="mb-8">
             <div className="mb-4 flex items-center justify-between">
-              <label className="text-sm tracking-wide text-gray-700">
+              <label className="text-sm tracking-wide text-gray-700 dark:text-gray-300">
                 チェックリスト
               </label>
               <button
                 type="button"
                 onClick={() => append("")}
-                className="flex items-center gap-2 rounded-xl border border-blue-200/50 bg-gradient-to-r from-blue-50 to-blue-100/50 px-5 py-2.5 text-sm tracking-wide text-blue-600 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
+                className="flex items-center gap-2 rounded-xl border border-blue-200/50 bg-gradient-to-r from-blue-50 to-blue-100/50 px-5 py-2.5 text-sm tracking-wide text-blue-600 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:border-blue-500/30 dark:from-blue-900/30 dark:to-blue-800/20 dark:text-blue-400"
               >
                 <Plus className="h-4 w-4" />
                 <span>具体的な todo を追加</span>
@@ -109,14 +111,14 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
                   <input
                     type="text"
                     {...register(`items.${index}`)}
-                    className="flex-1 rounded-2xl border border-gray-200/50 bg-white px-5 py-3.5 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+                    className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text flex-1 rounded-2xl border border-gray-200/50 bg-white px-5 py-3.5 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
                     placeholder="具体的な todo"
                   />
                   {fields.length > 1 && (
                     <button
                       type="button"
                       onClick={() => remove(index)}
-                      className="rounded-xl p-3 text-red-600 transition-colors hover:bg-red-50"
+                      className="rounded-xl p-3 text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -141,7 +143,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
+              className="dark:bg-dark-hover dark:text-dark-text flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
             >
               キャンセル
             </button>

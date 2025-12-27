@@ -21,9 +21,9 @@ export function ProfileSection({
   onCancel,
 }: ProfileSectionProps) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
+    <div className="border-border bg-card/80 rounded-2xl border p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="flex items-center gap-3 text-xl text-gray-900 md:text-2xl">
+        <h2 className="text-foreground flex items-center gap-3 text-xl md:text-2xl">
           <User className="h-5 w-5 text-purple-600 md:h-6 md:w-6" />
           プロフィール情報
         </h2>
@@ -42,14 +42,14 @@ export function ProfileSection({
         className="space-y-4 md:space-y-5"
       >
         <div>
-          <label className="mb-2 block text-sm text-gray-700 md:text-base">
+          <label className="text-muted-foreground mb-2 block text-sm md:text-base">
             名前
           </label>
           <input
             type="text"
             {...form.register("name")}
             disabled={!isEditing}
-            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-transparent focus:ring-2 focus:ring-purple-500 disabled:bg-gray-50 disabled:text-gray-500 md:text-base"
+            className="border-border bg-input-background text-foreground disabled:bg-muted disabled:text-muted-foreground w-full rounded-xl border px-4 py-3 text-sm focus:border-transparent focus:ring-2 focus:ring-purple-500 md:text-base"
           />
           {form.formState.errors.name && (
             <p className="mt-1 text-sm text-red-500">
@@ -59,14 +59,14 @@ export function ProfileSection({
         </div>
 
         <div>
-          <label className="mb-2 block text-sm text-gray-700 md:text-base">
+          <label className="text-muted-foreground mb-2 block text-sm md:text-base">
             メールアドレス
           </label>
           <input
             type="email"
             value={email}
             disabled
-            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm disabled:bg-gray-50 disabled:text-gray-500 md:text-base"
+            className="border-border bg-input-background text-foreground disabled:bg-muted disabled:text-muted-foreground w-full rounded-xl border px-4 py-3 text-sm md:text-base"
           />
         </div>
 
@@ -83,7 +83,7 @@ export function ProfileSection({
             <button
               type="button"
               onClick={onCancel}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gray-200 px-4 py-3 text-sm text-gray-700 transition-colors hover:bg-gray-300 md:text-base"
+              className="bg-muted text-muted-foreground hover:bg-accent flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm transition-colors md:text-base"
             >
               <X className="h-4 w-4 md:h-5 md:w-5" />
               キャンセル

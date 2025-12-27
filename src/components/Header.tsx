@@ -1,3 +1,4 @@
+import { useTheme } from "@/hooks/useTheme";
 import type { Project } from "@/types";
 import {
   ListChecks,
@@ -7,6 +8,7 @@ import {
   Settings,
   Sparkles,
 } from "lucide-react";
+import { useMemo } from "react";
 
 interface HeaderProps {
   currentView: "project" | "hobbit" | "design" | "novel" | "settings";
@@ -19,6 +21,8 @@ export function Header({
   selectedProject,
   onAddClick,
 }: HeaderProps) {
+  const { isDark } = useTheme();
+
   const getSectionInfo = () => {
     switch (currentView) {
       case "project":
@@ -81,8 +85,34 @@ export function Header({
   const sectionInfo = getSectionInfo();
   const Icon = sectionInfo.icon;
 
+  const headerStyle = useMemo(
+    () =>
+      [
+        "px-6 pt-14 backdrop-blur-sm",
+        isDark
+          ? "bg-dark-bg"
+          : "bg-gradient-to-br from-blue-50/30 via-purple-50/20 to-pink-50/30",
+      ].join(" "),
+    [isDark]
+  );
+
+  const titleStyle = useMemo(
+    () =>
+      ["tracking-wide", isDark ? "text-dark-text" : "text-gray-900"].join(" "),
+    [isDark]
+  );
+
+  const descriptionStyle = useMemo(
+    () =>
+      [
+        "mt-0.5 text-sm tracking-wide",
+        isDark ? "text-gray-400" : "text-gray-600",
+      ].join(" "),
+    [isDark]
+  );
+
   return (
-    <header className="border-b border-white/60 bg-gradient-to-br from-blue-50/30 via-purple-50/20 to-pink-50/30 px-6 pt-14 backdrop-blur-sm">
+    <header className={headerStyle}>
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         {/* Section Info with Icon */}
         <div className="flex items-center gap-4">
@@ -93,10 +123,8 @@ export function Header({
           </div>
 
           <div className="flex flex-col">
-            <h1 className="tracking-wide text-gray-900">{sectionInfo.title}</h1>
-            <p className="mt-0.5 text-sm tracking-wide text-gray-600">
-              {sectionInfo.description}
-            </p>
+            <h1 className={titleStyle}>{sectionInfo.title}</h1>
+            <p className={descriptionStyle}>{sectionInfo.description}</p>
           </div>
         </div>
 

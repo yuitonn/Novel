@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import { ProjectForm, useProjects } from "@/features/app/project";
+import { useTheme } from "@/hooks/useTheme";
 import { useMemo, useState } from "react";
 import { Outlet, useLocation, useParams } from "react-router";
 
@@ -33,6 +34,7 @@ export function AppLayout() {
   const { projectId } = useParams();
   const currentView = useCurrentView();
   const [showProjectForm, setShowProjectForm] = useState(false);
+  const { isDark } = useTheme();
 
   const { createProject, getProjectById } = useProjects();
 
@@ -43,8 +45,19 @@ export function AppLayout() {
     setShowProjectForm(false);
   };
 
+  const containerStyle = useMemo(
+    () =>
+      [
+        "flex h-screen overflow-hidden",
+        isDark
+          ? "bg-dark-bg"
+          : "bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50",
+      ].join(" "),
+    [isDark]
+  );
+
   return (
-    <div className="flex h-screen overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+    <div className={containerStyle}>
       <Sidebar />
 
       <div className="relative z-20 flex flex-1 flex-col overflow-auto">

@@ -78,7 +78,7 @@ export function ProjectDetail({
     <div className="h-full overflow-y-auto p-4 md:p-10">
       <div className="mx-auto max-w-4xl">
         {/* Main Container */}
-        <div className="relative rounded-3xl border border-white/60 bg-white/90 p-6 shadow-xl backdrop-blur-sm md:p-12">
+        <div className="border-border/60 bg-card/90 relative rounded-3xl border p-6 shadow-xl backdrop-blur-sm md:p-12">
           {/* Header */}
           <div className="mb-12">
             <div className="mb-6 flex items-center gap-4">
@@ -86,8 +86,10 @@ export function ProjectDetail({
                 <Folder className="h-8 w-8 text-blue-600" />
               </div>
               <div>
-                <h2 className="tracking-wide text-gray-900">{project.name}</h2>
-                <div className="mt-1 flex items-center gap-2 text-sm text-gray-500">
+                <h2 className="text-foreground tracking-wide">
+                  {project.name}
+                </h2>
+                <div className="text-muted-foreground mt-1 flex items-center gap-2 text-sm">
                   <Calendar className="h-4 w-4" />
                   <span>作成日: {formatDate(project.createdAt)}</span>
                 </div>
@@ -98,16 +100,16 @@ export function ProjectDetail({
           {/* Goal Section */}
           <div className="mb-12">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="flex items-center gap-2 tracking-wide text-gray-800">
+              <h3 className="text-foreground flex items-center gap-2 tracking-wide">
                 <TrendingUp className="h-5 w-5 text-pink-500" />
                 プロジェクトの目標
               </h3>
               {!isEditingGoal && (
                 <button
                   onClick={handleStartEdit}
-                  className="rounded-xl p-2 transition-colors hover:bg-gray-100"
+                  className="hover:bg-accent rounded-xl p-2 transition-colors"
                 >
-                  <Edit2 className="h-4 w-4 text-gray-500" />
+                  <Edit2 className="text-muted-foreground h-4 w-4" />
                 </button>
               )}
             </div>
@@ -117,7 +119,7 @@ export function ProjectDetail({
                 <textarea
                   value={editedGoal}
                   onChange={(e) => setEditedGoal(e.target.value)}
-                  className="w-full resize-none rounded-2xl border border-purple-200/50 bg-white px-6 py-4 leading-relaxed tracking-wide shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300/50"
+                  className="border-border bg-input-background text-foreground w-full resize-none rounded-2xl border px-6 py-4 leading-relaxed tracking-wide shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-300/50"
                   rows={4}
                   placeholder="プロジェクトの目標を入力してください"
                 />
@@ -130,15 +132,15 @@ export function ProjectDetail({
                   </button>
                   <button
                     onClick={handleCancelEdit}
-                    className="rounded-xl bg-gray-100 px-6 py-2.5 tracking-wide text-gray-700 transition-colors hover:bg-gray-200"
+                    className="bg-muted text-muted-foreground hover:bg-accent rounded-xl px-6 py-2.5 tracking-wide transition-colors"
                   >
                     キャンセル
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-purple-200/30 bg-gradient-to-br from-purple-50 to-pink-50/50 px-8 py-6">
-                <p className="whitespace-pre-wrap leading-relaxed tracking-wide text-gray-700">
+              <div className="rounded-2xl border border-purple-200/30 bg-gradient-to-br from-purple-50 to-pink-50/50 px-8 py-6 dark:border-purple-500/20 dark:from-purple-900/30 dark:to-pink-900/20">
+                <p className="whitespace-pre-wrap leading-relaxed tracking-wide text-gray-800 dark:text-gray-200">
                   {project.do || "目標が設定されていません"}
                 </p>
               </div>
@@ -148,28 +150,28 @@ export function ProjectDetail({
           {/* Statistics */}
           <div className="grid grid-cols-2 gap-4 md:gap-6">
             {/* Active Hobbits */}
-            <div className="rounded-2xl border border-blue-200/30 bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 md:p-6">
-              <div className="mb-2 text-xs tracking-wide text-blue-700 md:text-sm">
+            <div className="rounded-2xl border border-blue-200/30 bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 md:p-6 dark:border-blue-500/20 dark:from-blue-900/30 dark:to-blue-900/20">
+              <div className="mb-2 text-xs tracking-wide text-blue-700 md:text-sm dark:text-blue-300">
                 進行中のHobbit
               </div>
-              <div className="text-2xl text-blue-900 md:text-3xl">
+              <div className="text-2xl text-blue-900 md:text-3xl dark:text-blue-100">
                 {activeHobbits.length}
               </div>
-              <div className="mt-2 space-y-1 text-xs text-blue-600 md:mt-3">
+              <div className="mt-2 space-y-1 text-xs text-blue-600 md:mt-3 dark:text-blue-400">
                 <div>Design: {designAreaHobbits.length}個</div>
                 <div>Action: {actionAreaHobbits.length}個</div>
               </div>
             </div>
 
             {/* Completed Hobbits */}
-            <div className="rounded-2xl border border-green-200/30 bg-gradient-to-br from-green-50 to-green-50/50 p-4 md:p-6">
-              <div className="mb-2 text-xs tracking-wide text-green-700 md:text-sm">
+            <div className="rounded-2xl border border-green-200/30 bg-gradient-to-br from-green-50 to-green-50/50 p-4 md:p-6 dark:border-green-500/20 dark:from-green-900/30 dark:to-green-900/20">
+              <div className="mb-2 text-xs tracking-wide text-green-700 md:text-sm dark:text-green-300">
                 完了したHobbit
               </div>
-              <div className="text-2xl text-green-900 md:text-3xl">
+              <div className="text-2xl text-green-900 md:text-3xl dark:text-green-100">
                 {completedHobbits.length}
               </div>
-              <div className="mt-2 text-xs text-green-600 md:mt-3">
+              <div className="mt-2 text-xs text-green-600 md:mt-3 dark:text-green-400">
                 <div>
                   達成率:{" "}
                   {hobbits.length > 0
@@ -183,27 +185,27 @@ export function ProjectDetail({
             </div>
 
             {/* Total Novels */}
-            <div className="rounded-2xl border border-yellow-200/30 bg-gradient-to-br from-yellow-50 to-yellow-50/50 p-4 md:p-6">
-              <div className="mb-2 text-xs italic tracking-wide text-yellow-700 md:text-sm">
+            <div className="rounded-2xl border border-yellow-200/30 bg-gradient-to-br from-yellow-50 to-yellow-50/50 p-4 md:p-6 dark:border-yellow-500/20 dark:from-yellow-900/30 dark:to-yellow-900/20">
+              <div className="mb-2 text-xs italic tracking-wide text-yellow-700 md:text-sm dark:text-yellow-300">
                 Novel記録数
               </div>
-              <div className="text-2xl text-yellow-900 md:text-3xl">
+              <div className="text-2xl text-yellow-900 md:text-3xl dark:text-yellow-100">
                 {novels.length}
               </div>
-              <div className="mt-2 text-xs text-yellow-600 md:mt-3">
+              <div className="mt-2 text-xs text-yellow-600 md:mt-3 dark:text-yellow-400">
                 <div>成長の記録</div>
               </div>
             </div>
 
             {/* Design Hobbits */}
-            <div className="rounded-2xl border border-pink-200/30 bg-gradient-to-br from-pink-50 to-pink-50/50 p-4 md:p-6">
-              <div className="mb-2 text-xs tracking-wide text-pink-700 md:text-sm">
+            <div className="rounded-2xl border border-pink-200/30 bg-gradient-to-br from-pink-50 to-pink-50/50 p-4 md:p-6 dark:border-pink-500/20 dark:from-pink-900/30 dark:to-pink-900/20">
+              <div className="mb-2 text-xs tracking-wide text-pink-700 md:text-sm dark:text-pink-300">
                 Design数
               </div>
-              <div className="text-2xl text-pink-900 md:text-3xl">
+              <div className="text-2xl text-pink-900 md:text-3xl dark:text-pink-100">
                 {hobbits.filter((h) => h.hasDesign).length}
               </div>
-              <div className="mt-2 text-xs text-pink-600 md:mt-3">
+              <div className="mt-2 text-xs text-pink-600 md:mt-3 dark:text-pink-400">
                 <div>詳細設計済み</div>
               </div>
             </div>
@@ -213,9 +215,9 @@ export function ProjectDetail({
           <div className="absolute right-4 top-4">
             <button
               onClick={() => setShowDeleteConfirm(true)}
-              className="rounded-xl p-2 transition-colors hover:bg-gray-100"
+              className="hover:bg-accent rounded-xl p-2 transition-colors"
             >
-              <Trash2 className="h-4 w-4 text-gray-500" />
+              <Trash2 className="text-muted-foreground h-4 w-4" />
             </button>
           </div>
 
