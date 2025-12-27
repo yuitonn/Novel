@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 
 /**
  * useAppNavigation - アプリケーション全体のナビゲーションを管理するカスタムフック
@@ -6,6 +6,7 @@ import { useLocation, useNavigate } from "react-router";
 export const useAppNavigation = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
 
   return {
     /** ランディングページへ遷移 */
@@ -23,6 +24,16 @@ export const useAppNavigation = () => {
     /** プライバシーポリシーページへ遷移（戻り先を記憶） */
     goToPrivacy: () =>
       navigate("/privacy", { state: { from: location.pathname } }),
+
+    /** 料金プランページへ遷移 */
+    goToPricing: () => navigate("/pricing"),
+
+    /** チェックアウトページへ遷移 */
+    goToCheckout: (plan: "monthly" | "lifetime", method: "card" | "paypay") =>
+      navigate(`/checkout/${method}?plan=${plan}`),
+
+    /** URLからプランを取得 */
+    getPlan: () => searchParams.get("plan") as "monthly" | "lifetime" | null,
 
     /** メインアプリケーションへ遷移 */
     goToApp: () => navigate("/app"),
