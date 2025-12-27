@@ -81,7 +81,8 @@ export function NovelDetail({
         onContentChange={setContent}
       />
 
-      {novel.isPublished && <FutureIntegrationInfo />}
+      {/* 公開機能は将来追加予定のため非表示 */}
+      {/* {novel.isPublished && <FutureIntegrationInfo />} */}
 
       {showDeleteConfirm && (
         <DeleteConfirmModal
@@ -196,14 +197,15 @@ function Header({ novel, hobbit, design, labelColor, onBack }: HeaderProps) {
               <span>更新: {formatDate(novel.updatedAt)}</span>
             </div>
           )}
-          {novel.isPublished && novel.publishedAt && (
+          {/* 公開機能は将来追加予定のため非表示 */}
+          {/* {novel.isPublished && novel.publishedAt && (
             <div className="flex items-center gap-2">
               <Globe className="h-4 w-4 text-green-600" />
               <span className="text-green-600">
                 公開済み: {formatDate(novel.publishedAt)}
               </span>
             </div>
-          )}
+          )} */}
         </div>
       </div>
     </div>
@@ -244,17 +246,15 @@ function ActionButtons({
             <Edit className="h-4 w-4 md:h-5 md:w-5" />
             <span className="tracking-wide">編集</span>
           </button>
+          {/* 公開機能は将来追加予定 */}
           <button
-            onClick={onPublish}
-            className={`flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl md:gap-2.5 md:rounded-2xl md:px-6 md:py-3.5 md:text-base ${
-              isPublished
-                ? "bg-gradient-to-r from-gray-500 to-gray-400 text-white"
-                : "bg-gradient-to-r from-green-500 to-green-400 text-white"
-            }`}
+            disabled
+            title="公開機能は近日追加予定です"
+            className="flex cursor-not-allowed items-center gap-1.5 rounded-xl bg-gradient-to-r from-gray-300 to-gray-200 px-4 py-2.5 text-sm text-gray-500 opacity-60 shadow-md md:gap-2.5 md:rounded-2xl md:px-6 md:py-3.5 md:text-base"
           >
             <Globe className="h-4 w-4 md:h-5 md:w-5" />
             <span className="whitespace-nowrap tracking-wide">
-              {isPublished ? "非公開" : "公開"}
+              公開（準備中）
             </span>
           </button>
           <button
