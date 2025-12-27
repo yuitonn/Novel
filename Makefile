@@ -10,9 +10,9 @@ help:
 	@echo "  make lint-fix   - ESLintで自動修正"
 	@echo "  make format     - Prettierでコード整形"
 	@echo "  make typecheck  - TypeScript型チェック"
-	@echo "  make test       - テスト実行（未実装）"
+	@echo "  make test       - テスト実行"
 	@echo "  make clean      - ビルド成果物を削除"
-	@echo "  make ci         - CI/CDチェック（lint + format + typecheck + build）"
+	@echo "  make ci         - CI/CDチェック（lint + format + typecheck + test + build）"
 	@echo "  make all-checks - 全てのチェックを実行"
 
 # 依存関係のインストール
@@ -55,16 +55,16 @@ format-check:
 typecheck:
 	@npm run typecheck && echo "✅ TypeScriptチェック完了" || echo "❌ TypeScriptエラーがあります"
 
-# テスト（現在未実装）
+# テスト実行
 test:
-	@echo "テストは未実装です"
+	npm test -- --run
 
 # ビルド成果物削除
 clean:
 	rm -rf build dist node_modules/.cache
 
 # 全チェック実行
-all-checks: lint format-check typecheck
+all-checks: lint format-check typecheck test
 
 # CI/CDパイプライン
 ci: install all-checks build

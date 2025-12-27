@@ -1,4 +1,11 @@
-export type QuadrantType = "design" | "action" | "hold_delete" | "leave_action";
+export type HobbitAreaType =
+  | "design"
+  | "action"
+  | "hold_delete"
+  | "leave_action";
+
+/** @deprecated Use HobbitAreaType instead */
+export type QuadrantType = HobbitAreaType;
 export type NovelLabelType =
   | "学んだ"
   | "挑戦"
@@ -20,7 +27,7 @@ export interface Hobbit {
   projectId: string;
   title: string;
   description?: string;
-  quadrant: QuadrantType;
+  area: HobbitAreaType;
   hasDesign: boolean;
   isLeft: boolean;
   leftToNote?: string;
@@ -69,3 +76,6 @@ export interface Novel {
   createdAt: number;
   updatedAt?: number;
 }
+
+// Router types
+export * from "./router";

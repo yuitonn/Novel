@@ -1,114 +1,132 @@
 @custom-variant dark (&:is(.dark *));
 
+/* ========================================
+   CSS Variables - Light Mode
+   ======================================== */
 :root {
   --font-size: 16px;
+  --radius: 0.625rem;
+
+  /* Core colors */
   --background: #ffffff;
-  --foreground: oklch(0.145 0 0);
+  --foreground: #1a1a1a;
   --card: #ffffff;
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --card-foreground: #1a1a1a;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a1a;
+
+  /* Brand colors */
   --primary: #030213;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.95 0.0058 264.53);
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f6;
   --secondary-foreground: #030213;
+
+  /* UI colors */
   --muted: #ececf0;
   --muted-foreground: #717182;
   --accent: #e9ebef;
   --accent-foreground: #030213;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
+
+  /* Form colors */
   --border: rgba(0, 0, 0, 0.1);
   --input: transparent;
   --input-background: #f3f3f5;
   --switch-background: #cbced4;
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
+  --ring: #a0a0a0;
+
+  /* Sidebar colors */
+  --sidebar: #fafafa;
+  --sidebar-foreground: #1a1a1a;
   --sidebar-primary: #030213;
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: #333333;
+  --sidebar-border: #e8e8e8;
+  --sidebar-ring: #a0a0a0;
 }
 
+/* ========================================
+   CSS Variables - Dark Mode (Deep Purple)
+   ======================================== */
+:root.dark,
+html.dark,
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  /* Core colors */
+  --background: #1a1525;
+  --foreground: #e8e4f0;
+  --card: #252035;
+  --card-foreground: #e8e4f0;
+  --popover: #201a30;
+  --popover-foreground: #e8e4f0;
+
+  /* Brand colors */
+  --primary: #9b6dff;
+  --primary-foreground: #1a1525;
+  --secondary: #302848;
+  --secondary-foreground: #e8e4f0;
+
+  /* UI colors */
+  --muted: #28203a;
+  --muted-foreground: #a8a0c0;
+  --accent: #3a3055;
+  --accent-foreground: #e8e4f0;
+  --destructive: #ff6b8a;
+  --destructive-foreground: #1a1525;
+
+  /* Form colors */
+  --border: #3d3358;
+  --input: #201a30;
+  --input-background: #201a30;
+  --switch-background: #4a4068;
+  --ring: #9b6dff;
+
+  /* Sidebar colors */
+  --sidebar: #1e1830;
+  --sidebar-foreground: #e8e4f0;
+  --sidebar-primary: #9b6dff;
+  --sidebar-primary-foreground: #1a1525;
+  --sidebar-accent: #302848;
+  --sidebar-accent-foreground: #e8e4f0;
+  --sidebar-border: #3d3358;
+  --sidebar-ring: #9b6dff;
 }
 
+/* ========================================
+   Tailwind Theme Registration
+   ======================================== */
 @theme inline {
+  /* Core */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
+  /* UI */
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Form */
   --color-border: var(--border);
   --color-input: var(--input);
   --color-input-background: var(--input-background);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -117,40 +135,53 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Dark mode utility colors */
+  --color-dark-bg: var(--background);
+  --color-dark-sidebar: var(--sidebar);
+  --color-dark-border: var(--border);
+  --color-dark-text: var(--foreground);
+  --color-dark-hover: var(--accent);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ========================================
+   Base Styles
+   ======================================== */
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
+  html {
+    font-size: var(--font-size);
+  }
+
   body {
     font-family: "Klee One", "Segoe UI", "Hiragino Sans", sans-serif;
     background: linear-gradient(135deg, #fef3f8 0%, #fef9f3 50%, #f3f8fe 100%);
-    color: #1a1a1a;
+    color: var(--foreground);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     letter-spacing: 0.01em;
   }
 
-  /* Slide up animation for mobile drawer */
-  @keyframes slide-up {
-    from {
-      transform: translateY(100%);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-
-  .animate-slide-up {
-    animation: slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  .dark body,
+  body.dark,
+  :root.dark body,
+  html.dark body {
+    background: var(--background);
   }
 }
 
-/**
- * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
- */
+/* ========================================
+   Typography
+   ======================================== */
 @layer base {
   :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
     h1 {
@@ -207,112 +238,106 @@
   }
 }
 
-html {
-  font-size: var(--font-size);
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
-/* Markdown prose styles */
+.animate-slide-up {
+  animation: slide-up 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========================================
+   Prose (Markdown) Styles
+   ======================================== */
 .prose {
-  color: #374151;
+  color: var(--foreground);
   max-width: 65ch;
 }
 
-.prose :where(h1):not(:where([class~="not-prose"] *)) {
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--foreground);
+}
+
+.prose h1 {
   font-size: 2.25em;
   font-weight: 700;
   line-height: 1.2;
-  margin-top: 0;
-  margin-bottom: 0.8888889em;
-  color: #111827;
+  margin: 0 0 0.89em;
 }
-
-.prose :where(h2):not(:where([class~="not-prose"] *)) {
+.prose h2 {
   font-size: 1.875em;
   font-weight: 700;
-  line-height: 1.3333333;
-  margin-top: 1.5em;
-  margin-bottom: 0.6666667em;
-  color: #111827;
-  border-bottom: 1px solid #e5e7eb;
+  line-height: 1.33;
+  margin: 1.5em 0 0.67em;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 0.3em;
 }
-
-.prose :where(h3):not(:where([class~="not-prose"] *)) {
+.prose h3 {
   font-size: 1.5em;
   font-weight: 600;
   line-height: 1.4;
-  margin-top: 1.3333333em;
-  margin-bottom: 0.6666667em;
-  color: #111827;
+  margin: 1.33em 0 0.67em;
 }
-
-.prose :where(h4):not(:where([class~="not-prose"] *)) {
+.prose h4 {
   font-size: 1.25em;
   font-weight: 600;
   line-height: 1.5;
-  margin-top: 1em;
-  margin-bottom: 0.5em;
-  color: #111827;
+  margin: 1em 0 0.5em;
 }
-
-.prose :where(p):not(:where([class~="not-prose"] *)) {
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
+.prose p {
+  margin: 1.25em 0;
   line-height: 1.75;
 }
-
-.prose :where(a):not(:where([class~="not-prose"] *)) {
-  color: #2563eb;
+.prose a {
+  color: var(--primary);
   text-decoration: underline;
   font-weight: 500;
 }
-
-.prose :where(a):hover:not(:where([class~="not-prose"] *)) {
-  color: #1d4ed8;
-}
-
-.prose :where(strong):not(:where([class~="not-prose"] *)) {
+.prose strong {
   font-weight: 600;
-  color: #111827;
+  color: var(--foreground);
 }
-
-.prose :where(ul):not(:where([class~="not-prose"] *)) {
+.prose ul,
+.prose ol {
+  margin: 1.25em 0;
+  padding-left: 1.625em;
+}
+.prose ul {
   list-style-type: disc;
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
-  padding-left: 1.625em;
 }
-
-.prose :where(ol):not(:where([class~="not-prose"] *)) {
+.prose ol {
   list-style-type: decimal;
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
-  padding-left: 1.625em;
 }
-
-.prose :where(li):not(:where([class~="not-prose"] *)) {
-  margin-top: 0.5em;
-  margin-bottom: 0.5em;
+.prose li {
+  margin: 0.5em 0;
 }
-
-.prose :where(blockquote):not(:where([class~="not-prose"] *)) {
+.prose blockquote {
   font-style: italic;
-  border-left: 4px solid #e5e7eb;
+  border-left: 4px solid var(--border);
   padding-left: 1em;
   margin: 1.5em 0;
-  color: #6b7280;
+  color: var(--muted-foreground);
 }
-
-.prose :where(code):not(:where([class~="not-prose"] *)) {
-  background-color: #f3f4f6;
-  color: #e11d48;
+.prose code {
+  background-color: var(--muted);
+  color: var(--destructive);
   padding: 0.2em 0.4em;
   border-radius: 0.25rem;
   font-size: 0.875em;
   font-family: "Courier New", monospace;
 }
-
-.prose :where(pre):not(:where([class~="not-prose"] *)) {
+.prose pre {
   background-color: #1f2937;
   color: #f9fafb;
   padding: 1em;
@@ -320,46 +345,37 @@ html {
   overflow-x: auto;
   margin: 1.5em 0;
 }
-
-.prose :where(pre code):not(:where([class~="not-prose"] *)) {
+.prose pre code {
   background-color: transparent;
   color: inherit;
   padding: 0;
-  font-size: 0.875em;
 }
-
-.prose :where(img):not(:where([class~="not-prose"] *)) {
-  margin-top: 2em;
-  margin-bottom: 2em;
+.prose img {
+  margin: 2em 0;
   border-radius: 0.5rem;
 }
-
-.prose :where(hr):not(:where([class~="not-prose"] *)) {
+.prose hr {
   border: 0;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--border);
   margin: 3em 0;
 }
-
-.prose :where(table):not(:where([class~="not-prose"] *)) {
+.prose table {
   width: 100%;
   border-collapse: collapse;
   margin: 2em 0;
 }
-
-.prose :where(th):not(:where([class~="not-prose"] *)) {
-  background-color: #f9fafb;
+.prose th {
+  background-color: var(--muted);
   padding: 0.75em;
   text-align: left;
   font-weight: 600;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
 }
-
-.prose :where(td):not(:where([class~="not-prose"] *)) {
+.prose td {
   padding: 0.75em;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--border);
 }
-
 .prose-lg {
   font-size: 1.125rem;
-  line-height: 1.7777778;
+  line-height: 1.78;
 }
