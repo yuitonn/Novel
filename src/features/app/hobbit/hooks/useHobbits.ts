@@ -7,7 +7,6 @@ import useSWR, { useSWRConfig } from "swr";
 
 /**
  * useHobbits - Hobbit管理カスタムフック（SWR版）
- * Requirements: 4.3, 4.4
  */
 export const useHobbits = (projectId?: string) => {
   const { user, session } = useSupabaseAuth();
@@ -27,7 +26,7 @@ export const useHobbits = (projectId?: string) => {
       hobbit: Hobbit,
       designData?: Array<{ title: string; items: string[] }>
     ) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const created = await hobbitApi.create(hobbit);
@@ -57,7 +56,7 @@ export const useHobbits = (projectId?: string) => {
 
   const updateHobbit = useCallback(
     async (id: string, updates: Partial<Hobbit>) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await hobbitApi.update(id, updates);
@@ -80,7 +79,7 @@ export const useHobbits = (projectId?: string) => {
 
   const deleteHobbit = useCallback(
     async (id: string) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await hobbitApi.delete(id);

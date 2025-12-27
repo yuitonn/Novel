@@ -7,7 +7,6 @@ import useSWR from "swr";
 
 /**
  * useDesigns - Design管理カスタムフック（SWR版）
- * Requirements: 4.5, 4.6
  */
 export const useDesigns = (hobbitId?: string) => {
   const { user, session } = useSupabaseAuth();
@@ -23,7 +22,7 @@ export const useDesigns = (hobbitId?: string) => {
 
   const createDesign = useCallback(
     async (design: Design) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await designApi.create(design);
@@ -42,7 +41,7 @@ export const useDesigns = (hobbitId?: string) => {
 
   const updateDesign = useCallback(
     async (id: string, updates: Partial<Design>) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await designApi.update(id, updates);
@@ -65,7 +64,7 @@ export const useDesigns = (hobbitId?: string) => {
 
   const deleteDesign = useCallback(
     async (id: string) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await designApi.delete(id);
@@ -86,7 +85,7 @@ export const useDesigns = (hobbitId?: string) => {
     async (targetHobbitId: string) => {
       if (targetHobbitId !== hobbitId) return;
 
-      // 楽観的更新
+
       await mutate(
         async () => {
           await designApi.deleteByHobbitId(targetHobbitId);

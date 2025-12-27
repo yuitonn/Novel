@@ -5,7 +5,6 @@ const logoImage = "/images/logo.png";
 
 /**
  * PrivacyPolicy - プライバシーポリシーコンポーネント
- * Requirements: 6.2, 6.3
  */
 export function PrivacyPolicy() {
   const { goBack } = useAppNavigation();

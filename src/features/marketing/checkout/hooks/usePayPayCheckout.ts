@@ -3,7 +3,6 @@ import { useState } from "react";
 
 /**
  * usePayPayCheckout - PayPayチェックアウトロジックカスタムフック
- * Requirements: 5.2, 5.3, 5.4
  */
 export const usePayPayCheckout = () => {
   const { getPlan, goToApp, goToPricing } = useAppNavigation();

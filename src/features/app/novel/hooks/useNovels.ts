@@ -8,7 +8,6 @@ import { useHobbits } from "../../hobbit/hooks/useHobbits";
 
 /**
  * useNovels - Novel管理カスタムフック（SWR版）
- * Requirements: 4.7, 4.8
  */
 export const useNovels = (projectId?: string) => {
   const { user, session } = useSupabaseAuth();
@@ -31,7 +30,7 @@ export const useNovels = (projectId?: string) => {
 
   const createNovel = useCallback(
     async (novel: Novel) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await novelApi.create(novel);
@@ -56,7 +55,7 @@ export const useNovels = (projectId?: string) => {
 
   const updateNovel = useCallback(
     async (id: string, updates: Partial<Novel>) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await novelApi.update(id, updates);
@@ -79,7 +78,7 @@ export const useNovels = (projectId?: string) => {
 
   const deleteNovel = useCallback(
     async (id: string) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await novelApi.delete(id);

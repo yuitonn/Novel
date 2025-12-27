@@ -5,7 +5,6 @@ const logoImage = "/images/logo.png";
 
 /**
  * TermsOfService - 利用規約コンポーネント
- * Requirements: 6.1, 6.3
  */
 export function TermsOfService() {
   const { goBack } = useAppNavigation();

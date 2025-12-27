@@ -8,7 +8,6 @@ import useSWR from "swr";
 
 /**
  * useProjects - プロジェクト管理カスタムフック（SWR版）
- * Requirements: 4.1, 4.2
  */
 export const useProjects = () => {
   const { user, session } = useSupabaseAuth();
@@ -34,7 +33,7 @@ export const useProjects = () => {
         updatedAt: Date.now(),
       };
 
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const created = await projectApi.create(user.id, data);
@@ -61,7 +60,7 @@ export const useProjects = () => {
       const previousProject = projects.find((p) => p.id === id);
       if (!previousProject) return;
 
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await projectApi.update(id, updates);
@@ -84,7 +83,7 @@ export const useProjects = () => {
 
   const deleteProject = useCallback(
     async (id: string) => {
-      // 楽観的更新
+
       await mutate(
         async (current) => {
           const success = await projectApi.delete(id);

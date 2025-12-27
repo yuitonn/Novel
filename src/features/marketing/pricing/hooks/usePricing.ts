@@ -3,7 +3,6 @@ import { useState } from "react";
 
 /**
  * usePricing - 料金プラン選択ロジックカスタムフック
- * Requirements: 4.1, 4.2
  */
 export const usePricing = () => {
   const { goToCheckout, goToLanding } = useAppNavigation();

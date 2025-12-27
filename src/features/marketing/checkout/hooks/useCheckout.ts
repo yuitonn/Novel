@@ -3,7 +3,6 @@ import { useState } from "react";
 
 /**
  * useCheckout - チェックアウトロジックカスタムフック
- * Requirements: 5.1, 5.3, 5.4
  */
 export const useCheckout = () => {
   const { getPlan, goToApp, goToPricing, goToTerms, goToPrivacy } =

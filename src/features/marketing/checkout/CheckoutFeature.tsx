@@ -9,7 +9,6 @@ import { useCheckout } from "./hooks/useCheckout";
 
 /**
  * CheckoutFeature - クレジットカード決済機能コンポーネント
- * Requirements: 5.1, 5.3, 5.4
  */
 export function CheckoutFeature() {
   const checkout = useCheckout();

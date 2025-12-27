@@ -4,7 +4,6 @@ import { usePayPayCheckout } from "./hooks/usePayPayCheckout";
 
 /**
  * PayPayCheckoutFeature - PayPay決済機能コンポーネント
- * Requirements: 5.2, 5.3, 5.4
  */
 export function PayPayCheckoutFeature() {
   const checkout = usePayPayCheckout();
