@@ -1,6 +1,8 @@
 # 📖 API リファレンス
 
-このプロジェクトで使用する全ての関数・フック・定数の一覧です。
+> **このドキュメントの目的**: 使用可能な関数・フック・定数を一覧で確認する
+>
+> **前提**: [README.md](./README.md) と [architecture-guide.md](./architecture-guide.md) を先に読んでください
 
 ---
 
@@ -514,6 +516,9 @@ interface Novel {
 
 ## 🔗 関連ドキュメント
 
-- [アーキテクチャガイド](./architecture-guide.md) - 設計思想
-- [SWR + Supabase ガイド](./swr-supabase-guide.md) - 楽観的更新の詳細
-- [Supabase認証デッドロックガイド](./supabase-auth-deadlock-guide.md) - 認証の注意点
+| ドキュメント                                                         | 内容                   |
+| -------------------------------------------------------------------- | ---------------------- |
+| [README.md](./README.md)                                             | 目次・クイックスタート |
+| [architecture-guide.md](./architecture-guide.md)                     | 設計思想・データフロー |
+| [swr-supabase-guide.md](./swr-supabase-guide.md)                     | 楽観的更新の詳細       |
+| [supabase-auth-deadlock-guide.md](./supabase-auth-deadlock-guide.md) | 認証の注意点           |
