@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMatrixContext } from "../context/MatrixContext";
 import { useDraggable } from "../hooks/useDraggable";
 import { useTooltip } from "../hooks/useTooltip";
@@ -15,11 +15,11 @@ const KEYBOARD_STEP = 2; // 矢印キーでの移動量（%）
  */
 export function Marker<T = unknown>({
   id,
-  position: initialPosition,
-  zoneId,
+  position: externalPosition,
+  areaId: externalAreaId,
   data,
   onPositionChange,
-  onZoneChange,
+  onAreaChange,
   onDragEnd,
   onClick,
   tooltip,
@@ -35,19 +35,45 @@ export function Marker<T = unknown>({
   hoverStyle,
 }: MarkerProps<T>) {
   const markerRef = useRef<HTMLDivElement>(null);
-  const { canvasRef, getZoneFromPosition, getDefaultPosition, setIsDragging } =
+  const { canvasRef, getAreaFromPosition, getDefaultPosition, setIsDragging } =
     useMatrixContext();
 
-  // 位置の状態管理
-  const [currentPosition, setCurrentPosition] = useState<Position>(() => {
-    if (initialPosition) return initialPosition;
-    if (zoneId) return getDefaultPosition(zoneId);
+  // 位置の状態管理（初期値のみ外部から取得、以降は内部管理）
+  const [internalPosition, setInternalPosition] = useState<Position>(() => {
+    if (externalPosition) return externalPosition;
+    if (externalAreaId) return getDefaultPosition(externalAreaId);
     return { x: 50, y: 50 };
   });
 
-  const [currentZoneId, setCurrentZoneId] = useState<string | undefined>(
-    zoneId
+  // 外部からのposition変更を反映（ドラッグ中は無視、かつ明示的に異なる場合のみ）
+  const isDraggingRef = useRef(false);
+  const lastExternalPositionRef = useRef(externalPosition);
+
+  useEffect(() => {
+    // 初回レンダリング後、外部位置が明示的に変更された場合のみ反映
+    // ドラッグ中は無視
+    if (
+      externalPosition &&
+      !isDraggingRef.current &&
+      lastExternalPositionRef.current !== externalPosition &&
+      (lastExternalPositionRef.current?.x !== externalPosition.x ||
+        lastExternalPositionRef.current?.y !== externalPosition.y)
+    ) {
+      setInternalPosition(externalPosition);
+    }
+    lastExternalPositionRef.current = externalPosition;
+  }, [externalPosition]);
+
+  const [currentAreaId, setCurrentAreaId] = useState<string | undefined>(
+    externalAreaId
   );
+
+  // 外部からのareaId変更を反映
+  useEffect(() => {
+    if (externalAreaId) {
+      setCurrentAreaId(externalAreaId);
+    }
+  }, [externalAreaId]);
 
   const [isHovered, setIsHovered] = useState(false);
 
@@ -60,39 +86,42 @@ export function Marker<T = unknown>({
         y: Math.max(0, Math.min(100, newPosition.y)),
       };
 
-      setCurrentPosition(clampedPosition);
+      setInternalPosition(clampedPosition);
       onPositionChange?.(clampedPosition);
 
-      // ゾーン変更チェック
-      const newZoneId = getZoneFromPosition(clampedPosition);
-      if (newZoneId && newZoneId !== currentZoneId) {
-        onZoneChange?.(newZoneId, currentZoneId ?? "");
-        setCurrentZoneId(newZoneId);
+      // エリア変更チェック
+      const newAreaId = getAreaFromPosition(clampedPosition);
+      if (newAreaId && newAreaId !== currentAreaId) {
+        onAreaChange?.(newAreaId, currentAreaId ?? "");
+        setCurrentAreaId(newAreaId);
       }
     },
-    [currentZoneId, getZoneFromPosition, onPositionChange, onZoneChange]
+    [currentAreaId, getAreaFromPosition, onPositionChange, onAreaChange]
   );
 
   // ドラッグ開始ハンドラ
   const handleDragStart = useCallback(() => {
+    isDraggingRef.current = true;
     setIsDragging(true);
   }, [setIsDragging]);
 
   // ドラッグ終了ハンドラ
   const handleDragEndInternal = useCallback(() => {
+    isDraggingRef.current = false;
     setIsDragging(false);
     onDragEnd?.();
   }, [setIsDragging, onDragEnd]);
 
   // ドラッグ処理
-  const { isDragging, handleMouseDown } = useDraggable({
-    elementRef: markerRef,
-    containerRef: canvasRef,
-    onPositionChange: handlePositionChange,
-    onDragStart: handleDragStart,
-    onDragEnd: handleDragEndInternal,
-    disabled,
-  });
+  const { isDragging, handleMouseDown, hasDraggedRef, dragEndTimeRef } =
+    useDraggable({
+      elementRef: markerRef,
+      containerRef: canvasRef,
+      onPositionChange: handlePositionChange,
+      onDragStart: handleDragStart,
+      onDragEnd: handleDragEndInternal,
+      disabled,
+    });
 
   // ツールチップ処理
   const { showTooltip, tooltipPosition, handleShowTooltip, handleHideTooltip } =
@@ -112,13 +141,22 @@ export function Marker<T = unknown>({
     handleHideTooltip();
   }, [handleHideTooltip]);
 
-  // クリックハンドラ
+  // クリックハンドラ（ドラッグ終了直後は無視）
   const handleClick = useCallback(
     (e: React.MouseEvent) => {
       e.stopPropagation();
+      // 実際にドラッグ（移動）が発生した場合はクリックを無視
+      if (hasDraggedRef.current) {
+        return;
+      }
+      // ドラッグ終了直後（150ms以内）のクリックは無視
+      const timeSinceDragEnd = Date.now() - (dragEndTimeRef.current ?? 0);
+      if (timeSinceDragEnd < 150) {
+        return;
+      }
       onClick?.();
     },
-    [onClick]
+    [onClick, hasDraggedRef, dragEndTimeRef]
   );
 
   // キーボードハンドラ
@@ -153,11 +191,11 @@ export function Marker<T = unknown>({
 
       e.preventDefault();
       handlePositionChange({
-        x: currentPosition.x + dx,
-        y: currentPosition.y + dy,
+        x: internalPosition.x + dx,
+        y: internalPosition.y + dy,
       });
     },
-    [disabled, currentPosition, handlePositionChange, onClick]
+    [disabled, internalPosition, handlePositionChange, onClick]
   );
 
   // ツールチップコンテンツの解決
@@ -175,8 +213,8 @@ export function Marker<T = unknown>({
 
   const markerStyle: CSSProperties = {
     position: "absolute",
-    left: `${currentPosition.x}%`,
-    top: `${currentPosition.y}%`,
+    left: `${internalPosition.x}%`,
+    top: `${internalPosition.y}%`,
     transform: `translate(-50%, -50%) ${scaleTransform}`.trim(),
     width: size,
     height: size,

@@ -7,13 +7,13 @@ import {
   useRef,
   useState,
 } from "react";
-import { useZoneDetection } from "../hooks/useZoneDetection";
-import type { GridConfig, MatrixContextValue, ZoneConfig } from "../types";
+import { useAreaDetection } from "../hooks/useAreaDetection";
+import type { AreaConfig, GridConfig, MatrixContextValue } from "../types";
 
 const MatrixContext = createContext<MatrixContextValue | null>(null);
 
 interface MatrixProviderProps {
-  zones: ZoneConfig[];
+  areas: AreaConfig[];
   grid: GridConfig | null;
   dragEndClickDelay?: number;
   children: ReactNode;
@@ -23,7 +23,7 @@ interface MatrixProviderProps {
  * MatrixProvider - MatrixContextを提供するプロバイダー
  */
 export function MatrixProvider({
-  zones,
+  areas,
   grid,
   dragEndClickDelay = 0,
   children,
@@ -32,8 +32,8 @@ export function MatrixProvider({
   const [isDragging, setIsDraggingState] = useState(false);
   const dragEndTimeRef = useRef<number>(0);
 
-  const { getZoneFromPosition, getDefaultPosition } = useZoneDetection({
-    zones,
+  const { getAreaFromPosition, getDefaultPosition } = useAreaDetection({
+    areas,
     grid,
   });
 
@@ -49,8 +49,8 @@ export function MatrixProvider({
     () => ({
       canvasRef,
       grid,
-      zones,
-      getZoneFromPosition,
+      areas,
+      getAreaFromPosition,
       getDefaultPosition,
       isDragging,
       setIsDragging,
@@ -59,8 +59,8 @@ export function MatrixProvider({
     }),
     [
       grid,
-      zones,
-      getZoneFromPosition,
+      areas,
+      getAreaFromPosition,
       getDefaultPosition,
       isDragging,
       setIsDragging,

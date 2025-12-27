@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
-import type { ZoneProps } from "../types";
+import type { AreaProps } from "../types";
 
 /**
- * Zone - マトリクスの各ゾーンを表示するコンポーネント
+ * Area - マトリクスの各エリアを表示するコンポーネント
  */
-export function Zone({ config, className = "", style, children }: ZoneProps) {
-  const zoneStyle: CSSProperties = {
+export function Area({ config, className = "", style, children }: AreaProps) {
+  const areaStyle: CSSProperties = {
     backgroundColor: config.backgroundColor ?? "transparent",
     position: "relative",
     display: "flex",
@@ -24,9 +24,9 @@ export function Zone({ config, className = "", style, children }: ZoneProps) {
 
   return (
     <div
-      className={`react-matrix-canvas-zone ${className}`}
-      style={zoneStyle}
-      data-zone-id={config.id}
+      className={`react-matrix-canvas-area ${className}`}
+      style={areaStyle}
+      data-area-id={config.id}
     >
       {children ??
         (config.label && <span style={labelStyle}>{config.label}</span>)}

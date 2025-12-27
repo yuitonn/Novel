@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   Position,
   UseDraggableOptions,
@@ -16,12 +16,17 @@ export function useDraggable({
   disabled = false,
 }: UseDraggableOptions): UseDraggableReturn {
   const [isDragging, setIsDragging] = useState(false);
+  // 実際にドラッグ（移動）が発生したかを追跡
+  const hasDraggedRef = useRef(false);
+  // ドラッグ終了時刻を記録
+  const dragEndTimeRef = useRef(0);
 
   const handleMouseDown = useCallback(
     (e: React.MouseEvent) => {
       if (disabled) return;
       e.stopPropagation();
       e.preventDefault();
+      hasDraggedRef.current = false;
       setIsDragging(true);
       onDragStart?.();
     },
@@ -34,6 +39,9 @@ export function useDraggable({
     const handleMouseMove = (e: MouseEvent) => {
       const container = containerRef.current;
       if (!container) return;
+
+      // 移動が発生したことを記録
+      hasDraggedRef.current = true;
 
       const rect = container.getBoundingClientRect();
 
@@ -49,6 +57,7 @@ export function useDraggable({
 
     const handleMouseUp = () => {
       setIsDragging(false);
+      dragEndTimeRef.current = Date.now();
       onDragEnd?.();
     };
 
@@ -64,6 +73,8 @@ export function useDraggable({
   return {
     isDragging,
     handleMouseDown,
+    hasDraggedRef,
+    dragEndTimeRef,
   };
 }
 

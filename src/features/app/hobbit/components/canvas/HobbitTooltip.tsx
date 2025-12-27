@@ -1,11 +1,10 @@
 import type { Hobbit } from "@/types";
 import { Eye, Sparkles, Trash2 } from "lucide-react";
 import { createPortal } from "react-dom";
-import type { TooltipPosition } from "../hooks/useTooltip";
 
 interface HobbitTooltipProps {
   hobbit: Hobbit;
-  position: TooltipPosition;
+  position: { top: number; left: number };
   onSelect: () => void;
   onDelete: () => void;
   onComplete: () => void;
@@ -52,7 +51,6 @@ export function HobbitTooltip({
       }}
     >
       <div className="p-3">
-        {/* ヘッダー */}
         <div className="mb-2 flex items-start justify-between">
           <h4 className="pr-2 text-sm tracking-wide text-gray-900">
             {hobbit.title}
@@ -64,14 +62,12 @@ export function HobbitTooltip({
           )}
         </div>
 
-        {/* 説明 */}
         {hobbit.description && (
           <p className="mb-3 text-xs leading-relaxed tracking-wide text-gray-600">
             {hobbit.description}
           </p>
         )}
 
-        {/* Leave Action エリアのボタン */}
         {hobbit.area === "leave_action" && (
           <LeaveActionButtons
             status={hobbit.status}
@@ -80,12 +76,10 @@ export function HobbitTooltip({
           />
         )}
 
-        {/* Hold Delete エリアのボタン */}
         {hobbit.area === "hold_delete" && (
           <HoldDeleteButtons onHoldDelete={onHoldDelete} />
         )}
 
-        {/* Design/Action エリアのボタン */}
         {!isChecklistArea && (
           <DefaultButtons onSelect={onSelect} onDelete={onDelete} />
         )}

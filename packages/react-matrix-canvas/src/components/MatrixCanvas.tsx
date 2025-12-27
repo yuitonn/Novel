@@ -5,22 +5,22 @@ import {
   useMatrixContextOptional,
 } from "../context/MatrixContext";
 import type {
+  AreaConfig,
   GridConfig,
   MatrixCanvasProps,
   Position,
-  ZoneConfig,
 } from "../types";
-import { Zone } from "./Zone";
+import { Area } from "./Area";
 
 /**
  * MatrixCanvas - マトリクスキャンバスのメインコンポーネント
  */
 export function MatrixCanvas({
-  zones = [],
+  areas = [],
   grid,
   onCanvasClick,
   dragEndClickDelay = 0,
-  renderZone,
+  renderArea,
   className = "",
   style,
   children,
@@ -28,25 +28,25 @@ export function MatrixCanvas({
   // グリッド設定の自動計算
   const computedGrid = useMemo<GridConfig | null>(() => {
     if (grid) return grid;
-    if (zones.length === 0) return null;
+    if (areas.length === 0) return null;
 
-    // ゾーンから最大行・列を計算
-    const maxRow = Math.max(...zones.map((z) => z.position.row)) + 1;
-    const maxCol = Math.max(...zones.map((z) => z.position.col)) + 1;
+    // エリアから最大行・列を計算
+    const maxRow = Math.max(...areas.map((a) => a.position.row)) + 1;
+    const maxCol = Math.max(...areas.map((a) => a.position.col)) + 1;
     return { rows: maxRow, cols: maxCol };
-  }, [grid, zones]);
+  }, [grid, areas]);
 
   return (
     <MatrixProvider
-      zones={zones}
+      areas={areas}
       grid={computedGrid}
       dragEndClickDelay={dragEndClickDelay}
     >
       <MatrixCanvasInner
-        zones={zones}
+        areas={areas}
         grid={computedGrid}
         onCanvasClick={onCanvasClick}
-        renderZone={renderZone}
+        renderArea={renderArea}
         className={className}
         style={style}
       >
@@ -57,20 +57,20 @@ export function MatrixCanvas({
 }
 
 interface MatrixCanvasInnerProps {
-  zones: ZoneConfig[];
+  areas: AreaConfig[];
   grid: GridConfig | null;
-  onCanvasClick?: (position: Position, zoneId: string | null) => void;
-  renderZone?: (zone: ZoneConfig) => React.ReactNode;
+  onCanvasClick?: (position: Position, areaId: string | null) => void;
+  renderArea?: (area: AreaConfig) => React.ReactNode;
   className: string;
   style?: CSSProperties;
   children?: React.ReactNode;
 }
 
 function MatrixCanvasInner({
-  zones,
+  areas,
   grid,
   onCanvasClick,
-  renderZone,
+  renderArea,
   className,
   style,
   children,
@@ -112,8 +112,8 @@ function MatrixCanvasInner({
         y: Math.max(0, Math.min(100, y)),
       };
 
-      const zoneId = context?.getZoneFromPosition(position) ?? null;
-      onCanvasClick(position, zoneId);
+      const areaId = context?.getAreaFromPosition(position) ?? null;
+      onCanvasClick(position, areaId);
     },
     [onCanvasClick, context]
   );
@@ -130,21 +130,19 @@ function MatrixCanvasInner({
   const canvasStyle: CSSProperties = {
     position: "relative",
     width: "100%",
-    height: "100%",
-    minHeight: "300px",
     ...gridStyle,
     ...style,
   };
 
-  // ゾーンをグリッド位置でソート
-  const sortedZones = useMemo(() => {
-    return [...zones].sort((a, b) => {
+  // エリアをグリッド位置でソート
+  const sortedAreas = useMemo(() => {
+    return [...areas].sort((a, b) => {
       if (a.position.row !== b.position.row) {
         return a.position.row - b.position.row;
       }
       return a.position.col - b.position.col;
     });
-  }, [zones]);
+  }, [areas]);
 
   // canvasRefをcontextに渡す（MatrixProviderで使用）
   if (context && canvasRef.current) {
@@ -162,8 +160,8 @@ function MatrixCanvasInner({
       role="application"
       aria-label="Matrix Canvas"
     >
-      {sortedZones.map((zone) =>
-        renderZone ? renderZone(zone) : <Zone key={zone.id} config={zone} />
+      {sortedAreas.map((area) =>
+        renderArea ? renderArea(area) : <Area key={area.id} config={area} />
       )}
       {children}
     </div>

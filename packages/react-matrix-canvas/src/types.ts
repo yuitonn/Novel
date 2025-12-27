@@ -21,10 +21,10 @@ export interface GridConfig {
 }
 
 /**
- * ZoneConfig - ゾーン設定
+ * AreaConfig - エリア設定
  */
-export interface ZoneConfig {
-  /** ゾーンID */
+export interface AreaConfig {
+  /** エリアID */
   id: string;
   /** 表示ラベル */
   label?: string;
@@ -40,16 +40,16 @@ export interface ZoneConfig {
  * MatrixCanvasProps - MatrixCanvasコンポーネントのProps
  */
 export interface MatrixCanvasProps {
-  /** ゾーン設定（省略時はゾーンなしのフリーキャンバス） */
-  zones?: ZoneConfig[];
-  /** グリッド設定（省略時はゾーン数から自動計算） */
+  /** エリア設定（省略時はエリアなしのフリーキャンバス） */
+  areas?: AreaConfig[];
+  /** グリッド設定（省略時はエリア数から自動計算） */
   grid?: GridConfig;
   /** キャンバスクリック時のコールバック */
-  onCanvasClick?: (position: Position, zoneId: string | null) => void;
+  onCanvasClick?: (position: Position, areaId: string | null) => void;
   /** ドラッグ終了後のクリック無効化時間（ms）- デフォルト: 0 */
   dragEndClickDelay?: number;
-  /** カスタムゾーンレンダリング */
-  renderZone?: (zone: ZoneConfig) => ReactNode;
+  /** カスタムエリアレンダリング */
+  renderArea?: (area: AreaConfig) => ReactNode;
   /** カスタムクラス名 */
   className?: string;
   /** カスタムスタイル */
@@ -66,14 +66,14 @@ export interface MarkerProps<T = unknown> {
   id: string;
   /** 位置（0-100%） */
   position?: Position;
-  /** 所属ゾーンID（ゾーンなしの場合は省略可） */
-  zoneId?: string;
+  /** 所属エリアID（エリアなしの場合は省略可） */
+  areaId?: string;
   /** マーカーに紐づくデータ */
   data?: T;
   /** 位置変更時のコールバック */
   onPositionChange?: (position: Position) => void;
-  /** ゾーン変更時のコールバック */
-  onZoneChange?: (newZoneId: string, oldZoneId: string) => void;
+  /** エリア変更時のコールバック */
+  onAreaChange?: (newAreaId: string, oldAreaId: string) => void;
   /** ドラッグ終了時のコールバック */
   onDragEnd?: () => void;
   /** クリック時のコールバック */
@@ -108,11 +108,11 @@ export interface MarkerProps<T = unknown> {
 }
 
 /**
- * ZoneProps - Zoneコンポーネントのprops
+ * AreaProps - Areaコンポーネントのprops
  */
-export interface ZoneProps {
-  /** ゾーン設定 */
-  config: ZoneConfig;
+export interface AreaProps {
+  /** エリア設定 */
+  config: AreaConfig;
   /** カスタムクラス名 */
   className?: string;
   /** カスタムスタイル */
@@ -149,12 +149,12 @@ export interface MatrixContextValue {
   canvasRef: RefObject<HTMLDivElement | null>;
   /** グリッド設定 */
   grid: GridConfig | null;
-  /** ゾーン設定 */
-  zones: ZoneConfig[];
-  /** 座標からゾーンIDを取得 */
-  getZoneFromPosition: (position: Position) => string | null;
-  /** ゾーンのデフォルト位置を取得 */
-  getDefaultPosition: (zoneId: string, index?: number) => Position;
+  /** エリア設定 */
+  areas: AreaConfig[];
+  /** 座標からエリアIDを取得 */
+  getAreaFromPosition: (position: Position) => string | null;
+  /** エリアのデフォルト位置を取得 */
+  getDefaultPosition: (areaId: string, index?: number) => Position;
   /** ドラッグ中かどうか */
   isDragging: boolean;
   /** ドラッグ状態を設定 */
@@ -191,6 +191,10 @@ export interface UseDraggableReturn {
   isDragging: boolean;
   /** mousedownイベントハンドラ */
   handleMouseDown: (e: React.MouseEvent) => void;
+  /** 実際にドラッグ（移動）が発生したかを追跡するref */
+  hasDraggedRef: React.RefObject<boolean>;
+  /** ドラッグ終了時刻を記録するref */
+  dragEndTimeRef: React.RefObject<number>;
 }
 
 /**

@@ -1,7 +1,7 @@
+export {
+  getAreaFromPositionPure,
+  getDefaultPositionPure,
+  useAreaDetection,
+} from "./useAreaDetection";
 export { clampPosition, useDraggable } from "./useDraggable";
 export { useTooltip } from "./useTooltip";
-export {
-  getDefaultPositionPure,
-  getZoneFromPositionPure,
-  useZoneDetection,
-} from "./useZoneDetection";

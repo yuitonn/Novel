@@ -1,13 +1,13 @@
 // Components
+export { Area } from "./components/Area";
 export { Marker } from "./components/Marker";
 export { MatrixCanvas } from "./components/MatrixCanvas";
 export { Tooltip } from "./components/Tooltip";
-export { Zone } from "./components/Zone";
 
 // Hooks
+export { useAreaDetection } from "./hooks/useAreaDetection";
 export { useDraggable } from "./hooks/useDraggable";
 export { useTooltip } from "./hooks/useTooltip";
-export { useZoneDetection } from "./hooks/useZoneDetection";
 
 // Context
 export {
@@ -18,6 +18,8 @@ export {
 
 // Types
 export type {
+  AreaConfig,
+  AreaProps,
   GridConfig,
   MarkerProps,
   MatrixCanvasProps,
@@ -28,6 +30,4 @@ export type {
   UseDraggableReturn,
   UseTooltipOptions,
   UseTooltipReturn,
-  ZoneConfig,
-  ZoneProps,
 } from "./types";

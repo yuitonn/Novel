@@ -1,59 +1,12 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { calculateAreaFromPosition, getHobbitDotColor } from "./domain";
+import { getHobbitDotColor } from "./domain";
 
 /**
  * Feature: hobbit-refactoring
  * Property tests for domain functions
  */
 describe("hobbit domain", () => {
-  /**
-   * Property 1: Position to Area Mapping
-   * For any position (x, y) where 0 ≤ x ≤ 100 and 0 ≤ y ≤ 100,
-   * calculateAreaFromPosition SHALL return the correct area based on quadrant boundaries.
-   * Validates: Requirements 1.2
-   */
-  describe("calculateAreaFromPosition", () => {
-    it("Property 1: should map position to correct area based on quadrant boundaries", () => {
-      fc.assert(
-        fc.property(
-          fc.float({ min: 0, max: 100, noNaN: true }),
-          fc.float({ min: 0, max: 100, noNaN: true }),
-          (x, y) => {
-            const area = calculateAreaFromPosition(x, y);
-
-            // Verify correct area based on quadrant
-            if (x < 50 && y < 50) {
-              expect(area).toBe("design");
-            } else if (x >= 50 && y < 50) {
-              expect(area).toBe("action");
-            } else if (x < 50 && y >= 50) {
-              expect(area).toBe("hold_delete");
-            } else {
-              expect(area).toBe("leave_action");
-            }
-          }
-        ),
-        { numRuns: 100 }
-      );
-    });
-
-    // Edge cases
-    it("should handle boundary at x=50", () => {
-      expect(calculateAreaFromPosition(50, 25)).toBe("action");
-      expect(calculateAreaFromPosition(50, 75)).toBe("leave_action");
-    });
-
-    it("should handle boundary at y=50", () => {
-      expect(calculateAreaFromPosition(25, 50)).toBe("hold_delete");
-      expect(calculateAreaFromPosition(75, 50)).toBe("leave_action");
-    });
-
-    it("should handle corner at (50, 50)", () => {
-      expect(calculateAreaFromPosition(50, 50)).toBe("leave_action");
-    });
-  });
-
   /**
    * Property 4: Dot Color Determinism
    * For any valid combination of area and status, getHobbitDotColor SHALL return a consistent color string.

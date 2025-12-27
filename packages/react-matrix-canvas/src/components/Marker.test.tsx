@@ -2,10 +2,10 @@ import { render } from "@testing-library/react";
 import * as fc from "fast-check";
 import { describe, expect, it, vi } from "vitest";
 import { MatrixProvider } from "../context/MatrixContext";
-import type { ZoneConfig } from "../types";
+import type { AreaConfig } from "../types";
 import { Marker } from "./Marker";
 
-const defaultZones: ZoneConfig[] = [
+const defaultAreas: AreaConfig[] = [
   { id: "top-left", position: { row: 0, col: 0 } },
   { id: "top-right", position: { row: 0, col: 1 } },
   { id: "bottom-left", position: { row: 1, col: 0 } },
@@ -16,7 +16,7 @@ const defaultGrid = { rows: 2, cols: 2 };
 
 function renderWithProvider(ui: React.ReactElement) {
   return render(
-    <MatrixProvider zones={defaultZones} grid={defaultGrid}>
+    <MatrixProvider areas={defaultAreas} grid={defaultGrid}>
       {ui}
     </MatrixProvider>
   );
@@ -37,7 +37,7 @@ describe("Marker", () => {
           fc.float({ min: 0, max: 100, noNaN: true }),
           (x, y) => {
             const { container, unmount } = renderWithProvider(
-              <Marker id="test" position={{ x, y }} zoneId="top-left" />
+              <Marker id="test" position={{ x, y }} areaId="top-left" />
             );
 
             const marker = container.querySelector(
@@ -63,7 +63,7 @@ describe("Marker", () => {
             <Marker
               id="test"
               position={{ x: 50, y: 50 }}
-              zoneId="top-left"
+              areaId="top-left"
               size={size}
             />
           );
@@ -88,7 +88,7 @@ describe("Marker", () => {
             <Marker
               id="test"
               position={{ x: 50, y: 50 }}
-              zoneId="top-left"
+              areaId="top-left"
               color={color}
             />
           );
@@ -108,7 +108,7 @@ describe("Marker", () => {
   describe("Edge cases", () => {
     it("should use default position when not provided", () => {
       const { container } = renderWithProvider(
-        <Marker id="test" zoneId="top-left" />
+        <Marker id="test" areaId="top-left" />
       );
 
       const marker = container.querySelector(
@@ -122,7 +122,7 @@ describe("Marker", () => {
 
     it("should render custom children", () => {
       const { container } = renderWithProvider(
-        <Marker id="test" position={{ x: 50, y: 50 }} zoneId="top-left">
+        <Marker id="test" position={{ x: 50, y: 50 }} areaId="top-left">
           <span data-testid="custom-content">Custom</span>
         </Marker>
       );
@@ -139,7 +139,7 @@ describe("Marker", () => {
         <Marker
           id="test"
           position={{ x: 50, y: 50 }}
-          zoneId="top-left"
+          areaId="top-left"
           onClick={handleClick}
         />
       );
@@ -155,7 +155,7 @@ describe("Marker", () => {
         <Marker
           id="test-marker"
           position={{ x: 50, y: 50 }}
-          zoneId="top-left"
+          areaId="top-left"
         />
       );
 
@@ -170,7 +170,7 @@ describe("Marker", () => {
         <Marker
           id="test"
           position={{ x: 50, y: 50 }}
-          zoneId="top-left"
+          areaId="top-left"
           disabled
         />
       );
@@ -203,7 +203,7 @@ describe("Keyboard navigation", () => {
               <Marker
                 id="test"
                 position={{ x, y }}
-                zoneId="top-left"
+                areaId="top-left"
                 onPositionChange={handlePositionChange}
               />
             );
@@ -236,7 +236,7 @@ describe("Keyboard navigation", () => {
               <Marker
                 id="test"
                 position={{ x, y }}
-                zoneId="top-left"
+                areaId="top-left"
                 onPositionChange={handlePositionChange}
               />
             );
@@ -269,7 +269,7 @@ describe("Keyboard navigation", () => {
               <Marker
                 id="test"
                 position={{ x, y }}
-                zoneId="top-left"
+                areaId="top-left"
                 onPositionChange={handlePositionChange}
               />
             );
@@ -302,7 +302,7 @@ describe("Keyboard navigation", () => {
               <Marker
                 id="test"
                 position={{ x, y }}
-                zoneId="top-left"
+                areaId="top-left"
                 onPositionChange={handlePositionChange}
               />
             );
