@@ -273,11 +273,12 @@ const updateDesign = async (id: string, updates: Partial<Design>) => {
 
 ## 📊 状態管理の使い分け
 
-| 種類             | 技術     | 用途                               |
-| ---------------- | -------- | ---------------------------------- |
-| サーバーステート | SWR      | DB上のデータ（hobbits, designs等） |
-| UIステート       | Zustand  | サイドバー開閉、選択中のID等       |
-| ローカルステート | useState | モーダル開閉、フォーム入力等       |
+| 種類             | 技術                      | 用途                               |
+| ---------------- | ------------------------- | ---------------------------------- |
+| サーバーステート | SWR                       | DB上のデータ（hobbits, designs等） |
+| UIステート       | Zustand                   | サイドバー開閉、選択中のID等       |
+| フォームステート | react-hook-form + zod     | フォーム入力・バリデーション       |
+| ローカルステート | useState / カスタムフック | モーダル開閉、一時的なUI状態       |
 
 ```typescript
 // サーバーステート（SWR）
@@ -286,9 +287,36 @@ const { designs } = useDesigns(hobbitId);
 // UIステート（Zustand）
 const { sidebarOpen } = useAppStore();
 
-// ローカルステート（useState）
-const [isModalOpen, setIsModalOpen] = useState(false);
+// フォームステート（react-hook-form + zod）
+const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+  resolver: zodResolver(schema),
+});
+
+// ローカルステート（カスタムフック）
+const { openModals, openModal, closeModal } = useModalManager();
 ```
+
+### フォーム管理のルール
+
+このプロジェクトでは **全てのフォームは `react-hook-form` + `zod`** で管理する：
+
+```typescript
+// ✅ 正しい: react-hook-form + zod
+const form = useForm<HobbitFormData>({
+  resolver: zodResolver(hobbitSchema),
+  defaultValues: { title: "", description: "" },
+});
+
+// ❌ 間違い: useStateでフォーム管理
+const [title, setTitle] = useState("");
+const [description, setDescription] = useState("");
+```
+
+**メリット:**
+
+- 型安全なバリデーション
+- 一貫したエラーハンドリング
+- パフォーマンス最適化（再レンダリング最小化）
 
 ---
 
