@@ -1,4 +1,9 @@
-import { DangerZone, LogoutSection, ProfileSection } from "./components";
+import {
+  DangerZone,
+  FeedbackSection,
+  LogoutSection,
+  ProfileSection,
+} from "./components";
 import { useSettings } from "./hooks/useSettings";
 
 /**
@@ -34,6 +39,8 @@ export function SettingsFeature() {
             onSave={handleSave}
             onCancel={handleCancelEdit}
           />
+
+          <FeedbackSection />
 
           <LogoutSection
             handleLogout={handleLogout}
