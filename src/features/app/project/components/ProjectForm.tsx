@@ -20,7 +20,7 @@ export function ProjectForm({ onSubmit, onCancel }: ProjectFormProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4 backdrop-blur-sm">
-      <div className="dark:border-dark-border dark:bg-dark-sidebar/95 w-full max-w-lg rounded-3xl border border-white/60 bg-white/95 p-10 shadow-2xl backdrop-blur-md">
+      <div className="dark:border-dark-border dark:bg-dark-sidebar/95 w-full max-w-lg rounded-3xl border border-white/60 bg-white p-10 shadow-2xl backdrop-blur-md">
         <div className="mb-8 flex items-center justify-between">
           <h2 className="dark:text-dark-text tracking-tight text-gray-900">
             新規プロジェクト
