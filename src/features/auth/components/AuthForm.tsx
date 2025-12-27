@@ -142,7 +142,9 @@ interface FormFieldProps {
   label: string;
   type: string;
   placeholder: string;
-  register: ReturnType<UseFormReturn<any>["register"]>;
+  register: ReturnType<
+    UseFormReturn<LoginFormData | SignupFormData>["register"]
+  >;
   error?: string;
 }
 

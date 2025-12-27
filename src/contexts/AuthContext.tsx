@@ -97,13 +97,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 /**
  * useAuthContext - 認証状態のみを取得（内部用）
  */
-export const useAuthContext = () => {
+function useAuthContext() {
   const context = useContext(AuthContext);
   if (!context) {
     throw new Error("useAuthContext must be used within AuthProvider");
   }
   return context;
-};
+}
 
 // 後方互換性のためのエイリアス
-export const useSupabaseAuth = useAuthContext;
+const useSupabaseAuth = useAuthContext;
+
+// eslint-disable-next-line react-refresh/only-export-components
+export { useAuthContext, useSupabaseAuth };

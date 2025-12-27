@@ -44,7 +44,7 @@ export function HobbitForm({
     name: "designs",
   });
 
-  const area = watch("area");
+  const area = watch("area"); // eslint-disable-line react-hooks/incompatible-library
   const designs = watch("designs");
 
   // actionに変更した時にdesignsが空なら初期値を追加
@@ -219,6 +219,8 @@ export function HobbitForm({
   );
 }
 
+import type { Control, UseFormRegister } from "react-hook-form";
+
 function DesignItem({
   designIndex,
   register,
@@ -227,8 +229,8 @@ function DesignItem({
   canRemove,
 }: {
   designIndex: number;
-  register: any;
-  control: any;
+  register: UseFormRegister<HobbitFormData>;
+  control: Control<HobbitFormData>;
   remove: () => void;
   canRemove: boolean;
 }) {

@@ -55,7 +55,7 @@ export function useModalManager(): UseModalManagerReturn {
   );
 
   const openModal = useCallback((type: ModalType) => {
-    setOpenModals((prev) => {
+    setOpenModals(() => {
       // 全てのモーダルを閉じてから指定したモーダルを開く
       const newState = { ...initialState };
       newState[type] = true;

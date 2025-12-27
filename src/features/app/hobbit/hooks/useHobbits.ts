@@ -2,7 +2,7 @@ import { designApi, hobbitApi } from "@/api/supabaseApi";
 import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { swrKeys } from "@/lib/swrConfig";
 import type { Design, Hobbit } from "@/types";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import useSWR, { useSWRConfig } from "swr";
 
 /**
@@ -18,8 +18,8 @@ export const useHobbits = (projectId?: string) => {
     { revalidateOnFocus: false }
   );
 
-  // nullの場合は空配列にフォールバック
-  const hobbits = data ?? [];
+  // nullの場合は空配列にフォールバック（useMemoでメモ化）
+  const hobbits = useMemo(() => data ?? [], [data]);
 
   const createHobbit = useCallback(
     async (

@@ -25,8 +25,8 @@ export const useNovels = (projectId?: string) => {
     { revalidateOnFocus: false }
   );
 
-  // nullの場合は空配列にフォールバック
-  const novels = data ?? [];
+  // nullの場合は空配列にフォールバック（useMemoでメモ化）
+  const novels = useMemo(() => data ?? [], [data]);
 
   const createNovel = useCallback(
     async (novel: Novel) => {

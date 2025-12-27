@@ -1,5 +1,4 @@
 import { useTheme } from "@/hooks/useTheme";
-import type { Project } from "@/types";
 import {
   ListChecks,
   PenTool,
@@ -12,15 +11,10 @@ import { useMemo } from "react";
 
 interface HeaderProps {
   currentView: "project" | "hobbit" | "design" | "novel" | "settings";
-  selectedProject?: Project;
   onAddClick?: () => void;
 }
 
-export function Header({
-  currentView,
-  selectedProject,
-  onAddClick,
-}: HeaderProps) {
+export function Header({ currentView, onAddClick }: HeaderProps) {
   const { isDark } = useTheme();
 
   const getSectionInfo = () => {

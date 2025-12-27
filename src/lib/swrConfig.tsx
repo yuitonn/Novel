@@ -1,10 +1,11 @@
+/* eslint-disable react-refresh/only-export-components */
 import type { ReactNode } from "react";
 import { SWRConfig } from "swr";
 
 /**
  * SWR グローバル設定
  */
-export const SWRProvider = ({ children }: { children: ReactNode }) => {
+function SWRProvider({ children }: { children: ReactNode }) {
   return (
     <SWRConfig
       value={{
@@ -17,7 +18,9 @@ export const SWRProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </SWRConfig>
   );
-};
+}
+
+export { SWRProvider };
 
 // ============================================
 // SWR Keys

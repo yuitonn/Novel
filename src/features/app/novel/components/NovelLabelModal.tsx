@@ -33,7 +33,7 @@ export function NovelLabelModal({
     defaultValues: { note: "" },
   });
 
-  const selectedLabel = watch("label");
+  const selectedLabel = watch("label"); // eslint-disable-line react-hooks/incompatible-library
 
   const onSubmit = (data: NovelLabelFormData) => {
     const newNovel: Novel = {
@@ -54,8 +54,12 @@ export function NovelLabelModal({
   return (
     <ModalOverlay onClose={onClose} zIndex={100001}>
       <ModalContainer size="md">
-        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
-        <div onClick={(e) => e.stopPropagation()}>
+        <div
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.key === "Escape" && onClose()}
+          role="dialog"
+          aria-modal="true"
+        >
           <div className="dark:border-dark-border flex items-center justify-between border-b border-gray-200/50 p-5">
             <div>
               <h2 className="dark:text-dark-text mb-1 text-gray-900">

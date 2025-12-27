@@ -8,7 +8,6 @@ import {
   EyeOff,
   Globe,
   Save,
-  Share2,
   Tag,
   Trash2,
 } from "lucide-react";
@@ -43,7 +42,6 @@ export function NovelDetail({
     cancelEditing,
     togglePreview,
     handleSave,
-    handlePublish,
     handleDelete,
     openDeleteConfirm,
     closeDeleteConfirm,
@@ -64,12 +62,10 @@ export function NovelDetail({
       <ActionButtons
         isEditing={isEditing}
         showPreview={showPreview}
-        isPublished={novel.isPublished}
         onStartEditing={startEditing}
         onCancelEditing={cancelEditing}
         onTogglePreview={togglePreview}
         onSave={handleSave}
-        onPublish={handlePublish}
         onDelete={openDeleteConfirm}
       />
 
@@ -215,24 +211,20 @@ function Header({ novel, hobbit, design, labelColor, onBack }: HeaderProps) {
 interface ActionButtonsProps {
   isEditing: boolean;
   showPreview: boolean;
-  isPublished?: boolean;
   onStartEditing: () => void;
   onCancelEditing: () => void;
   onTogglePreview: () => void;
   onSave: () => void;
-  onPublish: () => void;
   onDelete: () => void;
 }
 
 function ActionButtons({
   isEditing,
   showPreview,
-  isPublished,
   onStartEditing,
   onCancelEditing,
   onTogglePreview,
   onSave,
-  onPublish,
   onDelete,
 }: ActionButtonsProps) {
   return (
@@ -388,24 +380,25 @@ function ContentSection({
   );
 }
 
-function FutureIntegrationInfo() {
-  return (
-    <div className="mt-8 rounded-3xl border border-blue-200/50 bg-gradient-to-r from-blue-50 to-blue-100/50 p-6 shadow-md">
-      <div className="flex items-start gap-4">
-        <Share2 className="mt-1 h-6 w-6 flex-shrink-0 text-blue-600" />
-        <div>
-          <h3 className="mb-2 text-blue-900">
-            外部サービス連携（Coming Soon）
-          </h3>
-          <p className="text-sm leading-relaxed tracking-wide text-blue-700">
-            将来的に、この記事をZenn、Qiita、noteなどの外部サービスに直接投稿できる機能を追加予定です。
-            現在は公開設定のみ利用可能です。
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
+// FutureIntegrationInfo は将来の機能追加時に使用予定
+// function FutureIntegrationInfo() {
+//   return (
+//     <div className="mt-8 rounded-3xl border border-blue-200/50 bg-gradient-to-r from-blue-50 to-blue-100/50 p-6 shadow-md">
+//       <div className="flex items-start gap-4">
+//         <Share2 className="mt-1 h-6 w-6 flex-shrink-0 text-blue-600" />
+//         <div>
+//           <h3 className="mb-2 text-blue-900">
+//             外部サービス連携（Coming Soon）
+//           </h3>
+//           <p className="text-sm leading-relaxed tracking-wide text-blue-700">
+//             将来的に、この記事をZenn、Qiita、noteなどの外部サービスに直接投稿できる機能を追加予定です。
+//             現在は公開設定のみ利用可能です。
+//           </p>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
 
 const MARKDOWN_PLACEHOLDER = `# 記事タイトル
 
