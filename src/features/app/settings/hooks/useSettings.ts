@@ -1,5 +1,6 @@
-import { authApi, profileApi } from "@/api/authApi";
+import { userApi } from "@/api/supabaseApi";
 import { useSupabaseAuth } from "@/contexts/AuthContext";
+import { authApi } from "@/features/auth/api/authApi";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -35,7 +36,7 @@ export function useSettings() {
 
     setIsSaving(true);
     try {
-      await profileApi.update(user.id, { name: data.name.trim() });
+      await userApi.update(user.id, { name: data.name.trim() });
       if (profile) {
         setProfile({ ...profile, name: data.name.trim() });
       }

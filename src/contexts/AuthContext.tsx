@@ -1,5 +1,5 @@
-import { profileApi, type UserProfile } from "@/api/authApi";
 import { supabase } from "@/api/supabase";
+import { userApi, type UserProfile } from "@/api/supabaseApi";
 import type { Session, User } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useState } from "react";
 
@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setTimeout(async () => {
           if (!isMounted) return;
 
-          const existingProfile = await profileApi.fetch(userId);
+          const existingProfile = await userApi.fetch(userId);
           if (!isMounted) return;
 
           if (existingProfile) {
@@ -59,9 +59,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           } else {
             // 初回ログイン時にプロフィールを作成
             const name = metadata?.name || metadata?.full_name || "ユーザー";
-            const success = await profileApi.create(userId, email, name);
+            const success = await userApi.create(userId, email, name);
             if (success && isMounted) {
-              const newProfile = await profileApi.fetch(userId);
+              const newProfile = await userApi.fetch(userId);
               setProfile(newProfile);
             }
           }

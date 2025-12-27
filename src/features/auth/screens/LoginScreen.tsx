@@ -1,5 +1,5 @@
-import { authApi } from "@/api/authApi";
 import { useSupabaseAuth } from "@/contexts/AuthContext";
+import { authApi } from "@/features/auth/api/authApi";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";

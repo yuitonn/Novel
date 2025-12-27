@@ -1,4 +1,4 @@
-import { authApi } from "@/api/authApi";
+import { authApi } from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";

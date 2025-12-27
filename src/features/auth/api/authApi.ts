@@ -1,51 +1,7 @@
-import { supabase } from "./supabase";
-
-export type UserProfile = {
-  id: string;
-  email: string;
-  name: string;
-};
+import { supabase } from "@/api/supabase";
 
 // ============================================
-// Profile API
-// ============================================
-
-export const profileApi = {
-  async fetch(userId: string): Promise<UserProfile | null> {
-    const { data, error } = await supabase
-      .from("users")
-      .select("*")
-      .eq("id", userId)
-      .single();
-
-    if (error) {
-      console.error("Profile fetch error:", error);
-      return null;
-    }
-    return data as UserProfile;
-  },
-
-  async create(userId: string, email: string, name: string): Promise<boolean> {
-    const { error } = await supabase.from("users").insert({
-      id: userId,
-      email,
-      name,
-    });
-    return !error;
-  },
-
-  async update(userId: string, updates: { name?: string }): Promise<void> {
-    const { error } = await supabase
-      .from("users")
-      .update(updates)
-      .eq("id", userId);
-
-    if (error) throw error;
-  },
-};
-
-// ============================================
-// Auth API
+// Auth API - 認証操作（ビジネスロジック込み）
 // ============================================
 
 export const authApi = {

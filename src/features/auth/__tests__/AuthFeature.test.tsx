@@ -22,7 +22,7 @@ vi.mock("@/contexts/AuthContext", () => ({
 }));
 
 // authApiをモック
-vi.mock("@/api/authApi", () => ({
+vi.mock("@/features/auth/api/authApi", () => ({
   authApi: {
     signUp: vi.fn(),
     signIn: vi.fn(),
@@ -33,7 +33,11 @@ vi.mock("@/api/authApi", () => ({
     getAccessToken: vi.fn(),
     resendConfirmationEmail: vi.fn(),
   },
-  profileApi: {
+}));
+
+// supabaseApiをモック
+vi.mock("@/api/supabaseApi", () => ({
+  userApi: {
     fetch: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
