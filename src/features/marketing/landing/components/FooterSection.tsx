@@ -7,7 +7,7 @@ interface FooterSectionProps {
 
 export function FooterSection({ onTerms, onPrivacy }: FooterSectionProps) {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 pb-16 pt-0 md:pb-20">
+    <footer className="relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 pb-12 pt-0 md:pb-16">
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute left-1/4 top-0 h-64 w-64 rounded-full bg-white blur-3xl"></div>
@@ -36,8 +36,8 @@ export function FooterSection({ onTerms, onPrivacy }: FooterSectionProps) {
 
               {/* Legal Links */}
               <div>
-                <h4 className="mb-4 text-base text-white md:text-lg">Legal</h4>
-                <div className="flex flex-col gap-3 text-sm md:text-base">
+                <h4 className="mb-2 text-base text-white md:text-lg">Legal</h4>
+                <div className="flex flex-col gap-2 text-sm md:text-base">
                   <button
                     onClick={(e) => {
                       e.preventDefault();
@@ -58,6 +58,21 @@ export function FooterSection({ onTerms, onPrivacy }: FooterSectionProps) {
                     <span className="text-white">→</span>
                     プライバシーポリシー
                   </button>
+                </div>
+
+                <h4 className="mb-2 mt-6 text-base text-white md:text-lg">
+                  公開ライブラリ
+                </h4>
+                <div className="flex flex-col gap-3 text-sm md:text-base">
+                  <a
+                    href="https://github.com/yuitonn/react-matrix-canvas"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-purple-100 transition-colors duration-200 hover:text-white"
+                  >
+                    <span className="text-white">→</span>
+                    react-matrix-canvas
+                  </a>
                 </div>
               </div>
             </div>
