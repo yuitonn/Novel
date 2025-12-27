@@ -11,8 +11,9 @@
 ├── README.md              ← 今ここ（目次・クイックスタート）
 ├── architecture-guide.md  ← 設計思想・全体像
 ├── api-reference.md       ← 関数・フック一覧
+├── auth-guide.md          ← 認証システムの設計と使い方
 ├── swr-supabase-guide.md  ← SWR・楽観的更新の詳細
-└── supabase-auth-deadlock-guide.md ← 認証の注意点
+└── supabase-auth-deadlock-guide.md ← 認証の注意点（デッドロック）
 ```
 
 ---
@@ -24,8 +25,9 @@
 | 1️⃣   | **このREADME**                                                       | 全体像・クイックスタート | 最初に                             |
 | 2️⃣   | [architecture-guide.md](./architecture-guide.md)                     | 設計思想・データフロー   | 「なぜこう書くの？」と思った時     |
 | 3️⃣   | [api-reference.md](./api-reference.md)                               | 関数・フック一覧         | 「どの関数使えばいい？」と思った時 |
-| 4️⃣   | [swr-supabase-guide.md](./swr-supabase-guide.md)                     | SWR・楽観的更新の詳細    | データ更新処理を書く時             |
-| 5️⃣   | [supabase-auth-deadlock-guide.md](./supabase-auth-deadlock-guide.md) | 認証の注意点             | 認証周りで問題が起きた時           |
+| 4️⃣   | [auth-guide.md](./auth-guide.md)                                     | 認証システムの設計       | 認証機能を実装・修正する時         |
+| 5️⃣   | [swr-supabase-guide.md](./swr-supabase-guide.md)                     | SWR・楽観的更新の詳細    | データ更新処理を書く時             |
+| 6️⃣   | [supabase-auth-deadlock-guide.md](./supabase-auth-deadlock-guide.md) | 認証の注意点             | 認証周りで問題が起きた時           |
 
 ---
 
@@ -94,10 +96,15 @@ src/
 │       ├── action/
 │       └── novel/
 │
-├── lib/
+├── api/                     # API関連
 │   ├── supabase.ts          # Supabaseクライアント
-│   ├── supabase-helpers.ts  # API関数
-│   └── swr-config.tsx       # SWR設定
+│   └── supabaseApi.ts       # API関数
+│
+├── contexts/                # Reactコンテキスト
+│   └── AuthContext.tsx      # 認証コンテキスト
+│
+├── lib/                     # ユーティリティ
+│   └── swrConfig.tsx        # SWR設定
 │
 ├── stores/
 │   └── appStore.ts          # Zustand（UIステートのみ）
@@ -217,6 +224,15 @@ onAuthStateChange((event, session) => {
 - API層（hobbitApi, designApi等）
 - ドメイン関数
 - 型定義
+
+### [auth-guide.md](./auth-guide.md)
+
+- 認証アーキテクチャ（状態と操作の分離）
+- useSupabaseAuth の使い方
+- authApi / profileApi の使い方
+- 画面での実装例
+- 他のフックとの比較
+- AuthContext の内部動作
 
 ### [swr-supabase-guide.md](./swr-supabase-guide.md)
 

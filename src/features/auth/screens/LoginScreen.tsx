@@ -1,5 +1,6 @@
+import { authApi } from "@/api/authApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
-import { useSupabaseAuth } from "@/lib/auth-context";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ import { translateAuthError } from "../utils/translateError";
 
 export function LoginScreen() {
   const { goToLanding, goToApp } = useAppNavigation();
-  const { signIn, signInWithGoogle, user, loading } = useSupabaseAuth();
+  const { user, loading } = useSupabaseAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<LoginFormData>({
@@ -29,7 +30,7 @@ export function LoginScreen() {
   const handleLogin = async (data: LoginFormData) => {
     setIsSubmitting(true);
     try {
-      await signIn(data.email, data.password);
+      await authApi.signIn(data.email, data.password);
       toast.success("ログインしました 🎉");
       setTimeout(() => goToApp(), 100);
     } catch (error) {
@@ -41,7 +42,7 @@ export function LoginScreen() {
   const handleGoogleLogin = async () => {
     setIsSubmitting(true);
     try {
-      await signInWithGoogle();
+      await authApi.signInWithGoogle();
     } catch (error) {
       toast.error(translateAuthError(error));
       setIsSubmitting(false);

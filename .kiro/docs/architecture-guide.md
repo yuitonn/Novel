@@ -71,10 +71,15 @@ src/
 │           └── hooks/
 │               └── useDesigns.ts    # 📦 データ取得・更新（SWR）
 │
-├── lib/
-│   ├── supabase.ts          # Supabaseクライアント
-│   ├── supabase-helpers.ts  # API関数（designApi, hobbitApi等）
-│   └── swr-config.tsx       # SWRグローバル設定
+├── api/                     # API関連
+│   ├── supabase.ts          # Supabaseクライアント初期化
+│   └── supabaseApi.ts       # API関数（hobbitApi, designApi等）
+│
+├── contexts/                # Reactコンテキスト
+│   └── AuthContext.tsx      # 認証コンテキスト
+│
+├── lib/                     # ユーティリティ
+│   └── swrConfig.tsx        # SWRグローバル設定
 │
 └── stores/
     └── appStore.ts          # Zustand（UIステートのみ）
@@ -170,12 +175,12 @@ designApi (API層)
 Supabase (DB)
 ```
 
-### 1️⃣ API層: `supabase-helpers.ts`
+### 1️⃣ API層: `supabaseApi.ts`
 
 一番下のレイヤー。Supabaseと直接やり取りする。
 
 ```typescript
-// src/lib/supabase-helpers.ts
+// src/api/supabaseApi.ts
 
 export const designApi = {
   async update(id: string, updates: Partial<Design>) {
@@ -331,7 +336,7 @@ export function useAction({ designs, onUpdateDesign }: UseActionProps) {
 1. **Feature.tsx** を見る → どのフックを使っているか確認
 2. **hooks/useXxx.ts** を見る → データ取得 or UIロジックか判断
 3. **propsの流れ** を追う → 親から子へどう渡されているか
-4. **supabase-helpers.ts** を見る → 実際のAPI呼び出し内容
+4. **api/supabaseApi.ts** を見る → 実際のAPI呼び出し内容
 
 ---
 

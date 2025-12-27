@@ -6,11 +6,11 @@ import { useSettings } from "./hooks/useSettings";
  */
 export function SettingsFeature() {
   const {
-    name,
-    setName,
+    profileForm,
     email,
     isEditing,
     setIsEditing,
+    isSaving,
     handleSave,
     handleCancelEdit,
     showDeleteConfirm,
@@ -26,13 +26,13 @@ export function SettingsFeature() {
       <div className="mx-auto max-w-3xl">
         <div className="space-y-4 md:space-y-6">
           <ProfileSection
-            name={name}
-            setName={setName}
+            form={profileForm}
             email={email}
             isEditing={isEditing}
             setIsEditing={setIsEditing}
-            handleSave={handleSave}
-            handleCancelEdit={handleCancelEdit}
+            isSaving={isSaving}
+            onSave={handleSave}
+            onCancel={handleCancelEdit}
           />
 
           <LogoutSection

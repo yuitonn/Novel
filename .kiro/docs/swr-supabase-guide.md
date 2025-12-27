@@ -66,7 +66,7 @@ const { data, error, isLoading, mutate } = useSWR(
 #### 🔑 キーの仕組み
 
 ```typescript
-// src/lib/swr-config.tsx
+// src/lib/swrConfig.tsx
 
 export const swrKeys = {
   projects: (userId: string) => `projects-${userId}`,
@@ -96,7 +96,7 @@ user && session && projectId ? swrKeys.hobbits(projectId) : null
 ### 2️⃣ Supabase API（fetcher の中身）
 
 ```typescript
-// src/lib/supabase-helpers.ts
+// src/api/supabaseApi.ts
 
 export const hobbitApi = {
   // 取得
@@ -314,7 +314,7 @@ const updateHobbit = useCallback(
 ### useSWR のオプション
 
 ```typescript
-// src/lib/swr-config.tsx
+// src/lib/swrConfig.tsx
 
 <SWRConfig
   value={{

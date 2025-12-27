@@ -3,23 +3,41 @@ import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-// useSupabaseAuthをモック
-vi.mock("@/lib/auth-context", () => ({
+// useAuthContextをモック（状態のみ）
+vi.mock("@/contexts/AuthContext", () => ({
+  useAuthContext: () => ({
+    user: null,
+    session: null,
+    profile: null,
+    loading: false,
+    setProfile: vi.fn(),
+  }),
   useSupabaseAuth: () => ({
     user: null,
     session: null,
     profile: null,
     loading: false,
+    setProfile: vi.fn(),
+  }),
+}));
+
+// authApiをモック
+vi.mock("@/api/authApi", () => ({
+  authApi: {
     signUp: vi.fn(),
     signIn: vi.fn(),
     signInWithGoogle: vi.fn(),
     signOut: vi.fn(),
-    updateProfile: vi.fn(),
-    refreshProfile: vi.fn(),
-    deleteAccount: vi.fn(),
-    resendConfirmationEmail: vi.fn(),
     resetPassword: vi.fn(),
-  }),
+    deleteAccount: vi.fn(),
+    getAccessToken: vi.fn(),
+    resendConfirmationEmail: vi.fn(),
+  },
+  profileApi: {
+    fetch: vi.fn(),
+    create: vi.fn(),
+    update: vi.fn(),
+  },
 }));
 
 /**

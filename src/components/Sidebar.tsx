@@ -1,5 +1,5 @@
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useProjects } from "@/features/app/project";
-import { useSupabaseAuth } from "@/lib/auth-context";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";

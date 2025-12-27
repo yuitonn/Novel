@@ -1,5 +1,6 @@
+import { authApi } from "@/api/authApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
-import { useSupabaseAuth } from "@/lib/auth-context";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -13,7 +14,7 @@ import { translateAuthError } from "../utils/translateError";
 export function SignupScreen() {
   const navigate = useNavigate();
   const { goToLanding, goToApp } = useAppNavigation();
-  const { signUp, signInWithGoogle, user, loading } = useSupabaseAuth();
+  const { user, loading } = useSupabaseAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<SignupFormData>({
@@ -31,7 +32,7 @@ export function SignupScreen() {
   const handleSignup = async (data: SignupFormData) => {
     setIsSubmitting(true);
     try {
-      await signUp(data.email, data.password, data.name);
+      await authApi.signUp(data.email, data.password, data.name);
       navigate(
         `/auth/email-sent?email=${encodeURIComponent(data.email)}&purpose=signup`
       );
@@ -44,7 +45,7 @@ export function SignupScreen() {
   const handleGoogleLogin = async () => {
     setIsSubmitting(true);
     try {
-      await signInWithGoogle();
+      await authApi.signInWithGoogle();
     } catch (error) {
       toast.error(translateAuthError(error));
       setIsSubmitting(false);

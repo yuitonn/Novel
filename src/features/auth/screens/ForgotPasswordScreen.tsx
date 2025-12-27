@@ -1,4 +1,4 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
+import { authApi } from "@/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
@@ -13,7 +13,6 @@ import { translateAuthError } from "../utils/translateError";
 
 export function ForgotPasswordScreen() {
   const navigate = useNavigate();
-  const { resetPassword } = useSupabaseAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<ForgotPasswordFormData>({
@@ -24,7 +23,7 @@ export function ForgotPasswordScreen() {
   const handleSubmit = async (data: ForgotPasswordFormData) => {
     setIsSubmitting(true);
     try {
-      await resetPassword(data.email);
+      await authApi.resetPassword(data.email);
       toast.success("パスワードリセットメールを送信しました");
       navigate(
         `/auth/email-sent?email=${encodeURIComponent(data.email)}&purpose=reset`

@@ -1,6 +1,6 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
-import { designApi, hobbitApi } from "@/lib/supabase-helpers";
-import { swrKeys } from "@/lib/swr-config";
+import { designApi, hobbitApi } from "@/api/supabaseApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
+import { swrKeys } from "@/lib/swrConfig";
 import type { Design, Hobbit } from "@/types";
 import { useCallback } from "react";
 import useSWR, { useSWRConfig } from "swr";

@@ -1,6 +1,6 @@
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useHobbits } from "@/features/app/hobbit";
 import { useNovels } from "@/features/app/novel";
-import { useSupabaseAuth } from "@/lib/auth-context";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { ProjectDetail } from "./components/ProjectDetail";
 import { useProjects } from "./hooks/useProjects";

@@ -1,4 +1,4 @@
-import { supabase, updatePassword } from "@/lib/supabase";
+import { supabase, updatePassword } from "@/api/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";

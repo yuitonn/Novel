@@ -1,49 +1,44 @@
+import { authApi, profileApi } from "@/api/authApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useAppNavigation } from "@/hooks/useAppNavigation";
-import { useSupabaseAuth } from "@/lib/auth-context";
-import { useEffect, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { z } from "zod";
 
-export type SubscriptionType = "monthly" | "lifetime" | "trial";
+const profileSchema = z.object({
+  name: z.string().min(1, "名前を入力してください"),
+});
+
+type ProfileFormData = z.infer<typeof profileSchema>;
 
 export function useSettings() {
   const { goToLanding } = useAppNavigation();
-  const { user, profile, signOut, updateProfile, deleteAccount } =
-    useSupabaseAuth();
+  const { user, session, profile, setProfile } = useSupabaseAuth();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  // プロフィール編集フォーム
+  const profileForm = useForm<ProfileFormData>({
+    resolver: zodResolver(profileSchema),
+    values: { name: profile?.name || user?.user_metadata?.name || "" },
+  });
+
+  // UIステート
   const [isEditing, setIsEditing] = useState(false);
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [showPasswordChange, setShowPasswordChange] = useState(false);
-  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
-  const [subscriptionType, setSubscriptionType] =
-    useState<SubscriptionType>("trial");
-  const [trialDaysLeft] = useState(10);
   const [isSaving, setIsSaving] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
-  // プロフィール情報を初期化
-  useEffect(() => {
-    if (profile) {
-      setName(profile.name);
-      setEmail(profile.email);
-    } else if (user) {
-      setEmail(user.email || "");
-      setName(user.user_metadata?.name || "");
-    }
-  }, [profile, user]);
-
-  const handleSave = async () => {
-    if (!name.trim()) {
-      toast.error("名前を入力してください");
-      return;
-    }
+  const handleSave = async (data: ProfileFormData) => {
+    if (!user) return;
 
     setIsSaving(true);
     try {
-      await updateProfile({ name: name.trim() });
+      await profileApi.update(user.id, { name: data.name.trim() });
+      if (profile) {
+        setProfile({ ...profile, name: data.name.trim() });
+      }
       toast.success("プロフィールを更新しました");
       setIsEditing(false);
     } catch (error) {
@@ -56,40 +51,17 @@ export function useSettings() {
 
   const handleCancelEdit = () => {
     setIsEditing(false);
-    // 元の値に戻す
-    if (profile) {
-      setName(profile.name);
-      setEmail(profile.email);
-    }
+    profileForm.reset();
   };
-
-  const handlePasswordChange = () => {
-    if (newPassword !== confirmPassword) {
-      toast.error("新しいパスワードが一致しません");
-      return;
-    }
-    // TODO: Supabaseでパスワード変更を実装
-    setCurrentPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
-    setShowPasswordChange(false);
-    toast.success("パスワードを変更しました");
-  };
-
-  const handleCancelPasswordChange = () => {
-    setShowPasswordChange(false);
-    setCurrentPassword("");
-    setNewPassword("");
-    setConfirmPassword("");
-  };
-
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const handleDeleteAccount = async () => {
+    if (!user) return;
+
     setIsDeleting(true);
     try {
-      await deleteAccount();
+      const accessToken = await authApi.getAccessToken(session?.access_token);
+      await authApi.deleteAccount(accessToken);
+      setProfile(null);
       toast.success("アカウントを削除しました");
       goToLanding();
     } catch (error) {
@@ -100,20 +72,15 @@ export function useSettings() {
     }
   };
 
-  const handleCancelSubscription = () => {
-    setShowCancelConfirm(false);
-    setSubscriptionType("trial");
-  };
-
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
-      await signOut();
+      setProfile(null);
+      await authApi.signOut();
       toast.success("ログアウトしました");
       window.location.href = "/";
     } catch (error) {
       console.error("Logout error:", error);
-      // エラーでも強制的にログアウト
       localStorage.clear();
       sessionStorage.clear();
       window.location.href = "/";
@@ -121,35 +88,14 @@ export function useSettings() {
   };
 
   return {
-    // Profile state
-    name,
-    setName,
-    email,
-    setEmail,
+    // Profile
+    profileForm,
+    email: profile?.email || user?.email || "",
     isEditing,
     setIsEditing,
     isSaving,
     handleSave,
     handleCancelEdit,
-
-    // Password state
-    currentPassword,
-    setCurrentPassword,
-    newPassword,
-    setNewPassword,
-    confirmPassword,
-    setConfirmPassword,
-    showPasswordChange,
-    setShowPasswordChange,
-    handlePasswordChange,
-    handleCancelPasswordChange,
-
-    // Subscription state
-    subscriptionType,
-    trialDaysLeft,
-    showCancelConfirm,
-    setShowCancelConfirm,
-    handleCancelSubscription,
 
     // Account actions
     showDeleteConfirm,

@@ -1,6 +1,6 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
-import { designApi, novelApi } from "@/lib/supabase-helpers";
-import { swrKeys } from "@/lib/swr-config";
+import { designApi, novelApi } from "@/api/supabaseApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
+import { swrKeys } from "@/lib/swrConfig";
 import type { Novel } from "@/types";
 import { useCallback, useMemo } from "react";
 import useSWR, { useSWRConfig } from "swr";

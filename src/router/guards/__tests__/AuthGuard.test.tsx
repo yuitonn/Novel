@@ -3,11 +3,12 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthGuard } from "../AuthGuard";
 
-// useSupabaseAuthをモック
-const mockUseSupabaseAuth = vi.fn();
+// AuthContextをモック（状態のみ）
+const mockAuthState = vi.fn();
 
-vi.mock("@/lib/auth-context", () => ({
-  useSupabaseAuth: () => mockUseSupabaseAuth(),
+vi.mock("@/contexts/AuthContext", () => ({
+  useAuthContext: () => mockAuthState(),
+  useSupabaseAuth: () => mockAuthState(),
 }));
 
 /**
@@ -41,20 +42,12 @@ describe("AuthGuard", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // デフォルトは認証済み状態
-    mockUseSupabaseAuth.mockReturnValue({
+    mockAuthState.mockReturnValue({
       user: { id: "test-user-id", email: "test@example.com" },
       session: { access_token: "test-token" },
       profile: null,
       loading: false,
-      signUp: vi.fn(),
-      signIn: vi.fn(),
-      signInWithGoogle: vi.fn(),
-      signOut: vi.fn(),
-      updateProfile: vi.fn(),
-      refreshProfile: vi.fn(),
-      deleteAccount: vi.fn(),
-      resendConfirmationEmail: vi.fn(),
-      resetPassword: vi.fn(),
+      setProfile: vi.fn(),
     });
   });
 
@@ -76,20 +69,12 @@ describe("AuthGuard", () => {
   describe("Property 2: AuthGuard Redirect Behavior", () => {
     it("未認証ユーザーは/authへリダイレクトされる", () => {
       // 未認証状態に設定
-      mockUseSupabaseAuth.mockReturnValue({
+      mockAuthState.mockReturnValue({
         user: null,
         session: null,
         profile: null,
         loading: false,
-        signUp: vi.fn(),
-        signIn: vi.fn(),
-        signInWithGoogle: vi.fn(),
-        signOut: vi.fn(),
-        updateProfile: vi.fn(),
-        refreshProfile: vi.fn(),
-        deleteAccount: vi.fn(),
-        resendConfirmationEmail: vi.fn(),
-        resetPassword: vi.fn(),
+        setProfile: vi.fn(),
       });
 
       renderWithRouter("/protected");
@@ -99,20 +84,12 @@ describe("AuthGuard", () => {
     });
 
     it("ローディング中は何も表示しない", () => {
-      mockUseSupabaseAuth.mockReturnValue({
+      mockAuthState.mockReturnValue({
         user: null,
         session: null,
         profile: null,
         loading: true,
-        signUp: vi.fn(),
-        signIn: vi.fn(),
-        signInWithGoogle: vi.fn(),
-        signOut: vi.fn(),
-        updateProfile: vi.fn(),
-        refreshProfile: vi.fn(),
-        deleteAccount: vi.fn(),
-        resendConfirmationEmail: vi.fn(),
-        resetPassword: vi.fn(),
+        setProfile: vi.fn(),
       });
 
       renderWithRouter("/protected");

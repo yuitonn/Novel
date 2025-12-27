@@ -1,5 +1,5 @@
-import { AuthProvider } from "@/lib/auth-context";
-import { SWRProvider } from "@/lib/swr-config";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { SWRProvider } from "@/lib/swrConfig";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";

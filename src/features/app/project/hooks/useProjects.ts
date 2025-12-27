@@ -1,6 +1,6 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
-import { projectApi } from "@/lib/supabase-helpers";
-import { swrKeys } from "@/lib/swr-config";
+import { projectApi } from "@/api/supabaseApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
+import { swrKeys } from "@/lib/swrConfig";
 import type { Project } from "@/types";
 import { useCallback } from "react";
 import { toast } from "sonner";

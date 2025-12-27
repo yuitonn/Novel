@@ -1,5 +1,5 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
-import { supabase } from "@/lib/supabase";
+import { supabase } from "@/api/supabase";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { Projector } from "lucide-react";
 import { useEffect } from "react";
 import { Navigate } from "react-router";

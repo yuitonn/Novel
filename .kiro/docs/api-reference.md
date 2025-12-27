@@ -321,7 +321,7 @@ const {
 ### hobbitApi
 
 ```typescript
-// src/lib/supabase-helpers.ts
+// src/api/supabaseApi.ts
 
 hobbitApi.fetchByProjectId(projectId)  // SELECT * WHERE project_id = ?
 hobbitApi.create(hobbit)               // INSERT
@@ -423,7 +423,7 @@ import { formatDate, truncateText } from "@/features/app/novel/domain";
 ## 🔑 SWRキー
 
 ```typescript
-import { swrKeys } from "@/lib/swr-config";
+import { swrKeys } from "@/lib/swrConfig";
 
 swrKeys.projects(userId)     // "projects-{userId}"
 swrKeys.hobbits(projectId)   // "hobbits-{projectId}"

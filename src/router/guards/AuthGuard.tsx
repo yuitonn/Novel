@@ -1,4 +1,4 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { Navigate, useLocation } from "react-router";
 
 interface AuthGuardProps {

@@ -1,23 +1,24 @@
 import { Save, User, X } from "lucide-react";
+import type { UseFormReturn } from "react-hook-form";
 
 interface ProfileSectionProps {
-  name: string;
-  setName: (value: string) => void;
+  form: UseFormReturn<{ name: string }>;
   email: string;
   isEditing: boolean;
   setIsEditing: (value: boolean) => void;
-  handleSave: () => void;
-  handleCancelEdit: () => void;
+  isSaving: boolean;
+  onSave: (data: { name: string }) => void;
+  onCancel: () => void;
 }
 
 export function ProfileSection({
-  name,
-  setName,
+  form,
   email,
   isEditing,
   setIsEditing,
-  handleSave,
-  handleCancelEdit,
+  isSaving,
+  onSave,
+  onCancel,
 }: ProfileSectionProps) {
   return (
     <div className="rounded-2xl border border-gray-200 bg-white/80 p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
@@ -36,18 +37,25 @@ export function ProfileSection({
         )}
       </div>
 
-      <div className="space-y-4 md:space-y-5">
+      <form
+        onSubmit={form.handleSubmit(onSave)}
+        className="space-y-4 md:space-y-5"
+      >
         <div>
           <label className="mb-2 block text-sm text-gray-700 md:text-base">
             名前
           </label>
           <input
             type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            {...form.register("name")}
             disabled={!isEditing}
             className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm focus:border-transparent focus:ring-2 focus:ring-purple-500 disabled:bg-gray-50 disabled:text-gray-500 md:text-base"
           />
+          {form.formState.errors.name && (
+            <p className="mt-1 text-sm text-red-500">
+              {form.formState.errors.name.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -65,14 +73,16 @@ export function ProfileSection({
         {isEditing && (
           <div className="flex gap-3 pt-2">
             <button
-              onClick={handleSave}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-3 text-sm text-white transition-colors hover:bg-purple-700 md:text-base"
+              type="submit"
+              disabled={isSaving}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-3 text-sm text-white transition-colors hover:bg-purple-700 disabled:opacity-50 md:text-base"
             >
               <Save className="h-4 w-4 md:h-5 md:w-5" />
-              保存
+              {isSaving ? "保存中..." : "保存"}
             </button>
             <button
-              onClick={handleCancelEdit}
+              type="button"
+              onClick={onCancel}
               className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gray-200 px-4 py-3 text-sm text-gray-700 transition-colors hover:bg-gray-300 md:text-base"
             >
               <X className="h-4 w-4 md:h-5 md:w-5" />
@@ -80,7 +90,7 @@ export function ProfileSection({
             </button>
           </div>
         )}
-      </div>
+      </form>
     </div>
   );
 }

@@ -1,6 +1,6 @@
-import { useSupabaseAuth } from "@/lib/auth-context";
-import { designApi } from "@/lib/supabase-helpers";
-import { swrKeys } from "@/lib/swr-config";
+import { designApi } from "@/api/supabaseApi";
+import { useSupabaseAuth } from "@/contexts/AuthContext";
+import { swrKeys } from "@/lib/swrConfig";
 import type { Design } from "@/types";
 import { useCallback } from "react";
 import useSWR from "swr";
