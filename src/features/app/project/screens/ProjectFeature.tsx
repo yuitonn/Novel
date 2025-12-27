@@ -2,8 +2,8 @@ import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useHobbits } from "@/features/app/hobbit";
 import { useNovels } from "@/features/app/novel";
 import { Navigate, useNavigate, useParams } from "react-router";
-import { ProjectDetail } from "./components/ProjectDetail";
-import { useProjects } from "./hooks/useProjects";
+import { ProjectDetail } from "../components/ProjectDetail";
+import { useProjects } from "../hooks/useProjects";
 
 /**
  * ProjectFeature - プロジェクト詳細機能のメインコンポーネント
