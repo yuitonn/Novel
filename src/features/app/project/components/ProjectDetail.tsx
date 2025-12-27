@@ -150,28 +150,28 @@ export function ProjectDetail({
           {/* Statistics */}
           <div className="grid grid-cols-2 gap-4 md:gap-6">
             {/* Active Hobbits */}
-            <div className="rounded-2xl border border-blue-200/30 bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 md:p-6 dark:border-blue-500/20 dark:from-blue-900/30 dark:to-blue-900/20">
-              <div className="mb-2 text-xs tracking-wide text-blue-700 md:text-sm dark:text-blue-300">
+            <div className="rounded-2xl border border-blue-200/30 bg-gradient-to-br from-blue-50 to-blue-50/50 p-4 dark:border-blue-500/20 dark:from-blue-900/30 dark:to-blue-900/20 md:p-6">
+              <div className="mb-2 text-xs tracking-wide text-blue-700 dark:text-blue-300 md:text-sm">
                 進行中のHobbit
               </div>
-              <div className="text-2xl text-blue-900 md:text-3xl dark:text-blue-100">
+              <div className="text-2xl text-blue-900 dark:text-blue-100 md:text-3xl">
                 {activeHobbits.length}
               </div>
-              <div className="mt-2 space-y-1 text-xs text-blue-600 md:mt-3 dark:text-blue-400">
+              <div className="mt-2 space-y-1 text-xs text-blue-600 dark:text-blue-400 md:mt-3">
                 <div>Design: {designAreaHobbits.length}個</div>
                 <div>Action: {actionAreaHobbits.length}個</div>
               </div>
             </div>
 
             {/* Completed Hobbits */}
-            <div className="rounded-2xl border border-green-200/30 bg-gradient-to-br from-green-50 to-green-50/50 p-4 md:p-6 dark:border-green-500/20 dark:from-green-900/30 dark:to-green-900/20">
-              <div className="mb-2 text-xs tracking-wide text-green-700 md:text-sm dark:text-green-300">
+            <div className="rounded-2xl border border-green-200/30 bg-gradient-to-br from-green-50 to-green-50/50 p-4 dark:border-green-500/20 dark:from-green-900/30 dark:to-green-900/20 md:p-6">
+              <div className="mb-2 text-xs tracking-wide text-green-700 dark:text-green-300 md:text-sm">
                 完了したHobbit
               </div>
-              <div className="text-2xl text-green-900 md:text-3xl dark:text-green-100">
+              <div className="text-2xl text-green-900 dark:text-green-100 md:text-3xl">
                 {completedHobbits.length}
               </div>
-              <div className="mt-2 text-xs text-green-600 md:mt-3 dark:text-green-400">
+              <div className="mt-2 text-xs text-green-600 dark:text-green-400 md:mt-3">
                 <div>
                   達成率:{" "}
                   {hobbits.length > 0
@@ -185,27 +185,27 @@ export function ProjectDetail({
             </div>
 
             {/* Total Novels */}
-            <div className="rounded-2xl border border-yellow-200/30 bg-gradient-to-br from-yellow-50 to-yellow-50/50 p-4 md:p-6 dark:border-yellow-500/20 dark:from-yellow-900/30 dark:to-yellow-900/20">
-              <div className="mb-2 text-xs italic tracking-wide text-yellow-700 md:text-sm dark:text-yellow-300">
+            <div className="rounded-2xl border border-yellow-200/30 bg-gradient-to-br from-yellow-50 to-yellow-50/50 p-4 dark:border-yellow-500/20 dark:from-yellow-900/30 dark:to-yellow-900/20 md:p-6">
+              <div className="mb-2 text-xs italic tracking-wide text-yellow-700 dark:text-yellow-300 md:text-sm">
                 Novel記録数
               </div>
-              <div className="text-2xl text-yellow-900 md:text-3xl dark:text-yellow-100">
+              <div className="text-2xl text-yellow-900 dark:text-yellow-100 md:text-3xl">
                 {novels.length}
               </div>
-              <div className="mt-2 text-xs text-yellow-600 md:mt-3 dark:text-yellow-400">
+              <div className="mt-2 text-xs text-yellow-600 dark:text-yellow-400 md:mt-3">
                 <div>成長の記録</div>
               </div>
             </div>
 
             {/* Design Hobbits */}
-            <div className="rounded-2xl border border-pink-200/30 bg-gradient-to-br from-pink-50 to-pink-50/50 p-4 md:p-6 dark:border-pink-500/20 dark:from-pink-900/30 dark:to-pink-900/20">
-              <div className="mb-2 text-xs tracking-wide text-pink-700 md:text-sm dark:text-pink-300">
+            <div className="rounded-2xl border border-pink-200/30 bg-gradient-to-br from-pink-50 to-pink-50/50 p-4 dark:border-pink-500/20 dark:from-pink-900/30 dark:to-pink-900/20 md:p-6">
+              <div className="mb-2 text-xs tracking-wide text-pink-700 dark:text-pink-300 md:text-sm">
                 Design数
               </div>
-              <div className="text-2xl text-pink-900 md:text-3xl dark:text-pink-100">
+              <div className="text-2xl text-pink-900 dark:text-pink-100 md:text-3xl">
                 {hobbits.filter((h) => h.hasDesign).length}
               </div>
-              <div className="mt-2 text-xs text-pink-600 md:mt-3 dark:text-pink-400">
+              <div className="mt-2 text-xs text-pink-600 dark:text-pink-400 md:mt-3">
                 <div>詳細設計済み</div>
               </div>
             </div>
