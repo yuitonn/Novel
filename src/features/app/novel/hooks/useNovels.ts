@@ -30,7 +30,6 @@ export const useNovels = (projectId?: string) => {
 
   const createNovel = useCallback(
     async (novel: Novel) => {
-
       await mutate(
         async (current) => {
           const success = await novelApi.create(novel);
@@ -55,7 +54,6 @@ export const useNovels = (projectId?: string) => {
 
   const updateNovel = useCallback(
     async (id: string, updates: Partial<Novel>) => {
-
       await mutate(
         async (current) => {
           const success = await novelApi.update(id, updates);
@@ -78,7 +76,6 @@ export const useNovels = (projectId?: string) => {
 
   const deleteNovel = useCallback(
     async (id: string) => {
-
       await mutate(
         async (current) => {
           const success = await novelApi.delete(id);

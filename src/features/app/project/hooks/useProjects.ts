@@ -33,7 +33,6 @@ export const useProjects = () => {
         updatedAt: Date.now(),
       };
 
-
       await mutate(
         async (current) => {
           const created = await projectApi.create(user.id, data);
@@ -60,7 +59,6 @@ export const useProjects = () => {
       const previousProject = projects.find((p) => p.id === id);
       if (!previousProject) return;
 
-
       await mutate(
         async (current) => {
           const success = await projectApi.update(id, updates);
@@ -83,7 +81,6 @@ export const useProjects = () => {
 
   const deleteProject = useCallback(
     async (id: string) => {
-
       await mutate(
         async (current) => {
           const success = await projectApi.delete(id);

@@ -2,7 +2,8 @@
  * Supabaseエラーメッセージと日本語訳のマッピング
  */
 const ERROR_TRANSLATIONS: Record<string, string> = {
-  "invalid login credentials": "メールアドレスまたはパスワードが正しくありません",
+  "invalid login credentials":
+    "メールアドレスまたはパスワードが正しくありません",
   "email not confirmed": "メールアドレスの確認が完了していません",
   "user already registered": "このメールアドレスは既に登録されています",
   "password should be at least": "パスワードは8文字以上で入力してください",

@@ -22,7 +22,6 @@ export const useDesigns = (hobbitId?: string) => {
 
   const createDesign = useCallback(
     async (design: Design) => {
-
       await mutate(
         async (current) => {
           const success = await designApi.create(design);
@@ -41,7 +40,6 @@ export const useDesigns = (hobbitId?: string) => {
 
   const updateDesign = useCallback(
     async (id: string, updates: Partial<Design>) => {
-
       await mutate(
         async (current) => {
           const success = await designApi.update(id, updates);
@@ -64,7 +62,6 @@ export const useDesigns = (hobbitId?: string) => {
 
   const deleteDesign = useCallback(
     async (id: string) => {
-
       await mutate(
         async (current) => {
           const success = await designApi.delete(id);
@@ -84,7 +81,6 @@ export const useDesigns = (hobbitId?: string) => {
   const deleteDesignsByHobbitId = useCallback(
     async (targetHobbitId: string) => {
       if (targetHobbitId !== hobbitId) return;
-
 
       await mutate(
         async () => {
