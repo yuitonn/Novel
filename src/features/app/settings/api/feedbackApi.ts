@@ -71,6 +71,13 @@ export const submitFeedback = async (
   });
 
   if (error) {
+    // レート制限エラーの場合
+    if (error.message?.includes("429") || error.message?.includes("送信制限")) {
+      throw new FeedbackApiError(
+        "送信制限に達しました。しばらく時間をおいてから再度お試しください",
+        429
+      );
+    }
     throw new FeedbackApiError(
       error.message || "フィードバックの送信に失敗しました",
       500

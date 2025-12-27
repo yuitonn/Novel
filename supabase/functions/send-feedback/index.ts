@@ -1,6 +1,57 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { corsHeaders } from "../_shared/cors.ts";
 
+// ============================================
+// Rate Limiting
+// ============================================
+
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1時間
+const RATE_LIMIT_MAX_REQUESTS = 5; // 1時間に5回まで
+
+// メモリベースのレート制限（Edge Functionのインスタンスごと）
+// 注意: 複数インスタンスがある場合は完全ではないが、基本的な保護として有効
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(userId: string): {
+  allowed: boolean;
+  remaining: number;
+  resetAt: number;
+} {
+  const now = Date.now();
+  const record = rateLimitMap.get(userId);
+
+  // 古いエントリをクリーンアップ
+  if (record && record.resetAt < now) {
+    rateLimitMap.delete(userId);
+  }
+
+  const current = rateLimitMap.get(userId);
+
+  if (!current) {
+    // 新規エントリ
+    const resetAt = now + RATE_LIMIT_WINDOW_MS;
+    rateLimitMap.set(userId, { count: 1, resetAt });
+    return { allowed: true, remaining: RATE_LIMIT_MAX_REQUESTS - 1, resetAt };
+  }
+
+  if (current.count >= RATE_LIMIT_MAX_REQUESTS) {
+    // 制限超過
+    return { allowed: false, remaining: 0, resetAt: current.resetAt };
+  }
+
+  // カウント増加
+  current.count++;
+  return {
+    allowed: true,
+    remaining: RATE_LIMIT_MAX_REQUESTS - current.count,
+    resetAt: current.resetAt,
+  };
+}
+
+// ============================================
+// Feedback Types
+// ============================================
+
 const FEEDBACK_TYPES = ["bug", "feature", "improvement", "other"] as const;
 type FeedbackType = (typeof FEEDBACK_TYPES)[number];
 
@@ -105,6 +156,27 @@ Deno.serve(async (req) => {
       });
     }
 
+    // レート制限チェック
+    const rateLimit = checkRateLimit(user.id);
+    if (!rateLimit.allowed) {
+      const resetDate = new Date(rateLimit.resetAt);
+      return new Response(
+        JSON.stringify({
+          error: `送信制限に達しました。${resetDate.toLocaleTimeString("ja-JP")}以降に再度お試しください`,
+        }),
+        {
+          status: 429,
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json",
+            "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
+            "X-RateLimit-Remaining": String(rateLimit.remaining),
+            "X-RateLimit-Reset": String(Math.floor(rateLimit.resetAt / 1000)),
+          },
+        }
+      );
+    }
+
     // リクエストボディのパース
     let body: unknown;
     try {
@@ -195,7 +267,13 @@ Deno.serve(async (req) => {
       }),
       {
         status: 200,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "application/json",
+          "X-RateLimit-Limit": String(RATE_LIMIT_MAX_REQUESTS),
+          "X-RateLimit-Remaining": String(rateLimit.remaining),
+          "X-RateLimit-Reset": String(Math.floor(rateLimit.resetAt / 1000)),
+        },
       }
     );
   } catch (error) {
