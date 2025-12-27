@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 import {
   createContext,
   useCallback,
@@ -16,6 +16,7 @@ interface MatrixProviderProps {
   areas: AreaConfig[];
   grid: GridConfig | null;
   dragEndClickDelay?: number;
+  canvasRef: RefObject<HTMLDivElement>;
   children: ReactNode;
 }
 
@@ -26,9 +27,9 @@ export function MatrixProvider({
   areas,
   grid,
   dragEndClickDelay = 0,
+  canvasRef,
   children,
 }: MatrixProviderProps) {
-  const canvasRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDraggingState] = useState(false);
   const dragEndTimeRef = useRef<number>(0);
 
@@ -58,6 +59,7 @@ export function MatrixProvider({
       dragEndTimeRef,
     }),
     [
+      canvasRef,
       grid,
       areas,
       getAreaFromPosition,

@@ -146,7 +146,7 @@ export interface TooltipProps {
  */
 export interface MatrixContextValue {
   /** キャンバスのref */
-  canvasRef: RefObject<HTMLDivElement | null>;
+  canvasRef: RefObject<HTMLDivElement>;
   /** グリッド設定 */
   grid: GridConfig | null;
   /** エリア設定 */
@@ -169,8 +169,6 @@ export interface MatrixContextValue {
  * UseDraggableOptions - useDraggable hookのオプション
  */
 export interface UseDraggableOptions {
-  /** ドラッグ対象の要素のref */
-  elementRef: RefObject<HTMLElement | null>;
   /** 親要素（キャンバス）のref */
   containerRef: RefObject<HTMLElement | null>;
   /** 位置変更時のコールバック */
@@ -191,6 +189,8 @@ export interface UseDraggableReturn {
   isDragging: boolean;
   /** mousedownイベントハンドラ */
   handleMouseDown: (e: React.MouseEvent) => void;
+  /** touchstartイベントハンドラ */
+  handleTouchStart: (e: React.TouchEvent) => void;
   /** 実際にドラッグ（移動）が発生したかを追跡するref */
   hasDraggedRef: React.RefObject<boolean>;
   /** ドラッグ終了時刻を記録するref */

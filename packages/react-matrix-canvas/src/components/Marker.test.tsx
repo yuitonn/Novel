@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react";
 import * as fc from "fast-check";
+import { useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { MatrixProvider } from "../context/MatrixContext";
 import type { AreaConfig } from "../types";
@@ -14,12 +15,24 @@ const defaultAreas: AreaConfig[] = [
 
 const defaultGrid = { rows: 2, cols: 2 };
 
-function renderWithProvider(ui: React.ReactElement) {
-  return render(
-    <MatrixProvider areas={defaultAreas} grid={defaultGrid}>
-      {ui}
-    </MatrixProvider>
+// テスト用のラッパーコンポーネント
+function TestWrapper({ children }: { children: React.ReactNode }) {
+  const canvasRef = useRef<HTMLDivElement>(null!);
+  return (
+    <div ref={canvasRef}>
+      <MatrixProvider
+        areas={defaultAreas}
+        grid={defaultGrid}
+        canvasRef={canvasRef}
+      >
+        {children}
+      </MatrixProvider>
+    </div>
   );
+}
+
+function renderWithProvider(ui: React.ReactElement) {
+  return render(<TestWrapper>{ui}</TestWrapper>);
 }
 
 /**

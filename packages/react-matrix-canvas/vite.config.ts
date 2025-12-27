@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [
     dts({
       insertTypesEntry: true,
+      exclude: ["**/*.test.ts", "**/*.test.tsx", "**/test/**"],
     }),
   ],
   build: {

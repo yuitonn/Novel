@@ -1,7 +1,7 @@
 import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, Novel } from "@/types";
-import { LeaveActionModal } from "../LeaveActionModal";
+import { LeaveActionModal } from "./LeaveActionModal";
 
 export type HobbitModalType =
   | "novel"

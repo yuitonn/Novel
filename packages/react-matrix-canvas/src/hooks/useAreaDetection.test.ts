@@ -1,10 +1,7 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { AreaConfig, GridConfig } from "../types";
-import {
-  getAreaFromPositionPure,
-  getDefaultPositionPure,
-} from "./useAreaDetection";
+import { getAreaFromPosition, getDefaultPosition } from "./useAreaDetection";
 
 /**
  * Property 5: Area detection accuracy
@@ -43,7 +40,7 @@ describe("useAreaDetection", () => {
           fc.float({ min: 0, max: 100, noNaN: true }),
           fc.float({ min: 0, max: 100, noNaN: true }),
           (x, y) => {
-            const result = getAreaFromPositionPure({ x, y }, areas2x2, grid2x2);
+            const result = getAreaFromPosition({ x, y }, areas2x2, grid2x2);
 
             // 期待されるエリアを計算
             const expectedCol = x < 50 ? 0 : 1;
@@ -66,7 +63,7 @@ describe("useAreaDetection", () => {
           fc.float({ min: 0, max: 100, noNaN: true }),
           fc.float({ min: 0, max: 100, noNaN: true }),
           (x, y) => {
-            const result = getAreaFromPositionPure({ x, y }, areas3x3, grid3x3);
+            const result = getAreaFromPosition({ x, y }, areas3x3, grid3x3);
 
             // 期待されるエリアを計算
             const cellWidth = 100 / 3;
@@ -91,7 +88,7 @@ describe("useAreaDetection", () => {
           fc.float({ min: 0, max: 100, noNaN: true }),
           fc.float({ min: 0, max: 100, noNaN: true }),
           (x, y) => {
-            const result = getAreaFromPositionPure({ x, y }, [], null);
+            const result = getAreaFromPosition({ x, y }, [], null);
             expect(result).toBeNull();
           }
         ),
@@ -105,7 +102,7 @@ describe("useAreaDetection", () => {
           fc.float({ min: -100, max: 200, noNaN: true }),
           fc.float({ min: -100, max: 200, noNaN: true }),
           (x, y) => {
-            const result = getAreaFromPositionPure({ x, y }, areas2x2, grid2x2);
+            const result = getAreaFromPosition({ x, y }, areas2x2, grid2x2);
             // 結果は必ず有効なエリアIDまたはnull
             expect(
               result === null || areas2x2.some((a) => a.id === result)
@@ -125,7 +122,7 @@ describe("useAreaDetection", () => {
           fc.integer({ min: 0, max: 10 }),
           (areaIndex, index) => {
             const area = areas2x2[areaIndex];
-            const result = getDefaultPositionPure(
+            const result = getDefaultPosition(
               area.id,
               areas2x2,
               grid2x2,
@@ -161,7 +158,7 @@ describe("useAreaDetection", () => {
     it("should return center position when no grid configured", () => {
       fc.assert(
         fc.property(fc.string(), (areaId) => {
-          const result = getDefaultPositionPure(areaId, [], null);
+          const result = getDefaultPosition(areaId, [], null);
           expect(result).toEqual({ x: 50, y: 50 });
         }),
         { numRuns: 100 }
@@ -173,22 +170,22 @@ describe("useAreaDetection", () => {
   describe("Edge cases", () => {
     it("should handle boundary positions correctly (x=50, y=50 in 2x2)", () => {
       // 50は右/下のセルに属する
-      expect(getAreaFromPositionPure({ x: 50, y: 50 }, areas2x2, grid2x2)).toBe(
+      expect(getAreaFromPosition({ x: 50, y: 50 }, areas2x2, grid2x2)).toBe(
         "bottom-right"
       );
     });
 
     it("should handle exact corner positions", () => {
-      expect(getAreaFromPositionPure({ x: 0, y: 0 }, areas2x2, grid2x2)).toBe(
+      expect(getAreaFromPosition({ x: 0, y: 0 }, areas2x2, grid2x2)).toBe(
         "top-left"
       );
-      expect(
-        getAreaFromPositionPure({ x: 100, y: 100 }, areas2x2, grid2x2)
-      ).toBe("bottom-right");
+      expect(getAreaFromPosition({ x: 100, y: 100 }, areas2x2, grid2x2)).toBe(
+        "bottom-right"
+      );
     });
 
     it("should return null for unknown area ID in getDefaultPosition", () => {
-      const result = getDefaultPositionPure("unknown", areas2x2, grid2x2);
+      const result = getDefaultPosition("unknown", areas2x2, grid2x2);
       expect(result).toEqual({ x: 50, y: 50 });
     });
   });

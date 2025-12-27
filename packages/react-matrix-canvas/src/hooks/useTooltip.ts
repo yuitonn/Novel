@@ -22,20 +22,30 @@ export function useTooltip({
     if (!element) return;
 
     const rect = element.getBoundingClientRect();
+    // fixed positionで使用するため、viewportからの相対位置を使用
     setTooltipPosition({
-      top: rect.top + window.scrollY,
-      left: rect.left + window.scrollX + rect.width / 2,
+      top: rect.top,
+      left: rect.left + rect.width / 2,
     });
   }, [elementRef]);
 
-  const handleShowTooltip = useCallback(() => {
-    // 非表示タイマーをキャンセル
+  const clearHideTimeout = useCallback(() => {
     if (hideTimeoutRef.current) {
       clearTimeout(hideTimeoutRef.current);
       hideTimeoutRef.current = null;
     }
+  }, []);
 
-    // 表示遅延がある場合はタイマーをセット
+  const clearShowTimeout = useCallback(() => {
+    if (showTimeoutRef.current) {
+      clearTimeout(showTimeoutRef.current);
+      showTimeoutRef.current = null;
+    }
+  }, []);
+
+  const handleShowTooltip = useCallback(() => {
+    clearHideTimeout();
+
     if (showDelay > 0) {
       showTimeoutRef.current = setTimeout(() => {
         updatePosition();
@@ -45,32 +55,23 @@ export function useTooltip({
       updatePosition();
       setShowTooltip(true);
     }
-  }, [updatePosition, showDelay]);
+  }, [clearHideTimeout, updatePosition, showDelay]);
 
   const handleHideTooltip = useCallback(() => {
-    // 表示タイマーをキャンセル
-    if (showTimeoutRef.current) {
-      clearTimeout(showTimeoutRef.current);
-      showTimeoutRef.current = null;
-    }
+    clearShowTimeout();
 
-    // 遅延して非表示（ツールチップへのマウス移動を許可）
     hideTimeoutRef.current = setTimeout(() => {
       setShowTooltip(false);
     }, hideDelay);
-  }, [hideDelay]);
+  }, [clearShowTimeout, hideDelay]);
 
   // クリーンアップ
   useEffect(() => {
     return () => {
-      if (showTimeoutRef.current) {
-        clearTimeout(showTimeoutRef.current);
-      }
-      if (hideTimeoutRef.current) {
-        clearTimeout(hideTimeoutRef.current);
-      }
+      clearShowTimeout();
+      clearHideTimeout();
     };
-  }, []);
+  }, [clearShowTimeout, clearHideTimeout]);
 
   return {
     showTooltip,

@@ -1,17 +1,14 @@
-import { useCallback } from "react";
+import { useMemo } from "react";
 import type { AreaConfig, GridConfig, Position } from "../types";
+import { clamp } from "../utils";
 
 interface UseAreaDetectionOptions {
-  /** エリア設定 */
   areas: AreaConfig[];
-  /** グリッド設定 */
   grid: GridConfig | null;
 }
 
 interface UseAreaDetectionReturn {
-  /** 座標からエリアIDを取得 */
   getAreaFromPosition: (position: Position) => string | null;
-  /** エリアのデフォルト位置を取得 */
   getDefaultPosition: (areaId: string, index?: number) => Position;
 }
 
@@ -22,119 +19,56 @@ export function useAreaDetection({
   areas,
   grid,
 }: UseAreaDetectionOptions): UseAreaDetectionReturn {
-  /**
-   * 座標からエリアIDを取得
-   * エリアなしの場合はnullを返す
-   */
-  const getAreaFromPosition = useCallback(
-    (position: Position): string | null => {
-      if (!grid || areas.length === 0) {
-        return null;
-      }
-
-      const { rows, cols } = grid;
-      const cellWidth = 100 / cols;
-      const cellHeight = 100 / rows;
-
-      const x = Math.max(0, Math.min(100, position.x));
-      const y = Math.max(0, Math.min(100, position.y));
-
-      const col = Math.min(Math.floor(x / cellWidth), cols - 1);
-      const row = Math.min(Math.floor(y / cellHeight), rows - 1);
-
-      const area = areas.find(
-        (a) => a.position.row === row && a.position.col === col
-      );
-
-      return area?.id ?? null;
-    },
+  return useMemo(
+    () => ({
+      getAreaFromPosition: (position: Position) =>
+        getAreaFromPosition(position, areas, grid),
+      getDefaultPosition: (areaId: string, index?: number) =>
+        getDefaultPosition(areaId, areas, grid, index),
+    }),
     [areas, grid]
   );
-
-  /**
-   * エリアのデフォルト位置を取得
-   */
-  const getDefaultPosition = useCallback(
-    (areaId: string, index: number = 0): Position => {
-      if (!grid) {
-        return { x: 50, y: 50 };
-      }
-
-      const area = areas.find((a) => a.id === areaId);
-      if (!area) {
-        return { x: 50, y: 50 };
-      }
-
-      const { rows, cols } = grid;
-      const cellWidth = 100 / cols;
-      const cellHeight = 100 / rows;
-
-      const centerX = area.position.col * cellWidth + cellWidth / 2;
-      const centerY = area.position.row * cellHeight + cellHeight / 2;
-
-      const offsetX = ((index % 3) - 1) * 8;
-      const offsetY = ((Math.floor(index / 3) % 3) - 1) * 8;
-
-      return {
-        x: Math.max(0, Math.min(100, centerX + offsetX)),
-        y: Math.max(0, Math.min(100, centerY + offsetY)),
-      };
-    },
-    [areas, grid]
-  );
-
-  return {
-    getAreaFromPosition,
-    getDefaultPosition,
-  };
 }
 
 /**
- * 座標からエリアIDを取得（純粋関数版）
+ * 座標からエリアIDを取得
  */
-export function getAreaFromPositionPure(
+export function getAreaFromPosition(
   position: Position,
   areas: AreaConfig[],
   grid: GridConfig | null
 ): string | null {
-  if (!grid || areas.length === 0) {
-    return null;
-  }
+  if (!grid || areas.length === 0) return null;
 
   const { rows, cols } = grid;
   const cellWidth = 100 / cols;
   const cellHeight = 100 / rows;
 
-  const x = Math.max(0, Math.min(100, position.x));
-  const y = Math.max(0, Math.min(100, position.y));
+  const x = clamp(position.x, 0, 100);
+  const y = clamp(position.y, 0, 100);
 
   const col = Math.min(Math.floor(x / cellWidth), cols - 1);
   const row = Math.min(Math.floor(y / cellHeight), rows - 1);
 
-  const area = areas.find(
-    (a) => a.position.row === row && a.position.col === col
+  return (
+    areas.find((a) => a.position.row === row && a.position.col === col)?.id ??
+    null
   );
-
-  return area?.id ?? null;
 }
 
 /**
- * エリアのデフォルト位置を取得（純粋関数版）
+ * エリアのデフォルト位置を取得
  */
-export function getDefaultPositionPure(
+export function getDefaultPosition(
   areaId: string,
   areas: AreaConfig[],
   grid: GridConfig | null,
   index: number = 0
 ): Position {
-  if (!grid) {
-    return { x: 50, y: 50 };
-  }
+  if (!grid) return { x: 50, y: 50 };
 
   const area = areas.find((a) => a.id === areaId);
-  if (!area) {
-    return { x: 50, y: 50 };
-  }
+  if (!area) return { x: 50, y: 50 };
 
   const { rows, cols } = grid;
   const cellWidth = 100 / cols;
@@ -147,7 +81,7 @@ export function getDefaultPositionPure(
   const offsetY = ((Math.floor(index / 3) % 3) - 1) * 8;
 
   return {
-    x: Math.max(0, Math.min(100, centerX + offsetX)),
-    y: Math.max(0, Math.min(100, centerY + offsetY)),
+    x: clamp(centerX + offsetX, 0, 100),
+    y: clamp(centerY + offsetY, 0, 100),
   };
 }

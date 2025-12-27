@@ -16,6 +16,9 @@ export {
   useMatrixContextOptional,
 } from "./context/MatrixContext";
 
+// Utils
+export { clamp, clampPosition } from "./utils";
+
 // Types
 export type {
   AreaConfig,

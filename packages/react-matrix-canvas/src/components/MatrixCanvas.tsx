@@ -10,6 +10,7 @@ import type {
   MatrixCanvasProps,
   Position,
 } from "../types";
+import { clampPosition } from "../utils";
 import { Area } from "./Area";
 
 /**
@@ -25,6 +26,8 @@ export function MatrixCanvas({
   style,
   children,
 }: MatrixCanvasProps) {
+  const canvasRef = useRef<HTMLDivElement>(null);
+
   // グリッド設定の自動計算
   const computedGrid = useMemo<GridConfig | null>(() => {
     if (grid) return grid;
@@ -41,8 +44,10 @@ export function MatrixCanvas({
       areas={areas}
       grid={computedGrid}
       dragEndClickDelay={dragEndClickDelay}
+      canvasRef={canvasRef}
     >
       <MatrixCanvasInner
+        canvasRef={canvasRef}
         areas={areas}
         grid={computedGrid}
         onCanvasClick={onCanvasClick}
@@ -57,6 +62,7 @@ export function MatrixCanvas({
 }
 
 interface MatrixCanvasInnerProps {
+  canvasRef: React.RefObject<HTMLDivElement>;
   areas: AreaConfig[];
   grid: GridConfig | null;
   onCanvasClick?: (position: Position, areaId: string | null) => void;
@@ -67,6 +73,7 @@ interface MatrixCanvasInnerProps {
 }
 
 function MatrixCanvasInner({
+  canvasRef,
   areas,
   grid,
   onCanvasClick,
@@ -75,64 +82,105 @@ function MatrixCanvasInner({
   style,
   children,
 }: MatrixCanvasInnerProps) {
-  const canvasRef = useRef<HTMLDivElement>(null);
   const context = useMatrixContextOptional();
 
-  // キャンバスクリックハンドラ
+  // 座標からポジションを計算する共通関数
+  const calculatePosition = useCallback(
+    (clientX: number, clientY: number): Position | null => {
+      const rect = canvasRef.current?.getBoundingClientRect();
+      if (!rect) return null;
+
+      const x = ((clientX - rect.left) / rect.width) * 100;
+      const y = ((clientY - rect.top) / rect.height) * 100;
+
+      return clampPosition({ x, y });
+    },
+    [canvasRef]
+  );
+
+  // ドラッグ終了直後かどうかをチェック
+  const isRecentDragEnd = useCallback(() => {
+    if (context?.dragEndClickDelay && context.dragEndTimeRef?.current) {
+      const timeSinceDragEnd = Date.now() - context.dragEndTimeRef.current;
+      return timeSinceDragEnd < context.dragEndClickDelay;
+    }
+    return false;
+  }, [context]);
+
+  // マーカーやボタンのクリックかどうかをチェック
+  const isInteractiveElement = useCallback((target: HTMLElement) => {
+    return (
+      target.closest(".react-matrix-canvas-marker") ||
+      target.closest(".react-matrix-canvas-tooltip") ||
+      target.closest("button")
+    );
+  }, []);
+
+  // キャンバスクリックハンドラ（マウス）
   const handleCanvasClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!onCanvasClick) return;
+      if (isRecentDragEnd()) return;
+      if (isInteractiveElement(e.target as HTMLElement)) return;
 
-      // ドラッグ終了直後のクリックを無視
-      if (context?.dragEndClickDelay && context.dragEndTimeRef?.current) {
-        const timeSinceDragEnd = Date.now() - context.dragEndTimeRef.current;
-        if (timeSinceDragEnd < context.dragEndClickDelay) {
-          return;
-        }
-      }
-
-      // マーカーやツールチップのクリックは無視
-      const target = e.target as HTMLElement;
-      if (
-        target.closest(".react-matrix-canvas-marker") ||
-        target.closest(".react-matrix-canvas-tooltip") ||
-        target.closest("button")
-      ) {
-        return;
-      }
-
-      const rect = canvasRef.current?.getBoundingClientRect();
-      if (!rect) return;
-
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-      const position: Position = {
-        x: Math.max(0, Math.min(100, x)),
-        y: Math.max(0, Math.min(100, y)),
-      };
+      const position = calculatePosition(e.clientX, e.clientY);
+      if (!position) return;
 
       const areaId = context?.getAreaFromPosition(position) ?? null;
       onCanvasClick(position, areaId);
     },
-    [onCanvasClick, context]
+    [
+      onCanvasClick,
+      context,
+      calculatePosition,
+      isRecentDragEnd,
+      isInteractiveElement,
+    ]
   );
 
-  // グリッドスタイル
-  const gridStyle: CSSProperties = grid
-    ? {
-        display: "grid",
-        gridTemplateRows: `repeat(${grid.rows}, 1fr)`,
-        gridTemplateColumns: `repeat(${grid.cols}, 1fr)`,
-      }
-    : {};
+  // キャンバスタップハンドラ（タッチ）
+  const handleCanvasTouchEnd = useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      if (!onCanvasClick) return;
+      if (isRecentDragEnd()) return;
+      if (isInteractiveElement(e.target as HTMLElement)) return;
 
-  const canvasStyle: CSSProperties = {
-    position: "relative",
-    width: "100%",
-    ...gridStyle,
-    ...style,
-  };
+      // タッチが1本で、移動がなかった場合のみタップとして処理
+      if (e.changedTouches.length !== 1) return;
+
+      const touch = e.changedTouches[0];
+      const position = calculatePosition(touch.clientX, touch.clientY);
+      if (!position) return;
+
+      const areaId = context?.getAreaFromPosition(position) ?? null;
+      onCanvasClick(position, areaId);
+    },
+    [
+      onCanvasClick,
+      context,
+      calculatePosition,
+      isRecentDragEnd,
+      isInteractiveElement,
+    ]
+  );
+
+  // キャンバススタイル（メモ化）
+  const canvasStyle = useMemo<CSSProperties>(() => {
+    const gridStyle: CSSProperties = grid
+      ? {
+          display: "grid",
+          gridTemplateRows: `repeat(${grid.rows}, 1fr)`,
+          gridTemplateColumns: `repeat(${grid.cols}, 1fr)`,
+        }
+      : {};
+
+    return {
+      position: "relative",
+      width: "100%",
+      ...gridStyle,
+      ...style,
+    };
+  }, [grid, style]);
 
   // エリアをグリッド位置でソート
   const sortedAreas = useMemo(() => {
@@ -144,19 +192,19 @@ function MatrixCanvasInner({
     });
   }, [areas]);
 
-  // canvasRefをcontextに渡す（MatrixProviderで使用）
-  if (context && canvasRef.current) {
-    (
-      context.canvasRef as React.MutableRefObject<HTMLDivElement | null>
-    ).current = canvasRef.current;
-  }
+  // className連結（メモ化）
+  const combinedClassName = useMemo(
+    () => ["react-matrix-canvas", className].filter(Boolean).join(" "),
+    [className]
+  );
 
   return (
     <div
       ref={canvasRef}
-      className={`react-matrix-canvas ${className}`}
+      className={combinedClassName}
       style={canvasStyle}
       onClick={handleCanvasClick}
+      onTouchEnd={handleCanvasTouchEnd}
       role="application"
       aria-label="Matrix Canvas"
     >

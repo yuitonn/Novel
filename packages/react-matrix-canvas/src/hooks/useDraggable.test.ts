@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { clampPosition } from "./useDraggable";
+import { clampPosition } from "../utils";
 
 /**
  * Property 4: Drag position clamping

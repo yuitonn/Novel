@@ -1,14 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useMatrixContext } from "../context/MatrixContext";
 import { useDraggable } from "../hooks/useDraggable";
 import { useTooltip } from "../hooks/useTooltip";
 import type { MarkerProps, Position } from "../types";
+import { clampPosition } from "../utils";
 import { Tooltip } from "./Tooltip";
 
 const DEFAULT_SIZE = 20;
 const DEFAULT_COLOR = "#3b82f6";
 const KEYBOARD_STEP = 2; // 矢印キーでの移動量（%）
+const DRAG_END_CLICK_THRESHOLD = 150; // ドラッグ終了後のクリック無視時間（ms）
 
 /**
  * Marker - マトリクス上に配置されるドラッグ可能なマーカー
@@ -38,62 +40,29 @@ export function Marker<T = unknown>({
   const { canvasRef, getAreaFromPosition, getDefaultPosition, setIsDragging } =
     useMatrixContext();
 
-  // 位置の状態管理（初期値のみ外部から取得、以降は内部管理）
-  const [internalPosition, setInternalPosition] = useState<Position>(() => {
+  // 位置の計算（外部位置優先、なければデフォルト位置）
+  const position = useMemo<Position>(() => {
     if (externalPosition) return externalPosition;
     if (externalAreaId) return getDefaultPosition(externalAreaId);
     return { x: 50, y: 50 };
-  });
+  }, [externalPosition, externalAreaId, getDefaultPosition]);
 
-  // 外部からのposition変更を反映（ドラッグ中は無視、かつ明示的に異なる場合のみ）
-  const isDraggingRef = useRef(false);
-  const lastExternalPositionRef = useRef(externalPosition);
-
-  useEffect(() => {
-    // 初回レンダリング後、外部位置が明示的に変更された場合のみ反映
-    // ドラッグ中は無視
-    if (
-      externalPosition &&
-      !isDraggingRef.current &&
-      lastExternalPositionRef.current !== externalPosition &&
-      (lastExternalPositionRef.current?.x !== externalPosition.x ||
-        lastExternalPositionRef.current?.y !== externalPosition.y)
-    ) {
-      setInternalPosition(externalPosition);
-    }
-    lastExternalPositionRef.current = externalPosition;
-  }, [externalPosition]);
-
-  const [currentAreaId, setCurrentAreaId] = useState<string | undefined>(
-    externalAreaId
-  );
-
-  // 外部からのareaId変更を反映
-  useEffect(() => {
-    if (externalAreaId) {
-      setCurrentAreaId(externalAreaId);
-    }
-  }, [externalAreaId]);
+  // 現在のエリアID
+  const currentAreaId = externalAreaId;
 
   const [isHovered, setIsHovered] = useState(false);
 
   // 位置変更ハンドラ
   const handlePositionChange = useCallback(
     (newPosition: Position) => {
-      // クランプ
-      const clampedPosition: Position = {
-        x: Math.max(0, Math.min(100, newPosition.x)),
-        y: Math.max(0, Math.min(100, newPosition.y)),
-      };
+      const clampedPosition = clampPosition(newPosition);
 
-      setInternalPosition(clampedPosition);
       onPositionChange?.(clampedPosition);
 
       // エリア変更チェック
       const newAreaId = getAreaFromPosition(clampedPosition);
       if (newAreaId && newAreaId !== currentAreaId) {
         onAreaChange?.(newAreaId, currentAreaId ?? "");
-        setCurrentAreaId(newAreaId);
       }
     },
     [currentAreaId, getAreaFromPosition, onPositionChange, onAreaChange]
@@ -101,27 +70,29 @@ export function Marker<T = unknown>({
 
   // ドラッグ開始ハンドラ
   const handleDragStart = useCallback(() => {
-    isDraggingRef.current = true;
     setIsDragging(true);
   }, [setIsDragging]);
 
   // ドラッグ終了ハンドラ
   const handleDragEndInternal = useCallback(() => {
-    isDraggingRef.current = false;
     setIsDragging(false);
     onDragEnd?.();
   }, [setIsDragging, onDragEnd]);
 
   // ドラッグ処理
-  const { isDragging, handleMouseDown, hasDraggedRef, dragEndTimeRef } =
-    useDraggable({
-      elementRef: markerRef,
-      containerRef: canvasRef,
-      onPositionChange: handlePositionChange,
-      onDragStart: handleDragStart,
-      onDragEnd: handleDragEndInternal,
-      disabled,
-    });
+  const {
+    isDragging,
+    handleMouseDown,
+    handleTouchStart,
+    hasDraggedRef,
+    dragEndTimeRef,
+  } = useDraggable({
+    containerRef: canvasRef,
+    onPositionChange: handlePositionChange,
+    onDragStart: handleDragStart,
+    onDragEnd: handleDragEndInternal,
+    disabled,
+  });
 
   // ツールチップ処理
   const { showTooltip, tooltipPosition, handleShowTooltip, handleHideTooltip } =
@@ -149,9 +120,9 @@ export function Marker<T = unknown>({
       if (hasDraggedRef.current) {
         return;
       }
-      // ドラッグ終了直後（150ms以内）のクリックは無視
+      // ドラッグ終了直後のクリックは無視
       const timeSinceDragEnd = Date.now() - (dragEndTimeRef.current ?? 0);
-      if (timeSinceDragEnd < 150) {
+      if (timeSinceDragEnd < DRAG_END_CLICK_THRESHOLD) {
         return;
       }
       onClick?.();
@@ -164,95 +135,113 @@ export function Marker<T = unknown>({
     (e: React.KeyboardEvent) => {
       if (disabled) return;
 
-      let dx = 0;
-      let dy = 0;
+      const keyActions: Record<string, { dx: number; dy: number } | "click"> = {
+        ArrowUp: { dx: 0, dy: -KEYBOARD_STEP },
+        ArrowDown: { dx: 0, dy: KEYBOARD_STEP },
+        ArrowLeft: { dx: -KEYBOARD_STEP, dy: 0 },
+        ArrowRight: { dx: KEYBOARD_STEP, dy: 0 },
+        Enter: "click",
+        " ": "click",
+      };
 
-      switch (e.key) {
-        case "ArrowUp":
-          dy = -KEYBOARD_STEP;
-          break;
-        case "ArrowDown":
-          dy = KEYBOARD_STEP;
-          break;
-        case "ArrowLeft":
-          dx = -KEYBOARD_STEP;
-          break;
-        case "ArrowRight":
-          dx = KEYBOARD_STEP;
-          break;
-        case "Enter":
-        case " ":
-          onClick?.();
-          e.preventDefault();
-          return;
-        default:
-          return;
-      }
+      const action = keyActions[e.key];
+      if (!action) return;
 
       e.preventDefault();
-      handlePositionChange({
-        x: internalPosition.x + dx,
-        y: internalPosition.y + dy,
-      });
+
+      if (action === "click") {
+        onClick?.();
+      } else {
+        handlePositionChange({
+          x: position.x + action.dx,
+          y: position.y + action.dy,
+        });
+      }
     },
-    [disabled, internalPosition, handlePositionChange, onClick]
+    [disabled, position, handlePositionChange, onClick]
   );
 
   // ツールチップコンテンツの解決
-  const resolveTooltipContent = (): ReactNode => {
+  const tooltipContent = useMemo((): ReactNode => {
     if (!tooltip) return null;
     if (typeof tooltip === "function") {
       return tooltip(data as T);
     }
     return tooltip;
-  };
+  }, [tooltip, data]);
 
-  // ホバー時のスケール変換
-  const scaleTransform =
-    isHovered && hoverScale && !isDragging ? `scale(${hoverScale})` : "";
+  // マーカースタイル（メモ化）
+  const markerStyle = useMemo<CSSProperties>(() => {
+    const scaleTransform =
+      isHovered && hoverScale && !isDragging ? `scale(${hoverScale})` : "";
 
-  const markerStyle: CSSProperties = {
-    position: "absolute",
-    left: `${internalPosition.x}%`,
-    top: `${internalPosition.y}%`,
-    transform: `translate(-50%, -50%) ${scaleTransform}`.trim(),
-    width: size,
-    height: size,
-    borderRadius: "50%",
-    backgroundColor: color,
-    cursor: disabled ? "default" : "move",
-    zIndex: isDragging ? 1000 : isHovered ? 50 : 10,
-    transition: isDragging ? "none" : "transform 0.3s, box-shadow 0.2s",
-    boxShadow: isDragging
-      ? "0 4px 12px rgba(0,0,0,0.3)"
-      : "0 2px 4px rgba(0,0,0,0.2)",
-    ...style,
-    ...(isHovered && !isDragging ? hoverStyle : {}),
-  };
+    return {
+      position: "absolute",
+      left: `${position.x}%`,
+      top: `${position.y}%`,
+      transform: `translate(-50%, -50%) ${scaleTransform}`.trim(),
+      width: size,
+      height: size,
+      borderRadius: "50%",
+      backgroundColor: color,
+      cursor: disabled ? "default" : "move",
+      zIndex: isDragging ? 1000 : isHovered ? 50 : 10,
+      transition: isDragging ? "none" : "transform 0.3s, box-shadow 0.2s",
+      boxShadow: isDragging
+        ? "0 4px 12px rgba(0,0,0,0.3)"
+        : "0 2px 4px rgba(0,0,0,0.2)",
+      ...style,
+      ...(isHovered && !isDragging ? hoverStyle : {}),
+    };
+  }, [
+    position,
+    size,
+    color,
+    disabled,
+    isDragging,
+    isHovered,
+    hoverScale,
+    style,
+    hoverStyle,
+  ]);
 
-  const tooltipContent = resolveTooltipContent();
-  const shouldShowTooltip = showTooltip && !isDragging && tooltipPosition;
+  const shouldShowTooltip =
+    showTooltip && !isDragging && tooltipPosition !== null;
+
+  // className連結（メモ化）
+  const combinedClassName = useMemo(() => {
+    const classes = ["react-matrix-canvas-marker", className];
+    if (isHovered && !isDragging) {
+      classes.push(hoverClassName);
+    }
+    return classes.filter(Boolean).join(" ");
+  }, [className, hoverClassName, isHovered, isDragging]);
+
+  const markerElement = (
+    <div
+      ref={markerRef}
+      className={combinedClassName}
+      style={markerStyle}
+      data-marker-id={id}
+      onMouseDown={handleMouseDown}
+      onTouchStart={handleTouchStart}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role="button"
+      tabIndex={disabled ? -1 : 0}
+      aria-label={`Marker ${id}`}
+    >
+      {children}
+    </div>
+  );
 
   // カスタムツールチップレンダリング
   if (renderTooltip && shouldShowTooltip) {
     return (
       <>
-        <div
-          ref={markerRef}
-          className={`react-matrix-canvas-marker ${className} ${isHovered && !isDragging ? hoverClassName : ""}`}
-          style={markerStyle}
-          data-marker-id={id}
-          onMouseDown={handleMouseDown}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          onClick={handleClick}
-          onKeyDown={handleKeyDown}
-          role="button"
-          tabIndex={disabled ? -1 : 0}
-          aria-label={`Marker ${id}`}
-        >
-          {children}
-        </div>
+        {markerElement}
         {renderTooltip({
           data: data as T,
           position: tooltipPosition,
@@ -265,23 +254,7 @@ export function Marker<T = unknown>({
 
   return (
     <>
-      <div
-        ref={markerRef}
-        className={`react-matrix-canvas-marker ${className} ${isHovered && !isDragging ? hoverClassName : ""}`}
-        style={markerStyle}
-        data-marker-id={id}
-        onMouseDown={handleMouseDown}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleClick}
-        onKeyDown={handleKeyDown}
-        role="button"
-        tabIndex={disabled ? -1 : 0}
-        aria-label={`Marker ${id}`}
-      >
-        {children}
-      </div>
-
+      {markerElement}
       {tooltipContent && shouldShowTooltip && (
         <Tooltip
           content={tooltipContent}

@@ -7,6 +7,7 @@ Eisenhower matrices, BCG matrices, risk matrices, and other quadrant-based UIs.
 
 - 🎯 **Flexible Grid System** - Support for 2x2, 3x3, or custom grid configurations
 - 🖱️ **Drag & Drop** - Smooth dragging with area detection
+- 📱 **Touch Support** - Full touch device support for mobile
 - 💬 **Tooltips** - Built-in tooltip support with customizable content
 - ⌨️ **Keyboard Navigation** - Full keyboard accessibility
 - 🎨 **Customizable** - Minimal styling, easy to customize
