@@ -1,5 +1,6 @@
 import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useProjects } from "@/features/app/project";
+import type { Project } from "@/types";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
@@ -163,13 +164,9 @@ export function Sidebar() {
 }
 
 interface SidebarContentProps {
-  projects: ReturnType<typeof useProjects>["projects"];
+  projects: Project[];
   selectedProjectId: string | null;
-  selectedProject: ReturnType<typeof useProjects>["getProjectById"] extends (
-    id: string
-  ) => infer R
-    ? R
-    : never;
+  selectedProject: Project | undefined;
   isDropdownOpen: boolean;
   setIsDropdownOpen: (open: boolean) => void;
   currentView: "project" | "hobbit" | "design" | "novel" | "settings";

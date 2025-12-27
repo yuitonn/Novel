@@ -35,8 +35,7 @@ export const validateFeedback = (
 ): { valid: true; data: FeedbackData } | { valid: false; error: string } => {
   const result = feedbackDataSchema.safeParse(data);
   if (!result.success) {
-    const issues = result.error.issues ?? result.error.errors ?? [];
-    const firstError = issues[0];
+    const firstError = result.error.issues[0];
     return {
       valid: false,
       error: firstError?.message ?? "バリデーションエラー",
