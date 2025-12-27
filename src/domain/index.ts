@@ -8,6 +8,7 @@ export {
   getHobbitAreaColors,
   getHobbitAreaFromPosition,
   getHobbitAreaLabel,
+  // 後方互換性のためのエイリアス（deprecated）
   getQuadrantColors,
   getQuadrantFromPosition,
   getQuadrantLabel,
@@ -16,7 +17,6 @@ export {
   HOBBIT_AREAS,
   QUADRANT_LAYOUT,
   QUADRANT_POSITIONS,
-  // 後方互換性のためのエイリアス（deprecated）
   QUADRANTS,
 } from "./hobbitArea";
 export type {

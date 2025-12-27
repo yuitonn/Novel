@@ -3,7 +3,7 @@ import type { Hobbit, HobbitAreaType } from "@/types";
 import { Plus } from "lucide-react";
 import { HobbitCard } from "./HobbitCard";
 
-interface QuadrantGridProps {
+interface AreaGridProps {
   areaId: HobbitAreaType;
   hobbits: Hobbit[];
   onSelectHobbit: (hobbitId: string) => void;
@@ -12,14 +12,17 @@ interface QuadrantGridProps {
   onDeleteHobbit: (id: string) => void;
 }
 
-export function QuadrantGrid({
+/**
+ * AreaGrid - エリア別のHobbitグリッド表示コンポーネント
+ */
+export function AreaGrid({
   areaId,
   hobbits,
   onSelectHobbit,
   onAddHobbit,
   onUpdateHobbit,
   onDeleteHobbit,
-}: QuadrantGridProps) {
+}: AreaGridProps) {
   const area = HOBBIT_AREAS[areaId];
 
   return (
@@ -65,3 +68,6 @@ export function QuadrantGrid({
     </div>
   );
 }
+
+/** @deprecated Use AreaGrid instead */
+export const QuadrantGrid = AreaGrid;

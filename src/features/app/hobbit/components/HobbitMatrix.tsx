@@ -1,8 +1,8 @@
 import { HOBBIT_AREA_LAYOUT } from "@/domain";
 import type { Hobbit, HobbitAreaType } from "@/types";
 import { useState } from "react";
+import { AreaGrid } from "./AreaGrid";
 import { HobbitForm } from "./HobbitForm";
-import { QuadrantGrid } from "./QuadrantGrid";
 
 interface HobbitMatrixProps {
   projectId: string;
@@ -73,7 +73,7 @@ export function HobbitMatrix({
             const areaHobbits = hobbits.filter((h) => h.area === id);
 
             return (
-              <QuadrantGrid
+              <AreaGrid
                 key={id}
                 areaId={id}
                 hobbits={areaHobbits}
