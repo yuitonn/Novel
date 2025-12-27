@@ -79,7 +79,7 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-blue-500" />
-              <h2 className="text-lg font-medium text-gray-900">
+              <h2 className="dark:text-dark-text text-lg font-medium text-gray-900">
                 フィードバック
               </h2>
             </div>
@@ -87,19 +87,19 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
               type="button"
               onClick={handleClose}
               disabled={isSubmitting}
-              className="rounded-xl p-2 transition-colors hover:bg-gray-100 disabled:opacity-50"
+              className="dark:hover:bg-dark-hover rounded-xl p-2 transition-colors hover:bg-gray-100 disabled:opacity-50"
             >
-              <X className="h-5 w-5 text-gray-500" />
+              <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
           </div>
 
-          <p className="mb-6 text-sm text-gray-600">
+          <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">
             ご意見・ご要望をお聞かせください。より良いサービス改善に役立てます。
           </p>
 
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="mb-4">
-              <label className="mb-2 block text-sm font-medium text-gray-700">
+              <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
                 フィードバックの種類
               </label>
               <Controller
@@ -125,14 +125,14 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
             <div className="mb-6">
               <label
                 htmlFor="message"
-                className="mb-2 block text-sm font-medium text-gray-700"
+                className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 メッセージ
               </label>
               <textarea
                 id="message"
                 {...register("message")}
-                className="min-h-[120px] w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed transition-all focus:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+                className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text min-h-[120px] w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed transition-all focus:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-300/50"
                 placeholder="ご意見・ご要望をお書きください..."
                 disabled={isSubmitting}
               />
@@ -165,7 +165,7 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                 type="button"
                 onClick={handleClose}
                 disabled={isSubmitting}
-                className="flex-1 rounded-xl bg-gray-100 px-6 py-3 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-gray-200 disabled:opacity-50"
+                className="dark:bg-dark-hover dark:text-dark-text dark:hover:bg-dark-border flex-1 rounded-xl bg-gray-100 px-6 py-3 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-gray-200 disabled:opacity-50"
               >
                 キャンセル
               </button>
