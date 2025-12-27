@@ -13,10 +13,13 @@ import { translateAuthError } from "../utils/translateError";
 
 export function ResetPasswordScreen() {
   const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasSession, setHasSession] = useState<boolean | null>(null);
 
-  const form = useForm<ResetPasswordFormData>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ResetPasswordFormData>({
     resolver: zodResolver(resetPasswordSchema),
     defaultValues: { password: "", confirmPassword: "" },
   });
@@ -52,8 +55,7 @@ export function ResetPasswordScreen() {
     });
   }, [navigate]);
 
-  const handleSubmit = async (data: ResetPasswordFormData) => {
-    setIsSubmitting(true);
+  const onSubmit = async (data: ResetPasswordFormData) => {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
 
@@ -61,7 +63,6 @@ export function ResetPasswordScreen() {
         toast.error(
           "セッションが無効です。もう一度パスワードリセットメールを送信してください。"
         );
-        setIsSubmitting(false);
         return;
       }
 
@@ -72,7 +73,6 @@ export function ResetPasswordScreen() {
       );
     } catch (error) {
       toast.error(translateAuthError(error));
-      setIsSubmitting(false);
     }
   };
 
@@ -103,10 +103,7 @@ export function ResetPasswordScreen() {
             新しいパスワードを入力してください。
           </p>
 
-          <form
-            onSubmit={form.handleSubmit(handleSubmit)}
-            className="space-y-5"
-          >
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
               <label
                 htmlFor="password"
@@ -117,13 +114,13 @@ export function ResetPasswordScreen() {
               <input
                 id="password"
                 type="password"
-                {...form.register("password")}
+                {...register("password")}
                 className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="••••••••"
               />
-              {form.formState.errors.password && (
+              {errors.password && (
                 <p className="mt-1 text-sm text-red-500">
-                  {form.formState.errors.password.message}
+                  {errors.password.message}
                 </p>
               )}
               <p className="mt-1 text-xs text-gray-500">8文字以上</p>
@@ -139,13 +136,13 @@ export function ResetPasswordScreen() {
               <input
                 id="confirmPassword"
                 type="password"
-                {...form.register("confirmPassword")}
+                {...register("confirmPassword")}
                 className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="••••••••"
               />
-              {form.formState.errors.confirmPassword && (
+              {errors.confirmPassword && (
                 <p className="mt-1 text-sm text-red-500">
-                  {form.formState.errors.confirmPassword.message}
+                  {errors.confirmPassword.message}
                 </p>
               )}
             </div>

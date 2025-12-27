@@ -32,14 +32,12 @@ interface FeedbackModalProps {
 }
 
 function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
   const {
     control,
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<FeedbackData>({
     resolver: zodResolver(feedbackDataSchema),
     defaultValues: {
@@ -49,7 +47,6 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
   });
 
   const onSubmit = async (data: FeedbackData) => {
-    setIsSubmitting(true);
     try {
       await submitFeedback(data);
       toast.success("フィードバックを送信しました");
@@ -63,8 +60,6 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
       } else {
         toast.error("フィードバックの送信に失敗しました");
       }
-    } finally {
-      setIsSubmitting(false);
     }
   };
 

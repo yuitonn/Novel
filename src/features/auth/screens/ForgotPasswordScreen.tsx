@@ -1,7 +1,6 @@
 import { authApi } from "@/features/auth/api/authApi";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -13,15 +12,17 @@ import { translateAuthError } from "../utils/translateError";
 
 export function ForgotPasswordScreen() {
   const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const form = useForm<ForgotPasswordFormData>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
     defaultValues: { email: "" },
   });
 
-  const handleSubmit = async (data: ForgotPasswordFormData) => {
-    setIsSubmitting(true);
+  const onSubmit = async (data: ForgotPasswordFormData) => {
     try {
       await authApi.resetPassword(data.email);
       toast.success("パスワードリセットメールを送信しました");
@@ -30,7 +31,6 @@ export function ForgotPasswordScreen() {
       );
     } catch (error) {
       toast.error(translateAuthError(error));
-      setIsSubmitting(false);
     }
   };
 
@@ -53,10 +53,7 @@ export function ForgotPasswordScreen() {
             登録したメールアドレスを入力してください。パスワードリセット用のリンクを送信します。
           </p>
 
-          <form
-            onSubmit={form.handleSubmit(handleSubmit)}
-            className="space-y-5"
-          >
+          <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div>
               <label
                 htmlFor="email"
@@ -67,13 +64,13 @@ export function ForgotPasswordScreen() {
               <input
                 id="email"
                 type="email"
-                {...form.register("email")}
+                {...register("email")}
                 className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
                 placeholder="example@email.com"
               />
-              {form.formState.errors.email && (
+              {errors.email && (
                 <p className="mt-1 text-sm text-red-500">
-                  {form.formState.errors.email.message}
+                  {errors.email.message}
                 </p>
               )}
             </div>
