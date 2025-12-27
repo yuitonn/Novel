@@ -8,7 +8,7 @@
 
 ## 📚 技術スタック比較
 
-| 項目           |        Next型         | このプロジェクト    |
+| 項目           | あなたの経験           | このプロジェクト    |
 | -------------- | ---------------------- | ------------------- |
 | フレームワーク | Next.js (Pages Router) | React + Vite (SPA)  |
 | API通信        | Aspida                 | Supabase Client SDK |
@@ -20,134 +20,32 @@
 
 ## 🔄 データフローの全体像
 
+### レイヤー構造（抽象→具体）
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         Router                                   │
-│  /projects/:projectId/hobbits/:hobbitId                         │
+│  1. Component / Feature                                         │
+│     UI表示、ユーザー操作のハンドリング                           │
 └─────────────────────────────────────────────────────────────────┘
-                              │
+                              │ 呼び出し
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                    HobbitFeature.tsx                             │
-│  ┌─────────────────────────────────────────────────────────────┐│
-│  │ useHobbits(projectId)  → SWR → supabase.from('hobbits')    ││
-│  │ useDesigns(hobbitId)   → SWR → supabase.from('designs')    ││
-│  │ useNovels(projectId)   → SWR → supabase.from('novels')     ││
-│  └─────────────────────────────────────────────────────────────┘│
-│                              │                                   │
-│              props経由で子コンポーネントに渡す                    │
-│                              ▼                                   │
-│  ┌─────────────────────────────────────────────────────────────┐│
-│  │ <ActionFeature                                              ││
-│  │   designs={designs}                                         ││
-│  │   onUpdateDesign={updateDesign}  ← useDesignsから取得       ││
-│  │   onUpdateHobbit={...}                                      ││
-│  │ />                                                          ││
-│  └─────────────────────────────────────────────────────────────┘│
+│  2. データフック（SWR）                                          │
+│     データ取得・更新・キャッシュ管理・楽観的更新                  │
+└─────────────────────────────────────────────────────────────────┘
+                              │ 内部で呼び出し
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  3. API層（Supabase）                                            │
+│     実際のDB操作（SELECT, INSERT, UPDATE, DELETE）              │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
----
+### ポイント
 
-## 🎯 具体例: `onUpdateDesign` の流れ
-
-### 1️⃣ 定義場所: `useDesigns` フック
-
-```typescript
-// src/features/app/design/hooks/useDesigns.ts
-
-export const useDesigns = (hobbitId?: string) => {
-  // SWRでデータ取得
-  const { data, mutate } = useSWR(
-    hobbitId ? swrKeys.designs(hobbitId) : null,  // キー
-    () => designApi.fetchByHobbitId(hobbitId!)    // fetcher
-  );
-
-  // 更新関数
-  const updateDesign = useCallback(
-    async (id: string, updates: Partial<Design>) => {
-      await mutate(
-        async (current) => {
-          // Supabaseに更新リクエスト
-          await designApi.update(id, updates);
-          // ローカルキャッシュも更新
-          return current?.map((d) =>
-            d.id === id ? { ...d, ...updates } : d
-          );
-        },
-        {
-          optimisticData: designs.map(...),  // 楽観的更新
-          rollbackOnError: true,              // エラー時ロールバック
-        }
-      );
-    },
-    [designs, mutate]
-  );
-
-  return { designs, updateDesign, ... };
-};
-```
-
-### 2️⃣ 親コンポーネントで呼び出し
-
-```typescript
-// src/features/app/hobbit/HobbitFeature.tsx
-
-export function HobbitFeature() {
-  const { projectId, hobbitId } = useParams();
-
-  // ここでフックを呼ぶ！
-  const { designs, updateDesign } = useDesigns(hobbitId);
-
-  return (
-    <ActionFeature
-      designs={designs}
-      onUpdateDesign={updateDesign}  // propsとして渡す
-    />
-  );
-}
-```
-
-### 3️⃣ 子コンポーネントで使用
-
-```typescript
-// src/features/app/action/ActionFeature.tsx
-
-interface ActionFeatureProps {
-  designs: Design[];
-  onUpdateDesign: (id: string, updates: Partial<Design>) => void;
-}
-
-export function ActionFeature({ designs, onUpdateDesign }: ActionFeatureProps) {
-  // useActionフックに渡す
-  const { handleToggleItem } = useAction({
-    designs,
-    onUpdateDesign,  // ここで渡す
-  });
-
-  return <DesignCard onToggleItem={handleToggleItem} />;
-}
-```
-
-### 4️⃣ ロジックフックで実際に呼ぶ
-
-```typescript
-// src/features/app/action/hooks/useAction.ts
-
-export function useAction({ designs, onUpdateDesign }: UseActionProps) {
-  const handleToggleItem = (designId: string, itemId: string) => {
-    const design = designs.find((d) => d.id === designId);
-    const updatedItems = design.items.map((item) =>
-      item.id === itemId ? { ...item, completed: !item.completed } : item
-    );
-
-    // ここで親から渡された関数を呼ぶ！
-    onUpdateDesign(designId, { items: updatedItems });
-  };
-
-  return { handleToggleItem };
-}
-```
+- **コンポーネントは直接APIを呼ばない** → 必ずデータフック経由
+- **データフックはSWRでキャッシュ管理** → 楽観的更新でUX向上
+- **API層はSupabaseのラッパー** → snake_case ↔ camelCase変換
 
 ---
 
@@ -186,94 +84,11 @@ src/
 
 ## 🔑 フックの種類と配置場所
 
-### 1. データフック（SWR）
-
-**場所**: `features/xxx/hooks/useXxx.ts` **役割**: サーバーデータの取得・更新・キャッシュ管理
-
-```typescript
-// useDesigns, useHobbits, useNovels, useProjects
-// → Supabaseとの通信、楽観的更新、キャッシュ管理
-```
-
-### 2. ロジックフック
-
-**場所**: `features/xxx/hooks/useXxx.ts` **役割**: UIロジック、状態管理、イベントハンドラ
-
-```typescript
-// useAction, useModalManager, useDraggable, useTooltip
-// → ローカルstate、計算ロジック、イベント処理
-```
-
-### 3. 汎用フック
-
-**場所**: `src/hooks/` **役割**: 複数featureで共有するユーティリティ
-
-```typescript
-// useAppNavigation（ルーティング）
-// → feature横断で使う共通機能
-```
-
----
-
-## 🤔 よくある疑問
-
-### Q: なぜ `useAction` は `features/action/hooks` にある？
-
-**A**: `useAction` は ActionFeature 専用のUIロジックフックだから。
-
-- データ取得（`useDesigns`）は design feature に
-- UIロジック（`useAction`）は action feature に
-- 汎用ロジック（`useDraggable`）は hobbit feature に（今回のリファクタで作成）
-
-### Q: Aspidaとの違いは？
-
-| Aspida                      | このプロジェクト                  |
-| --------------------------- | --------------------------------- |
-| 型安全なAPIクライアント生成 | Supabase SDKが型を提供            |
-| `api.users.$get()`          | `supabase.from('users').select()` |
-| OpenAPI/Swagger連携         | Supabase型定義ファイル            |
-
-### Q: Next.js Pages Routerとの違いは？
-
-| Next.js Pages              | React Router                  |
-| -------------------------- | ----------------------------- |
-| `pages/users/[id].tsx`     | `routes/app.tsx` で定義       |
-| `useRouter().query.id`     | `useParams().id`              |
-| `getServerSideProps`       | なし（SPA、クライアントのみ） |
-| ファイルベースルーティング | 設定ベースルーティング        |
-
----
-
-## 🔄 SWRの楽観的更新パターン
-
-```typescript
-const updateDesign = async (id: string, updates: Partial<Design>) => {
-  await mutate(
-    // 1. 実際のAPI呼び出し
-    async (current) => {
-      const success = await designApi.update(id, updates);
-      if (!success) return current;  // 失敗時は元に戻す
-      return current?.map((d) => d.id === id ? { ...d, ...updates } : d);
-    },
-    {
-      // 2. 楽観的更新（即座にUIに反映）
-      optimisticData: designs.map((d) =>
-        d.id === id ? { ...d, ...updates } : d
-      ),
-      // 3. エラー時は自動ロールバック
-      rollbackOnError: true,
-      // 4. 再検証しない（APIレスポンスを信頼）
-      revalidate: false,
-    }
-  );
-};
-```
-
-**メリット**:
-
-- ユーザーは即座に変更を確認できる
-- ネットワーク遅延を感じない
-- エラー時は自動で元に戻る
+| 種類           | 場所                  | 役割                       | 例                         |
+| -------------- | --------------------- | -------------------------- | -------------------------- |
+| データフック   | `features/xxx/hooks/` | サーバーデータの取得・更新 | useHobbits, useDesigns     |
+| ロジックフック | `features/xxx/hooks/` | UIロジック、イベント処理   | useAction, useModalManager |
+| 汎用フック     | `src/hooks/`          | feature横断の共通機能      | useAppNavigation           |
 
 ---
 
@@ -294,7 +109,7 @@ const { designs } = useDesigns(hobbitId);
 const { sidebarOpen } = useAppStore();
 
 // フォームステート（react-hook-form + zod）
-const { register, handleSubmit, formState: { errors } } = useForm<FormData>({
+const { register, handleSubmit } = useForm<FormData>({
   resolver: zodResolver(schema),
 });
 
@@ -307,22 +122,207 @@ const { openModals, openModal, closeModal } = useModalManager();
 このプロジェクトでは **全てのフォームは `react-hook-form` + `zod`** で管理する：
 
 ```typescript
-// ✅ 正しい: react-hook-form + zod
+// ✅ 正しい
 const form = useForm<HobbitFormData>({
   resolver: zodResolver(hobbitSchema),
-  defaultValues: { title: "", description: "" },
 });
 
 // ❌ 間違い: useStateでフォーム管理
 const [title, setTitle] = useState("");
-const [description, setDescription] = useState("");
 ```
 
-**メリット:**
+---
 
-- 型安全なバリデーション
-- 一貫したエラーハンドリング
-- パフォーマンス最適化（再レンダリング最小化）
+## 🎯 具体例: `onUpdateDesign` の流れ
+
+ここからは具体的なコードで、上記の概念がどう実装されているか見ていきます。
+
+### 全体の流れ
+
+```
+HobbitFeature (親)
+    │
+    │ useDesigns() でデータフックを呼ぶ
+    │ → { designs, updateDesign } を取得
+    │
+    │ propsとして子に渡す
+    ▼
+ActionFeature (子)
+    │
+    │ useAction() にonUpdateDesignを渡す
+    │
+    │ ユーザーがチェックボックスをクリック
+    ▼
+useAction (ロジックフック)
+    │
+    │ handleToggleItem() が呼ばれる
+    │ → onUpdateDesign() を呼ぶ
+    ▼
+useDesigns (データフック)
+    │
+    │ mutate() で楽観的更新
+    │ → designApi.update() を呼ぶ
+    ▼
+designApi (API層)
+    │
+    │ supabase.from("designs").update()
+    ▼
+Supabase (DB)
+```
+
+### 1️⃣ API層: `supabase-helpers.ts`
+
+一番下のレイヤー。Supabaseと直接やり取りする。
+
+```typescript
+// src/lib/supabase-helpers.ts
+
+export const designApi = {
+  async update(id: string, updates: Partial<Design>) {
+    const { error } = await supabase
+      .from("designs")
+      .update(mapDesignToDbUpdate(updates))  // camelCase → snake_case
+      .eq("id", id);
+
+    if (error) {
+      toast.error("デザインの更新に失敗しました");
+      return false;
+    }
+    return true;
+  },
+};
+```
+
+### 2️⃣ データフック: `useDesigns.ts`
+
+API層をラップし、SWRでキャッシュ管理と楽観的更新を行う。
+
+```typescript
+// src/features/app/design/hooks/useDesigns.ts
+
+export const useDesigns = (hobbitId?: string) => {
+  const { data, mutate } = useSWR(
+    hobbitId ? swrKeys.designs(hobbitId) : null,
+    () => designApi.fetchByHobbitId(hobbitId!)
+  );
+
+  const updateDesign = useCallback(
+    async (id: string, updates: Partial<Design>) => {
+      await mutate(
+        async (current) => {
+          const success = await designApi.update(id, updates);
+          if (!success) return current;
+          return current?.map((d) =>
+            d.id === id ? { ...d, ...updates } : d
+          );
+        },
+        {
+          optimisticData: designs.map((d) =>
+            d.id === id ? { ...d, ...updates } : d
+          ),
+          rollbackOnError: true,
+          revalidate: false,
+        }
+      );
+    },
+    [designs, mutate]
+  );
+
+  return { designs: data ?? [], updateDesign, ... };
+};
+```
+
+### 3️⃣ 親Feature: `HobbitFeature.tsx`
+
+データフックを呼び、子コンポーネントにpropsとして渡す。
+
+```typescript
+// src/features/app/hobbit/HobbitFeature.tsx
+
+export function HobbitFeature() {
+  const { hobbitId } = useParams();
+
+  // データフックを呼ぶ
+  const { designs, updateDesign } = useDesigns(hobbitId);
+
+  return (
+    <ActionFeature
+      designs={designs}
+      onUpdateDesign={updateDesign}  // propsとして渡す
+    />
+  );
+}
+```
+
+### 4️⃣ 子Feature: `ActionFeature.tsx`
+
+propsを受け取り、ロジックフックに渡す。
+
+```typescript
+// src/features/app/action/ActionFeature.tsx
+
+interface ActionFeatureProps {
+  designs: Design[];
+  onUpdateDesign: (id: string, updates: Partial<Design>) => void;
+}
+
+export function ActionFeature({ designs, onUpdateDesign }: ActionFeatureProps) {
+  const { handleToggleItem } = useAction({
+    designs,
+    onUpdateDesign,  // ロジックフックに渡す
+  });
+
+  return <DesignCard onToggleItem={handleToggleItem} />;
+}
+```
+
+### 5️⃣ ロジックフック: `useAction.ts`
+
+UIロジックを担当。親から渡された関数を呼ぶ。
+
+```typescript
+// src/features/app/action/hooks/useAction.ts
+
+export function useAction({ designs, onUpdateDesign }: UseActionProps) {
+  const handleToggleItem = (designId: string, itemId: string) => {
+    const design = designs.find((d) => d.id === designId);
+    const updatedItems = design.items.map((item) =>
+      item.id === itemId ? { ...item, completed: !item.completed } : item
+    );
+
+    // 親から渡された関数を呼ぶ
+    onUpdateDesign(designId, { items: updatedItems });
+  };
+
+  return { handleToggleItem };
+}
+```
+
+---
+
+## 🤔 よくある疑問
+
+### Q: なぜ `useAction` は `features/action/hooks` にある？
+
+**A**: `useAction` は ActionFeature 専用のUIロジックフックだから。
+
+- データ取得（`useDesigns`）は design feature に
+- UIロジック（`useAction`）は action feature に
+
+### Q: Aspidaとの違いは？
+
+| Aspida                      | このプロジェクト                  |
+| --------------------------- | --------------------------------- |
+| 型安全なAPIクライアント生成 | Supabase SDKが型を提供            |
+| `api.users.$get()`          | `supabase.from('users').select()` |
+
+### Q: Next.js Pages Routerとの違いは？
+
+| Next.js Pages          | React Router                  |
+| ---------------------- | ----------------------------- |
+| `pages/users/[id].tsx` | `routes/app.tsx` で定義       |
+| `useRouter().query.id` | `useParams().id`              |
+| `getServerSideProps`   | なし（SPA、クライアントのみ） |
 
 ---
 
