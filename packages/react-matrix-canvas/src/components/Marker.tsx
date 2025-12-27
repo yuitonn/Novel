@@ -23,15 +23,19 @@ export function Marker<T = unknown>({
   onDragEnd,
   onClick,
   tooltip,
+  renderTooltip,
   children,
   disabled = false,
   size = DEFAULT_SIZE,
   color = DEFAULT_COLOR,
+  hoverScale,
   className = "",
+  hoverClassName = "",
   style,
+  hoverStyle,
 }: MarkerProps<T>) {
   const markerRef = useRef<HTMLDivElement>(null);
-  const { canvasRef, getZoneFromPosition, getDefaultPosition } =
+  const { canvasRef, getZoneFromPosition, getDefaultPosition, setIsDragging } =
     useMatrixContext();
 
   // 位置の状態管理
@@ -44,6 +48,8 @@ export function Marker<T = unknown>({
   const [currentZoneId, setCurrentZoneId] = useState<string | undefined>(
     zoneId
   );
+
+  const [isHovered, setIsHovered] = useState(false);
 
   // 位置変更ハンドラ
   const handlePositionChange = useCallback(
@@ -67,12 +73,24 @@ export function Marker<T = unknown>({
     [currentZoneId, getZoneFromPosition, onPositionChange, onZoneChange]
   );
 
+  // ドラッグ開始ハンドラ
+  const handleDragStart = useCallback(() => {
+    setIsDragging(true);
+  }, [setIsDragging]);
+
+  // ドラッグ終了ハンドラ
+  const handleDragEndInternal = useCallback(() => {
+    setIsDragging(false);
+    onDragEnd?.();
+  }, [setIsDragging, onDragEnd]);
+
   // ドラッグ処理
   const { isDragging, handleMouseDown } = useDraggable({
     elementRef: markerRef,
     containerRef: canvasRef,
     onPositionChange: handlePositionChange,
-    onDragEnd,
+    onDragStart: handleDragStart,
+    onDragEnd: handleDragEndInternal,
     disabled,
   });
 
@@ -82,6 +100,17 @@ export function Marker<T = unknown>({
       elementRef: markerRef,
       hideDelay: 200,
     });
+
+  // マウスエンター/リーブハンドラ
+  const handleMouseEnter = useCallback(() => {
+    setIsHovered(true);
+    handleShowTooltip();
+  }, [handleShowTooltip]);
+
+  const handleMouseLeave = useCallback(() => {
+    setIsHovered(false);
+    handleHideTooltip();
+  }, [handleHideTooltip]);
 
   // クリックハンドラ
   const handleClick = useCallback(
@@ -140,36 +169,72 @@ export function Marker<T = unknown>({
     return tooltip;
   };
 
+  // ホバー時のスケール変換
+  const scaleTransform =
+    isHovered && hoverScale && !isDragging ? `scale(${hoverScale})` : "";
+
   const markerStyle: CSSProperties = {
     position: "absolute",
     left: `${currentPosition.x}%`,
     top: `${currentPosition.y}%`,
-    transform: "translate(-50%, -50%)",
+    transform: `translate(-50%, -50%) ${scaleTransform}`.trim(),
     width: size,
     height: size,
     borderRadius: "50%",
     backgroundColor: color,
     cursor: disabled ? "default" : "move",
-    zIndex: isDragging ? 1000 : 10,
-    transition: isDragging ? "none" : "box-shadow 0.2s",
+    zIndex: isDragging ? 1000 : isHovered ? 50 : 10,
+    transition: isDragging ? "none" : "transform 0.3s, box-shadow 0.2s",
     boxShadow: isDragging
       ? "0 4px 12px rgba(0,0,0,0.3)"
       : "0 2px 4px rgba(0,0,0,0.2)",
     ...style,
+    ...(isHovered && !isDragging ? hoverStyle : {}),
   };
 
   const tooltipContent = resolveTooltipContent();
+  const shouldShowTooltip = showTooltip && !isDragging && tooltipPosition;
+
+  // カスタムツールチップレンダリング
+  if (renderTooltip && shouldShowTooltip) {
+    return (
+      <>
+        <div
+          ref={markerRef}
+          className={`react-matrix-canvas-marker ${className} ${isHovered && !isDragging ? hoverClassName : ""}`}
+          style={markerStyle}
+          data-marker-id={id}
+          onMouseDown={handleMouseDown}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+          role="button"
+          tabIndex={disabled ? -1 : 0}
+          aria-label={`Marker ${id}`}
+        >
+          {children}
+        </div>
+        {renderTooltip({
+          data: data as T,
+          position: tooltipPosition,
+          onMouseEnter: handleShowTooltip,
+          onMouseLeave: handleHideTooltip,
+        })}
+      </>
+    );
+  }
 
   return (
     <>
       <div
         ref={markerRef}
-        className={`react-matrix-canvas-marker ${className}`}
+        className={`react-matrix-canvas-marker ${className} ${isHovered && !isDragging ? hoverClassName : ""}`}
         style={markerStyle}
         data-marker-id={id}
         onMouseDown={handleMouseDown}
-        onMouseEnter={handleShowTooltip}
-        onMouseLeave={handleHideTooltip}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         onClick={handleClick}
         onKeyDown={handleKeyDown}
         role="button"
@@ -179,7 +244,7 @@ export function Marker<T = unknown>({
         {children}
       </div>
 
-      {tooltipContent && showTooltip && !isDragging && tooltipPosition && (
+      {tooltipContent && shouldShowTooltip && (
         <Tooltip
           content={tooltipContent}
           position={tooltipPosition}

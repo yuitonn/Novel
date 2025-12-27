@@ -4,7 +4,7 @@ import type { ZoneProps } from "../types";
 /**
  * Zone - マトリクスの各ゾーンを表示するコンポーネント
  */
-export function Zone({ config, className = "", style }: ZoneProps) {
+export function Zone({ config, className = "", style, children }: ZoneProps) {
   const zoneStyle: CSSProperties = {
     backgroundColor: config.backgroundColor ?? "transparent",
     position: "relative",
@@ -28,7 +28,8 @@ export function Zone({ config, className = "", style }: ZoneProps) {
       style={zoneStyle}
       data-zone-id={config.id}
     >
-      {config.label && <span style={labelStyle}>{config.label}</span>}
+      {children ??
+        (config.label && <span style={labelStyle}>{config.label}</span>)}
     </div>
   );
 }

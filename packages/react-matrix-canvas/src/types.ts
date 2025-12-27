@@ -46,6 +46,10 @@ export interface MatrixCanvasProps {
   grid?: GridConfig;
   /** キャンバスクリック時のコールバック */
   onCanvasClick?: (position: Position, zoneId: string | null) => void;
+  /** ドラッグ終了後のクリック無効化時間（ms）- デフォルト: 0 */
+  dragEndClickDelay?: number;
+  /** カスタムゾーンレンダリング */
+  renderZone?: (zone: ZoneConfig) => ReactNode;
   /** カスタムクラス名 */
   className?: string;
   /** カスタムスタイル */
@@ -76,6 +80,13 @@ export interface MarkerProps<T = unknown> {
   onClick?: () => void;
   /** ツールチップコンテンツ */
   tooltip?: ReactNode | ((data: T) => ReactNode);
+  /** カスタムツールチップコンポーネント */
+  renderTooltip?: (props: {
+    data: T;
+    position: { top: number; left: number };
+    onMouseEnter: () => void;
+    onMouseLeave: () => void;
+  }) => ReactNode;
   /** カスタムレンダリング */
   children?: ReactNode;
   /** ドラッグ無効化 */
@@ -84,10 +95,16 @@ export interface MarkerProps<T = unknown> {
   size?: number;
   /** 色 */
   color?: string;
+  /** ホバー時のスケール（例: 1.25） */
+  hoverScale?: number;
   /** カスタムクラス名 */
   className?: string;
+  /** ホバー時のカスタムクラス名 */
+  hoverClassName?: string;
   /** カスタムスタイル */
   style?: CSSProperties;
+  /** ホバー時のカスタムスタイル */
+  hoverStyle?: CSSProperties;
 }
 
 /**
@@ -100,6 +117,8 @@ export interface ZoneProps {
   className?: string;
   /** カスタムスタイル */
   style?: CSSProperties;
+  /** カスタムレンダリング */
+  children?: ReactNode;
 }
 
 /**
@@ -116,6 +135,10 @@ export interface TooltipProps {
   onMouseEnter?: () => void;
   /** マウスリーブ時のコールバック */
   onMouseLeave?: () => void;
+  /** カスタムクラス名 */
+  className?: string;
+  /** カスタムスタイル */
+  style?: CSSProperties;
 }
 
 /**
@@ -132,6 +155,14 @@ export interface MatrixContextValue {
   getZoneFromPosition: (position: Position) => string | null;
   /** ゾーンのデフォルト位置を取得 */
   getDefaultPosition: (zoneId: string, index?: number) => Position;
+  /** ドラッグ中かどうか */
+  isDragging: boolean;
+  /** ドラッグ状態を設定 */
+  setIsDragging: (dragging: boolean) => void;
+  /** ドラッグ終了後のクリック無効化時間（ms） */
+  dragEndClickDelay: number;
+  /** ドラッグ終了時刻のref */
+  dragEndTimeRef?: RefObject<number>;
 }
 
 /**
@@ -144,6 +175,8 @@ export interface UseDraggableOptions {
   containerRef: RefObject<HTMLElement | null>;
   /** 位置変更時のコールバック */
   onPositionChange?: (position: Position) => void;
+  /** ドラッグ開始時のコールバック */
+  onDragStart?: () => void;
   /** ドラッグ終了時のコールバック */
   onDragEnd?: () => void;
   /** ドラッグ無効化 */

@@ -11,10 +11,12 @@ export function Tooltip({
   visible,
   onMouseEnter,
   onMouseLeave,
+  className = "",
+  style,
 }: TooltipProps) {
   if (!visible) return null;
 
-  const tooltipStyle: CSSProperties = {
+  const defaultStyle: CSSProperties = {
     position: "fixed",
     left: position.left,
     top: position.top - 8,
@@ -29,9 +31,14 @@ export function Tooltip({
     maxWidth: "300px",
   };
 
+  const tooltipStyle: CSSProperties = {
+    ...defaultStyle,
+    ...style,
+  };
+
   return createPortal(
     <div
-      className="react-matrix-canvas-tooltip"
+      className={`react-matrix-canvas-tooltip ${className}`}
       style={tooltipStyle}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}

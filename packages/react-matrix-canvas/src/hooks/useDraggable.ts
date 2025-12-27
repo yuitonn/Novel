@@ -11,6 +11,7 @@ import type {
 export function useDraggable({
   containerRef,
   onPositionChange,
+  onDragStart,
   onDragEnd,
   disabled = false,
 }: UseDraggableOptions): UseDraggableReturn {
@@ -22,8 +23,9 @@ export function useDraggable({
       e.stopPropagation();
       e.preventDefault();
       setIsDragging(true);
+      onDragStart?.();
     },
-    [disabled]
+    [disabled, onDragStart]
   );
 
   useEffect(() => {

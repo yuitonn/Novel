@@ -19,6 +19,8 @@ export function MatrixCanvas({
   zones = [],
   grid,
   onCanvasClick,
+  dragEndClickDelay = 0,
+  renderZone,
   className = "",
   style,
   children,
@@ -35,11 +37,16 @@ export function MatrixCanvas({
   }, [grid, zones]);
 
   return (
-    <MatrixProvider zones={zones} grid={computedGrid}>
+    <MatrixProvider
+      zones={zones}
+      grid={computedGrid}
+      dragEndClickDelay={dragEndClickDelay}
+    >
       <MatrixCanvasInner
         zones={zones}
         grid={computedGrid}
         onCanvasClick={onCanvasClick}
+        renderZone={renderZone}
         className={className}
         style={style}
       >
@@ -53,6 +60,7 @@ interface MatrixCanvasInnerProps {
   zones: ZoneConfig[];
   grid: GridConfig | null;
   onCanvasClick?: (position: Position, zoneId: string | null) => void;
+  renderZone?: (zone: ZoneConfig) => React.ReactNode;
   className: string;
   style?: CSSProperties;
   children?: React.ReactNode;
@@ -62,6 +70,7 @@ function MatrixCanvasInner({
   zones,
   grid,
   onCanvasClick,
+  renderZone,
   className,
   style,
   children,
@@ -74,11 +83,20 @@ function MatrixCanvasInner({
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (!onCanvasClick) return;
 
+      // ドラッグ終了直後のクリックを無視
+      if (context?.dragEndClickDelay && context.dragEndTimeRef?.current) {
+        const timeSinceDragEnd = Date.now() - context.dragEndTimeRef.current;
+        if (timeSinceDragEnd < context.dragEndClickDelay) {
+          return;
+        }
+      }
+
       // マーカーやツールチップのクリックは無視
       const target = e.target as HTMLElement;
       if (
         target.closest(".react-matrix-canvas-marker") ||
-        target.closest(".react-matrix-canvas-tooltip")
+        target.closest(".react-matrix-canvas-tooltip") ||
+        target.closest("button")
       ) {
         return;
       }
@@ -144,9 +162,9 @@ function MatrixCanvasInner({
       role="application"
       aria-label="Matrix Canvas"
     >
-      {sortedZones.map((zone) => (
-        <Zone key={zone.id} config={zone} />
-      ))}
+      {sortedZones.map((zone) =>
+        renderZone ? renderZone(zone) : <Zone key={zone.id} config={zone} />
+      )}
       {children}
     </div>
   );

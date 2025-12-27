@@ -75,29 +75,39 @@ function App() {
 
 Main container component.
 
-| Prop            | Type                             | Description                                             |
-| --------------- | -------------------------------- | ------------------------------------------------------- |
-| `zones`         | `ZoneConfig[]`                   | Zone configurations (optional for free canvas)          |
-| `grid`          | `{ rows: number; cols: number }` | Grid dimensions (auto-calculated from zones if omitted) |
-| `onCanvasClick` | `(position, zoneId) => void`     | Callback when clicking empty canvas area                |
-| `className`     | `string`                         | Custom class name                                       |
-| `style`         | `CSSProperties`                  | Custom styles                                           |
+| Prop                | Type                             | Description                                             |
+| ------------------- | -------------------------------- | ------------------------------------------------------- |
+| `zones`             | `ZoneConfig[]`                   | Zone configurations (optional for free canvas)          |
+| `grid`              | `{ rows: number; cols: number }` | Grid dimensions (auto-calculated from zones if omitted) |
+| `onCanvasClick`     | `(position, zoneId) => void`     | Callback when clicking empty canvas area                |
+| `dragEndClickDelay` | `number`                         | Delay (ms) to ignore clicks after drag ends             |
+| `renderZone`        | `(zone) => ReactNode`            | Custom zone renderer                                    |
+| `className`         | `string`                         | Custom class name                                       |
+| `style`             | `CSSProperties`                  | Custom styles                                           |
 
 ### Marker
 
 Draggable marker component.
 
-| Prop               | Type                         | Description                         |
-| ------------------ | ---------------------------- | ----------------------------------- |
-| `id`               | `string`                     | Unique identifier                   |
-| `position`         | `{ x: number; y: number }`   | Position in percentage (0-100)      |
-| `zoneId`           | `string`                     | Current zone ID                     |
-| `onPositionChange` | `(position) => void`         | Callback when position changes      |
-| `onZoneChange`     | `(newZone, oldZone) => void` | Callback when zone changes          |
-| `tooltip`          | `ReactNode`                  | Tooltip content                     |
-| `size`             | `number`                     | Marker size in pixels (default: 20) |
-| `color`            | `string`                     | Marker color (default: #3b82f6)     |
-| `disabled`         | `boolean`                    | Disable dragging                    |
+| Prop               | Type                               | Description                         |
+| ------------------ | ---------------------------------- | ----------------------------------- |
+| `id`               | `string`                           | Unique identifier                   |
+| `position`         | `{ x: number; y: number }`         | Position in percentage (0-100)      |
+| `zoneId`           | `string`                           | Current zone ID                     |
+| `onPositionChange` | `(position) => void`               | Callback when position changes      |
+| `onZoneChange`     | `(newZone, oldZone) => void`       | Callback when zone changes          |
+| `onDragEnd`        | `() => void`                       | Callback when drag ends             |
+| `onClick`          | `() => void`                       | Callback when clicked               |
+| `tooltip`          | `ReactNode \| (data) => ReactNode` | Tooltip content                     |
+| `renderTooltip`    | `(props) => ReactNode`             | Custom tooltip renderer             |
+| `size`             | `number`                           | Marker size in pixels (default: 20) |
+| `color`            | `string`                           | Marker color (default: #3b82f6)     |
+| `hoverScale`       | `number`                           | Scale on hover (e.g., 1.25)         |
+| `hoverClassName`   | `string`                           | Class name applied on hover         |
+| `hoverStyle`       | `CSSProperties`                    | Style applied on hover              |
+| `disabled`         | `boolean`                          | Disable dragging                    |
+| `className`        | `string`                           | Custom class name                   |
+| `style`            | `CSSProperties`                    | Custom styles                       |
 
 ### ZoneConfig
 
@@ -112,6 +122,50 @@ interface ZoneConfig {
 ```
 
 ## Examples
+
+### Custom Tooltip with renderTooltip
+
+```tsx
+<Marker
+  id="1"
+  position={{ x: 50, y: 50 }}
+  data={{ title: 'Task 1', status: 'active' }}
+  renderTooltip={({ data, position, onMouseEnter, onMouseLeave }) => (
+    <MyCustomTooltip
+      data={data}
+      position={position}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    />
+  )}
+/>
+```
+
+### Hover Effects
+
+```tsx
+<Marker
+  id="1"
+  position={{ x: 50, y: 50 }}
+  hoverScale={1.25}
+  hoverClassName="shadow-lg"
+  hoverStyle={{ boxShadow: '0 4px 12px rgba(0,0,0,0.3)' }}
+/>
+```
+
+### Prevent Click After Drag
+
+```tsx
+<MatrixCanvas
+  zones={zones}
+  dragEndClickDelay={150}  // Ignore clicks for 150ms after drag ends
+  onCanvasClick={(position, zoneId) => {
+    // This won't fire immediately after dragging
+  }}
+>
+  {/* markers */}
+</MatrixCanvas>
+```
 
 ### Free Canvas (No Zones)
 

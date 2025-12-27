@@ -1,5 +1,12 @@
 import type { ReactNode } from "react";
-import { createContext, useContext, useMemo, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useZoneDetection } from "../hooks/useZoneDetection";
 import type { GridConfig, MatrixContextValue, ZoneConfig } from "../types";
 
@@ -8,18 +15,35 @@ const MatrixContext = createContext<MatrixContextValue | null>(null);
 interface MatrixProviderProps {
   zones: ZoneConfig[];
   grid: GridConfig | null;
+  dragEndClickDelay?: number;
   children: ReactNode;
 }
 
 /**
  * MatrixProvider - MatrixContextを提供するプロバイダー
  */
-export function MatrixProvider({ zones, grid, children }: MatrixProviderProps) {
+export function MatrixProvider({
+  zones,
+  grid,
+  dragEndClickDelay = 0,
+  children,
+}: MatrixProviderProps) {
   const canvasRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDraggingState] = useState(false);
+  const dragEndTimeRef = useRef<number>(0);
+
   const { getZoneFromPosition, getDefaultPosition } = useZoneDetection({
     zones,
     grid,
   });
+
+  // ドラッグ状態を設定（終了時にタイムスタンプを記録）
+  const setIsDragging = useCallback((dragging: boolean) => {
+    setIsDraggingState(dragging);
+    if (!dragging) {
+      dragEndTimeRef.current = Date.now();
+    }
+  }, []);
 
   const value = useMemo<MatrixContextValue>(
     () => ({
@@ -28,8 +52,20 @@ export function MatrixProvider({ zones, grid, children }: MatrixProviderProps) {
       zones,
       getZoneFromPosition,
       getDefaultPosition,
+      isDragging,
+      setIsDragging,
+      dragEndClickDelay,
+      dragEndTimeRef,
     }),
-    [grid, zones, getZoneFromPosition, getDefaultPosition]
+    [
+      grid,
+      zones,
+      getZoneFromPosition,
+      getDefaultPosition,
+      isDragging,
+      setIsDragging,
+      dragEndClickDelay,
+    ]
   );
 
   return (
