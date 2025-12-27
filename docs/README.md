@@ -7,13 +7,28 @@
 ## 🗺️ ドキュメント構成
 
 ```
-.kiro/docs/
-├── README.md              ← 今ここ（目次・クイックスタート）
-├── architecture-guide.md  ← 設計思想・全体像
-├── api-reference.md       ← 関数・フック一覧
-├── auth-guide.md          ← 認証システムの設計と使い方
-├── swr-supabase-guide.md  ← SWR・楽観的更新の詳細
-└── supabase-auth-deadlock-guide.md ← 認証の注意点（デッドロック）
+docs/
+├── README.md                      ← 今ここ（目次・クイックスタート）
+├── architecture-guide.md          ← 設計思想・全体像
+├── api-reference.md               ← 関数・フック一覧
+├── auth-guide.md                  ← 認証システムの設計と使い方
+├── swr-supabase-guide.md          ← SWR・楽観的更新の詳細
+├── supabase-auth-deadlock-guide.md← 認証の注意点（デッドロック）
+├── THEME_IMPLEMENTATION.md        ← テーマ実装ガイド
+├── lint-errors-guide.md           ← ESLintエラー対応
+├── technical-notes/               ← 技術メモ
+│   └── feedback-feature.md
+├── specs/                         ← 機能仕様（完了済み）
+│   ├── auth-refactoring/
+│   ├── auth-reload-fix/
+│   ├── feedback-email/
+│   ├── hobbit-refactoring/
+│   ├── react-matrix-canvas/
+│   ├── supabase-migration/
+│   └── vercel-deployment/
+└── backlog/                       ← 完了済みタスク履歴
+    ├── domain-consolidation.md
+    └── rename-quadrant-to-hobbit-area.md
 ```
 
 ---
@@ -28,6 +43,7 @@
 | 4️⃣   | [auth-guide.md](./auth-guide.md)                                     | 認証システムの設計       | 認証機能を実装・修正する時         |
 | 5️⃣   | [swr-supabase-guide.md](./swr-supabase-guide.md)                     | SWR・楽観的更新の詳細    | データ更新処理を書く時             |
 | 6️⃣   | [supabase-auth-deadlock-guide.md](./supabase-auth-deadlock-guide.md) | 認証の注意点             | 認証周りで問題が起きた時           |
+| 7️⃣   | [THEME_IMPLEMENTATION.md](./THEME_IMPLEMENTATION.md)                 | テーマ実装               | ダークモード・色を変更する時       |
 
 ---
 
@@ -42,7 +58,7 @@
 | データ取得     | SWR + Supabase                 |
 | 状態管理       | SWR（サーバー）+ Zustand（UI） |
 | フォーム       | react-hook-form + zod          |
-| スタイリング   | Tailwind CSS                   |
+| スタイリング   | Tailwind CSS v4                |
 
 ---
 
@@ -144,8 +160,8 @@ const { sidebarOpen, toggleSidebar } = useAppStore();
 // ナビゲーション
 const { goToApp, goToLogin, goBack } = useAppNavigation();
 
-// モーダル管理
-const { openModals, openModal, closeModal } = useModalManager();
+// テーマ
+const { theme, toggleTheme, isDark } = useThemeContext();
 ```
 
 ---
@@ -158,30 +174,6 @@ const { openModals, openModal, closeModal } = useModalManager();
 | UIステート       | Zustand         | グローバルUI | sidebarOpen      |
 | フォームステート | react-hook-form | フォーム入力 | useForm()        |
 | ローカルステート | useState        | 一時的なUI   | isModalOpen      |
-
----
-
-## 🔄 データ更新の基本パターン
-
-```typescript
-// 楽観的更新の基本形
-const updateHobbit = async (id: string, updates: Partial<Hobbit>) => {
-  await mutate(
-    async (current) => {
-      const success = await hobbitApi.update(id, updates);
-      if (!success) return current;  // 失敗時は元に戻す
-      return current?.map(h => h.id === id ? { ...h, ...updates } : h);
-    },
-    {
-      optimisticData: hobbits.map(h => h.id === id ? { ...h, ...updates } : h),
-      rollbackOnError: true,
-      revalidate: false,
-    }
-  );
-};
-```
-
-**詳細は** → [swr-supabase-guide.md](./swr-supabase-guide.md)
 
 ---
 
@@ -204,49 +196,3 @@ onAuthStateChange((event, session) => {
 ```
 
 **詳細は** → [supabase-auth-deadlock-guide.md](./supabase-auth-deadlock-guide.md)
-
----
-
-## 🔗 各ドキュメントの詳細
-
-### [architecture-guide.md](./architecture-guide.md)
-
-- 技術スタック比較（Next.js/Aspida経験者向け）
-- データフローの全体像
-- フックの種類と配置場所
-- 状態管理の使い分け
-- よくある疑問（Q&A）
-
-### [api-reference.md](./api-reference.md)
-
-- 全データフック（useProjects, useHobbits, useDesigns, useNovels）
-- 全UIフック（useAction, useDesignView, useDraggable等）
-- API層（hobbitApi, designApi等）
-- ドメイン関数
-- 型定義
-
-### [auth-guide.md](./auth-guide.md)
-
-- 認証アーキテクチャ（状態と操作の分離）
-- useSupabaseAuth の使い方
-- authApi / profileApi の使い方
-- 画面での実装例
-- 他のフックとの比較
-- AuthContext の内部動作
-
-### [swr-supabase-guide.md](./swr-supabase-guide.md)
-
-- SWRの基本構文
-- Supabase APIの使い方
-- 楽観的更新の詳細解説
-- mutateのオプション
-- よくある間違い
-- CRUD別コード例
-
-### [supabase-auth-deadlock-guide.md](./supabase-auth-deadlock-guide.md)
-
-- 問題の概要（リロードでハング）
-- 前提知識（StrictMode, useEffect, RLS等）
-- 原因（デッドロック）
-- 解決方法（setTimeout）
-- デバッグの進め方
