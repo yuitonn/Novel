@@ -1,6 +1,7 @@
 import { useHobbits } from "@/features/app/hobbit";
 import { Navigate, useNavigate, useParams } from "react-router";
 import { NovelDetail, NovelListView } from "./components";
+import { useNovelActions } from "./hooks/useNovelActions";
 import { useNovels } from "./hooks/useNovels";
 
 /**
@@ -14,6 +15,13 @@ export function NovelFeature() {
   const { novels, updateNovel, deleteNovel, getNovelById } =
     useNovels(projectId);
 
+  const { deleteNovelWithHobbit, deleteHobbitWithNovels } = useNovelActions({
+    novels,
+    deleteNovel,
+    deleteHobbit,
+    getNovelById,
+  });
+
   if (!projectId) {
     return <Navigate to="/projects" replace />;
   }
@@ -24,24 +32,6 @@ export function NovelFeature() {
 
   const handleBackToNovels = () => {
     navigate(`/projects/${projectId}/novels`);
-  };
-
-  const handleDeleteNovelWithHobbit = (novelId: string) => {
-    const novelToDelete = getNovelById(novelId);
-    deleteNovel(novelId);
-
-    if (novelToDelete) {
-      deleteHobbit(novelToDelete.hobbitId);
-    }
-  };
-
-  const handleDeleteHobbitWithNovels = (hobbitId: string) => {
-    // Hobbitに紐づくNovelも削除
-    const hobbitNovels = novels.filter((n) => n.hobbitId === hobbitId);
-    for (const novel of hobbitNovels) {
-      deleteNovel(novel.id);
-    }
-    deleteHobbit(hobbitId);
   };
 
   // Novel詳細表示
@@ -69,7 +59,7 @@ export function NovelFeature() {
         design={undefined}
         onUpdate={updateNovel}
         onDelete={(id) => {
-          handleDeleteNovelWithHobbit(id);
+          deleteNovelWithHobbit(id);
           handleBackToNovels();
         }}
         onBack={handleBackToNovels}
@@ -85,7 +75,7 @@ export function NovelFeature() {
       designs={[]}
       novels={novels}
       onSelectNovel={handleSelectNovel}
-      onDeleteHobbit={handleDeleteHobbitWithNovels}
+      onDeleteHobbit={deleteHobbitWithNovels}
     />
   );
 }

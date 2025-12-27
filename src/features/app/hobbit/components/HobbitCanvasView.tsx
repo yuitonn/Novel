@@ -1,8 +1,8 @@
-import { getHobbitAreaFromPosition, HOBBIT_AREAS } from "@/domain";
+import { HOBBIT_AREAS } from "@/domain";
 import type { Hobbit, HobbitAreaType, Novel } from "@/types";
 import { ArrowRight, ArrowUp } from "lucide-react";
-import React, { useRef, useState } from "react";
-import { getDefaultPosition } from "../domain";
+import { useCanvasInteraction } from "../hooks/useCanvasInteraction";
+import { useHobbitPosition } from "../hooks/useHobbitPosition";
 import { HobbitDot } from "./HobbitDot";
 import { HobbitForm } from "./HobbitForm";
 
@@ -28,40 +28,17 @@ export function HobbitCanvasView({
   onDeleteHobbit,
   onCreateNovel,
 }: HobbitCanvasViewProps) {
-  const canvasRef = useRef<HTMLDivElement>(null);
-  const [showForm, setShowForm] = useState(false);
-  const [selectedArea, setSelectedArea] = useState<HobbitAreaType>("design");
-  const [clickPosition, setClickPosition] = useState<{
-    x: number;
-    y: number;
-  } | null>(null);
-  const [isDraggingHobbit, setIsDraggingHobbit] = useState(false);
+  const {
+    canvasRef,
+    showForm,
+    selectedArea,
+    clickPosition,
+    handleCanvasClick,
+    handleDragEnd,
+    closeForm,
+  } = useCanvasInteraction();
 
-  const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isDraggingHobbit) return;
-
-    const target = e.target as HTMLElement;
-    if (
-      target.closest(".hobbit-dot") ||
-      target.closest(".hobbit-tooltip") ||
-      target.closest("button")
-    ) {
-      return;
-    }
-
-    const rect = canvasRef.current!.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-    setSelectedArea(getHobbitAreaFromPosition(x, y));
-    setClickPosition({ x, y });
-    setShowForm(true);
-  };
-
-  const handleDragEnd = () => {
-    setIsDraggingHobbit(true);
-    setTimeout(() => setIsDraggingHobbit(false), 150);
-  };
+  const { activeHobbits, getPositionForHobbit } = useHobbitPosition(hobbits);
 
   const handleCreateHobbit = (data: {
     title: string;
@@ -83,20 +60,8 @@ export function HobbitCanvasView({
       updatedAt: Date.now(),
     };
     onCreateHobbit(newHobbit, data.designs);
-    setShowForm(false);
-    setClickPosition(null);
+    closeForm();
   };
-
-  const getPositionForHobbit = (hobbit: Hobbit, index: number) => {
-    if (hobbit.position) return hobbit.position;
-
-    const totalInArea = hobbits.filter((h) => h.area === hobbit.area).length;
-    return getDefaultPosition(hobbit.area, index, totalInArea);
-  };
-
-  const activeHobbits = hobbits.filter(
-    (h) => h.status === "active" || h.status === "released"
-  );
 
   return (
     <div className="p-4 md:p-14 md:pl-20">
@@ -150,12 +115,16 @@ export function HobbitCanvasView({
         <HobbitForm
           initialArea={selectedArea}
           onSubmit={handleCreateHobbit}
-          onCancel={() => setShowForm(false)}
+          onCancel={closeForm}
         />
       )}
     </div>
   );
 }
+
+// ============================================
+// Sub Components
+// ============================================
 
 function AxisLabels() {
   return (

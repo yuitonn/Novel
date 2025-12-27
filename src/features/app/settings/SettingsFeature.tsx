@@ -4,40 +4,43 @@ import {
   LogoutSection,
   ProfileSection,
 } from "./components";
-import { useSettings } from "./hooks/useSettings";
+import {
+  useAccountDelete,
+  useLogout,
+  useProfileEdit,
+} from "./hooks/useSettings";
 
 /**
  * SettingsFeature - 設定機能のメインコンポーネント
  */
 export function SettingsFeature() {
   const {
-    profileForm,
+    form,
     email,
     isEditing,
-    setIsEditing,
     isSaving,
     handleSave,
-    handleCancelEdit,
-    showDeleteConfirm,
-    setShowDeleteConfirm,
-    handleDeleteAccount,
-    isDeleting,
-    handleLogout,
-    isLoggingOut,
-  } = useSettings();
+    handleCancel,
+    startEditing,
+  } = useProfileEdit();
+
+  const { showConfirm, isDeleting, handleDelete, openConfirm, closeConfirm } =
+    useAccountDelete();
+
+  const { isLoggingOut, handleLogout } = useLogout();
 
   return (
     <div className="h-full overflow-y-auto p-4 md:p-10">
       <div className="mx-auto max-w-3xl">
         <div className="space-y-4 md:space-y-6">
           <ProfileSection
-            form={profileForm}
+            form={form}
             email={email}
             isEditing={isEditing}
-            setIsEditing={setIsEditing}
+            setIsEditing={startEditing}
             isSaving={isSaving}
             onSave={handleSave}
-            onCancel={handleCancelEdit}
+            onCancel={handleCancel}
           />
 
           <FeedbackSection />
@@ -48,10 +51,11 @@ export function SettingsFeature() {
           />
 
           <DangerZone
-            showDeleteConfirm={showDeleteConfirm}
-            setShowDeleteConfirm={setShowDeleteConfirm}
-            handleDeleteAccount={handleDeleteAccount}
+            showDeleteConfirm={showConfirm}
+            setShowDeleteConfirm={openConfirm}
+            handleDeleteAccount={handleDelete}
             isDeleting={isDeleting}
+            onCloseConfirm={closeConfirm}
           />
         </div>
       </div>
