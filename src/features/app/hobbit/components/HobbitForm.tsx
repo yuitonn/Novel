@@ -219,7 +219,7 @@ export function HobbitForm({
   );
 }
 
-import type { Control, UseFormRegister } from "react-hook-form";
+import type { Control, FieldArrayPath, UseFormRegister } from "react-hook-form";
 
 function DesignItem({
   designIndex,
@@ -240,7 +240,7 @@ function DesignItem({
     remove: removeItem,
   } = useFieldArray({
     control,
-    name: `designs.${designIndex}.items`,
+    name: `designs.${designIndex}.items` as FieldArrayPath<HobbitFormData>,
   });
 
   return (
@@ -268,7 +268,9 @@ function DesignItem({
           <div key={field.id} className="flex items-center gap-3">
             <input
               type="text"
-              {...register(`designs.${designIndex}.items.${itemIndex}`)}
+              {...register(
+                `designs.${designIndex}.items.${itemIndex}` as const
+              )}
               className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-pink-300/50"
               placeholder="具体的な todo"
             />
@@ -287,7 +289,9 @@ function DesignItem({
 
       <button
         type="button"
-        onClick={() => append("")}
+        onClick={() =>
+          append("" as unknown as { title: string; items: string[] })
+        }
         className="rounded-lg px-3 py-2 text-sm tracking-wide text-pink-600 transition-colors hover:bg-pink-50/50 hover:text-pink-700 dark:text-pink-400 dark:hover:bg-pink-900/20"
       >
         + 具体的な todo を追加

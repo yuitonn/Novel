@@ -3,7 +3,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { ProjectForm, useProjects } from "@/features/app/project";
 import { useTheme } from "@/hooks/useTheme";
 import { useMemo, useState } from "react";
-import { Outlet, useLocation, useParams } from "react-router";
+import { Outlet, useLocation } from "react-router";
 
 /**
  * URLパスからcurrentViewを判定
@@ -31,14 +31,11 @@ function useCurrentView():
  * Sidebar, Header, Outletを配置
  */
 export function AppLayout() {
-  const { projectId } = useParams();
   const currentView = useCurrentView();
   const [showProjectForm, setShowProjectForm] = useState(false);
   const { isDark } = useTheme();
 
-  const { createProject, getProjectById } = useProjects();
-
-  const selectedProject = getProjectById(projectId || "");
+  const { createProject } = useProjects();
 
   const handleCreateProject = (data: { name: string; do: string }) => {
     createProject(data);
@@ -63,7 +60,6 @@ export function AppLayout() {
       <div className="relative z-20 flex flex-1 flex-col overflow-auto">
         <Header
           currentView={currentView}
-          selectedProject={selectedProject}
           onAddClick={
             currentView === "project"
               ? () => setShowProjectForm(true)
