@@ -76,7 +76,7 @@ export function Header({ currentView, onAddClick }: HeaderProps) {
   const Icon = sectionInfo.icon;
 
   return (
-    <header className="bg-gradient-to-br from-blue-50/30 via-purple-50/20 to-pink-50/30 px-6 pt-14 backdrop-blur-sm dark:from-[#1a1525] dark:via-[#1a1525] dark:to-[#1a1525]">
+    <header className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 px-6 pt-14 dark:from-[#1a1525] dark:via-[#1a1525] dark:to-[#1a1525]">
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <div className="flex items-center gap-4">
           <div

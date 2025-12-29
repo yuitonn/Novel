@@ -75,7 +75,7 @@ export function AuthForm({
             id="name"
             label="お名前"
             type="text"
-            placeholder="山田太郎"
+            placeholder="User name"
             register={signupForm.register("name")}
             error={signupForm.formState.errors.name?.message}
           />

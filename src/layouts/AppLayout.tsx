@@ -43,7 +43,7 @@ export function AppLayout() {
     <div className="flex h-screen overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-[#1a1525] dark:via-[#1a1525] dark:to-[#1a1525]">
       <Sidebar />
 
-      <div className="relative z-20 flex flex-1 flex-col overflow-auto">
+      <div className="scrollbar-hide relative z-20 flex flex-1 flex-col overflow-auto">
         <Header
           currentView={currentView}
           onAddClick={
