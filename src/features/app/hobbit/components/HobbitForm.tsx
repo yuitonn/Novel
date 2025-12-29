@@ -1,5 +1,6 @@
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { HOBBIT_AREAS } from "@/domain";
+import { useTheme } from "@/hooks/useTheme";
 import type { HobbitAreaType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2, X } from "lucide-react";
@@ -22,6 +23,7 @@ export function HobbitForm({
   onSubmit,
   onCancel,
 }: HobbitFormProps) {
+  const { isDark } = useTheme();
   const {
     register,
     handleSubmit,
@@ -135,24 +137,44 @@ export function HobbitForm({
               象限
             </label>
             <div className="grid grid-cols-2 gap-4">
-              {Object.values(HOBBIT_AREAS).map((q) => (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => handleAreaChange(q.id)}
-                  className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${
-                    area === q.id
-                      ? "scale-105 shadow-lg ring-2 ring-offset-2"
-                      : "shadow-sm hover:scale-[1.02]"
-                  }`}
-                  style={{
-                    backgroundColor: area === q.id ? q.colors.bg : "white",
-                    borderColor: q.colors.border,
-                  }}
-                >
-                  <span className="text-base tracking-wide">{q.label}</span>
-                </button>
-              ))}
+              {Object.values(HOBBIT_AREAS).map((q) => {
+                const isSelected = area === q.id;
+                // ダークモード用の背景色
+                const darkBgColors: Record<string, string> = {
+                  design: "rgba(194, 24, 91, 0.15)",
+                  action: "rgba(30, 64, 175, 0.15)",
+                  hold_delete: "rgba(88, 28, 135, 0.15)",
+                  leave_action: "rgba(120, 53, 15, 0.15)",
+                };
+                const bgColor = isSelected
+                  ? isDark
+                    ? darkBgColors[q.id]
+                    : q.colors.bg
+                  : isDark
+                    ? "#3a3055"
+                    : "white";
+
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => handleAreaChange(q.id)}
+                    className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${
+                      isSelected
+                        ? "scale-105 shadow-lg ring-2 ring-offset-2 dark:ring-offset-[#252035]"
+                        : "shadow-sm hover:scale-[1.02]"
+                    }`}
+                    style={{
+                      backgroundColor: bgColor,
+                      borderColor: q.colors.border,
+                    }}
+                  >
+                    <span className="text-base tracking-wide dark:text-gray-100">
+                      {q.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
