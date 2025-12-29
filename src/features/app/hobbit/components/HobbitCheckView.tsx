@@ -108,7 +108,7 @@ function HobbitHeader({ hobbit, config }: HobbitHeaderProps) {
       <div className="mb-3 flex items-start justify-between">
         <h2 className={config.text}>{hobbit.title}</h2>
         <div
-          className={`rounded-full bg-white/80 px-4 py-2 text-sm tracking-wide shadow-sm ${config.badge} border`}
+          className={`rounded-full px-4 py-2 text-sm tracking-wide shadow-sm ${config.badge} border bg-white/80`}
         >
           {config.label}
           {hobbit.status === "released" && " (リリース済)"}
@@ -138,13 +138,11 @@ function ProgressSection({
 
   return (
     <div className="mb-6">
-      <h3 className="mb-1 text-gray-900 dark:text-gray-100">{config.title}</h3>
-      <p className="tracking-wide text-gray-600 dark:text-gray-400">
-        {config.description}
-      </p>
+      <h3 className={`mb-1 ${config.text}`}>{config.title}</h3>
+      <p className={`tracking-wide ${config.subtext}`}>{config.description}</p>
       {totalCount > 0 && (
         <div className="mt-4 flex items-center gap-4 text-sm">
-          <span className="text-gray-700 dark:text-gray-300">
+          <span className={config.subtext}>
             進捗: {completedCount} / {totalCount}
           </span>
           <div className="h-2.5 max-w-xs flex-1 overflow-hidden rounded-full bg-gray-200/50 shadow-inner dark:bg-[#3a3055]">
@@ -155,7 +153,7 @@ function ProgressSection({
               }}
             />
           </div>
-          <span className="text-gray-700 dark:text-gray-300">
+          <span className={config.subtext}>
             {totalCount > 0
               ? Math.round((completedCount / totalCount) * 100)
               : 0}
@@ -198,7 +196,7 @@ function CheckListSection({
         {checkItems.map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-3 rounded-2xl p-4 shadow-sm transition-all duration-300 hover:bg-gray-100/60 dark:hover:bg-[#3a3055]"
+            className="flex items-center gap-3 rounded-2xl bg-gray-50/50 p-4 shadow-sm transition-all duration-300 hover:bg-gray-100/60 dark:bg-[#3a3055]/50 dark:hover:bg-[#3a3055]"
           >
             <button
               onClick={() => onToggleItem(item.id)}
@@ -278,8 +276,8 @@ function CompletionSection({
   if (!config) return null;
 
   return (
-    <div className="rounded-3xl border border-green-200/50 bg-gradient-to-r from-green-50 to-emerald-50 p-8 text-center shadow-md">
-      <div className="mb-4 flex items-center justify-center gap-3 text-green-700">
+    <div className="rounded-3xl border border-green-200/50 bg-gradient-to-r from-green-50 to-emerald-50 p-8 text-center shadow-md dark:border-green-500/20 dark:from-green-900/30 dark:to-emerald-900/20">
+      <div className="mb-4 flex items-center justify-center gap-3 text-green-700 dark:text-green-400">
         <Sparkles className="h-7 w-7" />
         <h3>
           {totalCount === 0
@@ -287,7 +285,7 @@ function CompletionSection({
             : "すべてのタスクが完了しました!"}
         </h3>
       </div>
-      <p className="mb-6 tracking-wide text-green-600">
+      <p className="mb-6 tracking-wide text-green-600 dark:text-green-400">
         {status === "released"
           ? "素晴らしい！完全完了して振り返りを記録しましょう。"
           : totalCount === 0

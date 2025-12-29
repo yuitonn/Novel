@@ -23,7 +23,7 @@ export function LeaveActionModal({
     <ModalOverlay onClose={onClose} zIndex={100000}>
       <ModalContainer size="xs">
         <div className="px-5 py-5">
-          <h3 className="dark:text-dark-text mb-2 text-lg text-gray-900">
+          <h3 className="mb-2 text-lg text-gray-900 dark:text-gray-100">
             {isReleased ? "完全完了しますか？" : "リリース完了しますか？"}
           </h3>
           <p className="mb-4 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
@@ -34,7 +34,7 @@ export function LeaveActionModal({
           <div className="flex gap-2">
             <button
               onClick={onClose}
-              className="dark:bg-[#3a3055] dark:text-dark-text dark:hover:bg-dark-border flex-1 rounded-xl bg-gray-100 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-gray-200"
+              className="flex-1 rounded-xl bg-gray-100 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-gray-200 dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-[#4a4068]"
             >
               キャンセル
             </button>

@@ -75,7 +75,7 @@ export function Dropdown<T extends string = string>({
               className={`w-full px-4 py-2.5 text-left text-sm transition-colors ${
                 option.value === value
                   ? "bg-blue-50 text-blue-700 dark:bg-purple-900/40 dark:text-purple-300"
-                  : "text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-dark-hover"
+                  : "text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-[#3a3055]"
               }`}
             >
               {option.label}

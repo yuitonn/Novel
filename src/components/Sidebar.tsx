@@ -1,11 +1,13 @@
 import { useSupabaseAuth } from "@/contexts/AuthContext";
 import { useProjects } from "@/features/app/project";
+import { useTheme } from "@/hooks/useTheme";
 import type { Project } from "@/types";
 import { ChevronDown, Menu, User, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
-const logoImage = "/images/logo.png";
+const logoLight = "/images/logo.png";
+const logoDark = "/images/novel-dark.png";
 
 function useCurrentView():
   | "project"
@@ -31,6 +33,7 @@ export function Sidebar() {
   const currentView = useCurrentView();
   const { projects, getProjectById } = useProjects();
   const { profile, user } = useSupabaseAuth();
+  const { isDark } = useTheme();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -117,6 +120,7 @@ export function Sidebar() {
           handleSelectProject={handleSelectProject}
           handleNavigate={handleNavigate}
           userName={userName}
+          isDark={isDark}
         />
       </aside>
 
@@ -149,6 +153,7 @@ export function Sidebar() {
                   handleSelectProject={handleSelectProject}
                   handleNavigate={handleNavigate}
                   userName={userName}
+                  isDark={isDark}
                 />
               </div>
             </div>
@@ -172,6 +177,7 @@ interface SidebarContentProps {
     view: "project" | "hobbit" | "design" | "novel" | "settings"
   ) => void;
   userName: string;
+  isDark: boolean;
 }
 
 const menuItems = [
@@ -204,13 +210,14 @@ function SidebarContent({
   handleSelectProject,
   handleNavigate,
   userName,
+  isDark,
 }: SidebarContentProps) {
   return (
     <>
       <div className="mb-6 flex-shrink-0">
         <div className="flex items-center gap-3">
           <img
-            src={logoImage}
+            src={isDark ? logoDark : logoLight}
             alt="Novel Logo"
             className="h-12 w-auto object-contain md:h-14"
           />
@@ -226,7 +233,7 @@ function SidebarContent({
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-purple-200/50 bg-gradient-to-r from-purple-100 to-pink-50 px-4 py-2.5 text-sm tracking-wide text-gray-900 shadow-md transition-all duration-300 hover:scale-[1.01] focus:ring-2 focus:ring-purple-300/50 focus:outline-none dark:border-[#3d3358] dark:bg-[#3a3055] dark:text-gray-100 dark:focus:ring-purple-500/50"
+                className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-purple-200/50 bg-gradient-to-r from-purple-100 to-pink-50 px-4 py-2.5 text-sm tracking-wide text-gray-900 shadow-md transition-all duration-300 hover:scale-[1.01] focus:ring-2 focus:ring-purple-300/50 focus:outline-none dark:border-[#3d3358] dark:from-[#3a3055] dark:to-[#3a3055] dark:text-gray-100 dark:focus:ring-purple-500/50"
               >
                 <span className="truncate">
                   {selectedProject?.name || "Select Project"}
@@ -244,7 +251,7 @@ function SidebarContent({
                       onClick={() => handleSelectProject(project.id)}
                       className={`w-full px-4 py-2.5 text-left text-sm tracking-wide transition-colors ${
                         project.id === selectedProjectId
-                          ? "bg-gradient-to-r from-purple-100 to-pink-50 text-gray-900 dark:bg-[#3a3055] dark:text-gray-100"
+                          ? "bg-gradient-to-r from-purple-100 to-pink-50 text-gray-900 dark:from-[#3a3055] dark:to-[#3a3055] dark:text-gray-100"
                           : "text-gray-700 hover:bg-purple-50/50 dark:text-gray-300 dark:hover:bg-[#3a3055]"
                       }`}
                     >

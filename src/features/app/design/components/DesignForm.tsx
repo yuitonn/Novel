@@ -47,7 +47,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
           </h2>
           <button
             onClick={onCancel}
-            className="rounded-xl p-2.5 transition-colors hover:bg-gray-100/80 dark:hover:bg-dark-hover"
+            className="rounded-xl p-2.5 transition-colors hover:bg-gray-100/80 dark:hover:bg-[#3a3055]"
           >
             <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           </button>
@@ -143,7 +143,7 @@ export function DesignForm({ onSubmit, onCancel }: DesignFormProps) {
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-dark-active"
+              className="flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-[#4a4068]"
             >
               キャンセル
             </button>

@@ -80,7 +80,7 @@ export function Header({ currentView, onAddClick }: HeaderProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between">
         <div className="flex items-center gap-4">
           <div
-            className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${sectionInfo.color} flex items-center justify-center border shadow-lg ${sectionInfo.borderColor}`}
+            className={`h-14 w-14 rounded-2xl bg-gradient-to-br ${sectionInfo.color} flex items-center justify-center border shadow-lg ${sectionInfo.borderColor} dark:border-[#3d3358] dark:from-[#3a3055] dark:to-[#3a3055]`}
           >
             <Icon className={`h-7 w-7 ${sectionInfo.iconColor}`} />
           </div>

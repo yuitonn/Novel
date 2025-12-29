@@ -27,7 +27,7 @@ export function LogoutSection({
 
       <div className="border-t border-gray-200 pt-6 dark:border-[#3d3358]">
         <h2 className="mb-4 flex items-center gap-3 text-xl text-gray-900 md:text-2xl dark:text-gray-100">
-          <LogOut className="h-5 w-5 text-orange-600 md:h-6 md:w-6" />
+          <LogOut className="h-5 w-5 text-orange-600 md:h-6 md:w-6 dark:text-purple-400" />
           ログアウト
         </h2>
         <p className="mb-4 text-sm text-gray-600 md:text-base dark:text-gray-400">
@@ -37,7 +37,7 @@ export function LogoutSection({
           type="button"
           onClick={handleLogout}
           disabled={isLoggingOut}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm text-white transition-colors hover:bg-orange-600 disabled:opacity-50 md:text-base"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-400 px-4 py-3 text-sm text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg disabled:opacity-50 md:text-base dark:from-purple-600 dark:to-purple-500"
         >
           {isLoggingOut ? (
             <>

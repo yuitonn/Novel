@@ -29,7 +29,7 @@ export function DeleteConfirmModal({
             </div>
             <button
               onClick={onCancel}
-              className="rounded-xl p-2 transition-colors hover:bg-gray-100 dark:hover:bg-dark-hover"
+              className="rounded-xl p-2 transition-colors hover:bg-gray-100 dark:hover:bg-[#3a3055]"
             >
               <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
@@ -49,7 +49,7 @@ export function DeleteConfirmModal({
         <div className="flex gap-3 px-8 pb-8">
           <button
             onClick={onCancel}
-            className="flex-1 rounded-xl bg-gray-100 px-6 py-3 tracking-wide text-gray-700 transition-all duration-200 hover:bg-gray-200 dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-dark-active"
+            className="flex-1 rounded-xl bg-gray-100 px-6 py-3 tracking-wide text-gray-700 transition-all duration-200 hover:bg-gray-200 dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-[#4a4068]"
           >
             キャンセル
           </button>

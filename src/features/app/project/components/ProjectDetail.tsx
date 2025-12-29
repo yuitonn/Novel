@@ -82,8 +82,8 @@ export function ProjectDetail({
           {/* Header */}
           <div className="mb-12">
             <div className="mb-6 flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 shadow-md">
-                <Folder className="h-8 w-8 text-blue-600" />
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-blue-50 shadow-md dark:from-blue-900/50 dark:to-blue-800/30">
+                <Folder className="h-8 w-8 text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <h2 className="text-foreground tracking-wide">
