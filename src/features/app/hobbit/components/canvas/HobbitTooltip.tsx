@@ -39,7 +39,7 @@ export function HobbitTooltip({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       onMouseDown={(e) => e.stopPropagation()}
-      className="hobbit-tooltip bg-white/98 pointer-events-auto fixed z-[99999] rounded-xl border border-white/60 shadow-xl backdrop-blur-md"
+      className="hobbit-tooltip pointer-events-auto fixed z-[99999] rounded-xl border border-white/60 bg-white/98 shadow-xl backdrop-blur-md dark:border-[#3d3358] dark:bg-[#252035]/98"
       style={{
         left: `${position.left}px`,
         top: `${position.top - 8}px`,
@@ -52,18 +52,18 @@ export function HobbitTooltip({
     >
       <div className="p-3">
         <div className="mb-2 flex items-start justify-between">
-          <h4 className="pr-2 text-sm tracking-wide text-gray-900">
+          <h4 className="pr-2 text-sm tracking-wide text-gray-900 dark:text-gray-100">
             {hobbit.title}
           </h4>
           {hobbit.status === "released" && (
-            <span className="whitespace-nowrap rounded-full bg-yellow-100 px-1.5 py-0.5 text-xs tracking-wide text-yellow-700">
+            <span className="rounded-full bg-yellow-100 px-1.5 py-0.5 text-xs tracking-wide whitespace-nowrap text-yellow-700 dark:bg-yellow-900/50 dark:text-yellow-300">
               リリース済
             </span>
           )}
         </div>
 
         {hobbit.description && (
-          <p className="mb-3 text-xs leading-relaxed tracking-wide text-gray-600">
+          <p className="mb-3 text-xs leading-relaxed tracking-wide text-gray-600 dark:text-gray-400">
             {hobbit.description}
           </p>
         )}
@@ -149,7 +149,7 @@ function DefaultButtons({
   onDelete: () => void;
 }) {
   return (
-    <div className="mt-3 flex gap-2 border-t border-gray-200 pt-3">
+    <div className="mt-3 flex gap-2 border-t border-gray-200 pt-3 dark:border-[#3d3358]">
       <button
         onClick={(e) => {
           e.stopPropagation();

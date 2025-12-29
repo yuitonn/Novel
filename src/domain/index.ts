@@ -5,6 +5,12 @@
 
 // HobbitArea（Hobbitの領域）
 export {
+  HOBBIT_AREAS,
+  HOBBIT_AREA_LAYOUT,
+  HOBBIT_AREA_POSITIONS,
+  QUADRANTS,
+  QUADRANT_LAYOUT,
+  QUADRANT_POSITIONS,
   getHobbitAreaColors,
   getHobbitAreaFromPosition,
   getHobbitAreaLabel,
@@ -12,12 +18,6 @@ export {
   getQuadrantColors,
   getQuadrantFromPosition,
   getQuadrantLabel,
-  HOBBIT_AREA_LAYOUT,
-  HOBBIT_AREA_POSITIONS,
-  HOBBIT_AREAS,
-  QUADRANT_LAYOUT,
-  QUADRANT_POSITIONS,
-  QUADRANTS,
 } from "./hobbitArea";
 export type {
   HobbitAreaColors,
@@ -28,5 +28,16 @@ export type {
 } from "./hobbitArea";
 
 // Label（ラベル）
-export { getLabelColors, getLabelList, NOVEL_LABELS } from "./label";
+export { NOVEL_LABELS, getLabelColors, getLabelList } from "./label";
 export type { LabelColors, LabelConfig } from "./label";
+
+// Theme（テーマ）
+export {
+  DARK_CLASSES,
+  DARK_HOBBIT_AREA_COLORS,
+  DARK_STATUS_COLORS,
+  DARK_TEXT_COLORS,
+  DARK_THEME_COLORS,
+  getDarkHobbitAreaColors,
+} from "./theme";
+export type { DarkHobbitAreaColors } from "./theme";

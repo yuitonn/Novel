@@ -79,7 +79,7 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
           <div className="mb-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-blue-500" />
-              <h2 className="dark:text-dark-text text-lg font-medium text-gray-900">
+              <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
                 フィードバック
               </h2>
             </div>
@@ -87,7 +87,7 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
               type="button"
               onClick={handleClose}
               disabled={isSubmitting}
-              className="dark:hover:bg-dark-hover rounded-xl p-2 transition-colors hover:bg-gray-100 disabled:opacity-50"
+              className="rounded-xl p-2 transition-colors hover:bg-gray-100 disabled:opacity-50 dark:hover:bg-[#3a3055]"
             >
               <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
@@ -132,7 +132,7 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
               <textarea
                 id="message"
                 {...register("message")}
-                className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text min-h-[120px] w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed transition-all focus:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+                className="min-h-[120px] w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm leading-relaxed transition-all focus:border-blue-300 focus:ring-2 focus:ring-blue-300/50 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100"
                 placeholder="ご意見・ご要望をお書きください..."
                 disabled={isSubmitting}
               />
@@ -165,7 +165,7 @@ function FeedbackModal({ isOpen, onClose }: FeedbackModalProps) {
                 type="button"
                 onClick={handleClose}
                 disabled={isSubmitting}
-                className="dark:bg-dark-hover dark:text-dark-text dark:hover:bg-dark-border flex-1 rounded-xl bg-gray-100 px-6 py-3 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-gray-200 disabled:opacity-50"
+                className="flex-1 rounded-xl bg-gray-100 px-6 py-3 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-gray-200 disabled:opacity-50 dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-[#4a4068]"
               >
                 キャンセル
               </button>
@@ -183,7 +183,7 @@ export function FeedbackSection() {
 
   return (
     <>
-      <div className="border-border bg-card/80 rounded-2xl border p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
+      <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg md:rounded-3xl md:p-8 dark:border-[#3d3358] dark:bg-[#252035]">
         <h2 className="text-foreground mb-4 flex items-center gap-3 text-xl md:text-2xl">
           <MessageSquare className="h-5 w-5 text-blue-500 md:h-6 md:w-6" />
           フィードバック

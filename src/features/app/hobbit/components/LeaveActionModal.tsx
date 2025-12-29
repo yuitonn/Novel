@@ -34,7 +34,7 @@ export function LeaveActionModal({
           <div className="flex gap-2">
             <button
               onClick={onClose}
-              className="dark:bg-dark-hover dark:text-dark-text dark:hover:bg-dark-border flex-1 rounded-xl bg-gray-100 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-gray-200"
+              className="dark:bg-[#3a3055] dark:text-dark-text dark:hover:bg-dark-border flex-1 rounded-xl bg-gray-100 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-gray-200"
             >
               キャンセル
             </button>

@@ -21,7 +21,7 @@ export function ProfileSection({
   onCancel,
 }: ProfileSectionProps) {
   return (
-    <div className="border-border bg-card/80 rounded-2xl border p-6 shadow-lg backdrop-blur-sm md:rounded-3xl md:p-8">
+    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-lg md:rounded-3xl md:p-8 dark:border-[#3d3358] dark:bg-[#252035]">
       <div className="mb-6 flex items-center justify-between">
         <h2 className="text-foreground flex items-center gap-3 text-xl md:text-2xl">
           <User className="h-5 w-5 text-purple-600 md:h-6 md:w-6" />
