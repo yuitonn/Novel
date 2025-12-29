@@ -10,7 +10,7 @@ export function FeaturesSection({
   setSelectedFeature,
 }: FeaturesSectionProps) {
   return (
-    <section className="bg-gray-50 pb-12 pt-32 md:pb-16 md:pt-56">
+    <section className="bg-gray-50 pt-32 pb-12 md:pt-56 md:pb-16">
       <div className="container mx-auto px-4 md:px-8">
         <div className="mx-auto max-w-7xl">
           <h3 className="mb-12 text-center text-3xl tracking-tight text-gray-900 md:mb-24 md:text-6xl">
@@ -36,7 +36,7 @@ export function FeaturesSection({
                   >
                     {principle.num}
                   </div>
-                  <span className="text-xs uppercase tracking-wider text-gray-500 md:text-sm">
+                  <span className="text-xs tracking-wider text-gray-500 uppercase md:text-sm">
                     {principle.en}
                   </span>
                 </div>
@@ -79,7 +79,7 @@ function FeatureExplanationPanel({
             {principles[selectedFeature].featureEmoji}
           </div>
           <div>
-            <div className="mb-1 text-xs uppercase tracking-wider text-gray-500 md:mb-2 md:text-sm">
+            <div className="mb-1 text-xs tracking-wider text-gray-500 uppercase md:mb-2 md:text-sm">
               {principles[selectedFeature].en} → Solution
             </div>
             <h4 className="text-3xl tracking-tight text-gray-900 md:text-5xl">

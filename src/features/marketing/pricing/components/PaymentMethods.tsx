@@ -95,7 +95,7 @@ function LifetimePaymentMethods({
         }
         className="group relative cursor-not-allowed rounded-xl bg-gradient-to-br from-red-500 to-red-600 p-6 text-white opacity-60 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-red-600 hover:to-red-700 hover:shadow-xl md:rounded-2xl md:p-8"
       >
-        <div className="absolute -right-2 -top-2 rounded-full bg-yellow-400 px-3 py-1 text-xs font-semibold text-yellow-900 shadow-lg">
+        <div className="absolute -top-2 -right-2 rounded-full bg-yellow-400 px-3 py-1 text-xs font-semibold text-yellow-900 shadow-lg">
           準備中
         </div>
         <div className="mb-3 flex items-center gap-3 md:mb-4 md:gap-4">

@@ -8,11 +8,11 @@ export function PricingSection() {
 
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-20">
-        <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-purple-300 blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-pink-300 blur-3xl"></div>
+        <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-purple-300 blur-3xl"></div>
+        <div className="absolute right-1/4 bottom-1/4 h-96 w-96 rounded-full bg-pink-300 blur-3xl"></div>
       </div>
 
-      <div className="container relative z-10 mx-auto px-4 md:px-8">
+      <div className="relative z-10 container mx-auto px-4 md:px-8">
         <div className="mx-auto max-w-6xl">
           {/* Header */}
           <div className="mb-12 text-center md:mb-20">
@@ -135,7 +135,7 @@ export function PricingSection() {
       </div>
 
       {/* Bottom gradient fade to purple/pink for CTA */}
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent via-purple-100/50 to-purple-200/80 md:h-48"></div>
+      <div className="pointer-events-none absolute right-0 bottom-0 left-0 h-32 bg-gradient-to-b from-transparent via-purple-100/50 to-purple-200/80 md:h-48"></div>
     </section>
   );
 }

@@ -7,14 +7,14 @@ interface FooterSectionProps {
 
 export function FooterSection({ onTerms, onPrivacy }: FooterSectionProps) {
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 pb-12 pt-0 md:pb-16">
+    <footer className="relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 pt-0 pb-12 md:pb-16">
       {/* Decorative elements */}
       <div className="absolute inset-0 opacity-20">
-        <div className="absolute left-1/4 top-0 h-64 w-64 rounded-full bg-white blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 h-64 w-64 rounded-full bg-white blur-3xl"></div>
+        <div className="absolute top-0 left-1/4 h-64 w-64 rounded-full bg-white blur-3xl"></div>
+        <div className="absolute right-1/4 bottom-0 h-64 w-64 rounded-full bg-white blur-3xl"></div>
       </div>
 
-      <div className="container relative z-10 mx-auto px-6 md:px-12">
+      <div className="relative z-10 container mx-auto px-6 md:px-12">
         <div className="mx-auto max-w-6xl">
           {/* Main Footer Content */}
           <div className="mb-8 rounded-3xl border-2 border-white/20 bg-white/10 p-8 shadow-lg backdrop-blur-sm md:rounded-[2.5rem] md:p-12">
@@ -60,7 +60,7 @@ export function FooterSection({ onTerms, onPrivacy }: FooterSectionProps) {
                   </button>
                 </div>
 
-                <h4 className="mb-2 mt-6 text-base text-white md:text-lg">
+                <h4 className="mt-6 mb-2 text-base text-white md:text-lg">
                   公開ライブラリ
                 </h4>
                 <div className="flex flex-col gap-3 text-sm md:text-base">

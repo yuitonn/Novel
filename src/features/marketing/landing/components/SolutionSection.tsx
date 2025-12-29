@@ -3,7 +3,7 @@ import { principles } from "../hooks/useLanding";
 
 export function SolutionSection() {
   return (
-    <section className="bg-gray-50 pb-24 pt-32 md:pb-40 md:pt-56">
+    <section className="bg-gray-50 pt-32 pb-24 md:pt-56 md:pb-40">
       <div className="container mx-auto px-4 md:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16 text-center md:mb-24">
@@ -12,7 +12,7 @@ export function SolutionSection() {
               target="_blank"
             >
               <div className="mb-12 inline-flex flex-col items-center gap-2 rounded-full bg-gradient-to-r from-gray-900 to-gray-800 px-6 py-3 shadow-lg md:mb-20 md:flex-row md:gap-4 md:px-10 md:py-5">
-                <span className="text-xs uppercase tracking-widest text-white opacity-60 md:text-sm">
+                <span className="text-xs tracking-widest text-white uppercase opacity-60 md:text-sm">
                   Based on
                 </span>
                 <div className="hidden h-6 w-px bg-white/20 md:block"></div>
@@ -50,7 +50,7 @@ export function SolutionSection() {
                   >
                     {item.num}
                   </div>
-                  <span className="text-xs uppercase tracking-wider text-gray-500 md:text-sm">
+                  <span className="text-xs tracking-wider text-gray-500 uppercase md:text-sm">
                     {item.en}
                   </span>
                 </div>

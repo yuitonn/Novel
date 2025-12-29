@@ -8,9 +8,9 @@ export function CTASection({ onSignup }: CTASectionProps) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 py-48">
       {/* Top gradient overlay for smooth transition */}
-      <div className="pointer-events-none absolute left-0 right-0 top-0 h-32 bg-gradient-to-b from-purple-200/80 to-transparent md:h-48"></div>
+      <div className="pointer-events-none absolute top-0 right-0 left-0 h-32 bg-gradient-to-b from-purple-200/80 to-transparent md:h-48"></div>
 
-      <div className="container relative z-10 mx-auto px-8 text-center">
+      <div className="relative z-10 container mx-auto px-8 text-center">
         <h2 className="mb-6 text-3xl leading-[1.15] tracking-tight text-white md:mb-10 md:text-7xl">
           未知への恐怖を、
           <br />

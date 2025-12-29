@@ -115,7 +115,7 @@ export function ResetPasswordScreen() {
                 id="password"
                 type="password"
                 {...register("password")}
-                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
+                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-gray-900 focus:outline-none"
                 placeholder="••••••••"
               />
               {errors.password && (
@@ -137,7 +137,7 @@ export function ResetPasswordScreen() {
                 id="confirmPassword"
                 type="password"
                 {...register("confirmPassword")}
-                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
+                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-gray-900 focus:outline-none"
                 placeholder="••••••••"
               />
               {errors.confirmPassword && (

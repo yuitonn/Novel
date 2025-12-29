@@ -55,7 +55,7 @@ export function ModalContainer({
 
   return (
     <div
-      className={`w-full ${sizeClasses[size]} dark:border-[#3d3358] dark:bg-[#252035] max-h-[90vh] overflow-y-auto rounded-3xl border border-white/60 bg-white shadow-2xl backdrop-blur-md ${className}`}
+      className={`w-full ${sizeClasses[size]} max-h-[90vh] overflow-y-auto rounded-3xl border border-white/60 bg-white shadow-2xl backdrop-blur-md dark:border-[#3d3358] dark:bg-[#252035] ${className}`}
     >
       {children}
     </div>

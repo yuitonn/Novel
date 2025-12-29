@@ -101,7 +101,7 @@ function CardNumberField({
           maxLength={19}
           required
         />
-        <CreditCard className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400 md:h-6 md:w-6" />
+        <CreditCard className="absolute top-1/2 right-4 h-5 w-5 -translate-y-1/2 text-gray-400 md:h-6 md:w-6" />
       </div>
       <p className="mt-2 text-xs text-gray-500 md:text-sm">
         Visa, Mastercard, Amex, JCB
