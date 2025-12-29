@@ -1,4 +1,4 @@
-import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import { DeleteConfirmModal } from "@/common/DeleteConfirmModal";
 import {
   getHobbitAreaColors,
   getHobbitAreaLabel,

@@ -1,4 +1,4 @@
-import { Dropdown, type DropdownOption } from "@/components/Dropdown";
+import { Dropdown, type DropdownOption } from "@/common/Dropdown";
 import type { Project } from "@/types";
 import { useMemo } from "react";
 

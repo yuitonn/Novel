@@ -1,5 +1,5 @@
-import { Header } from "@/components/Header";
-import { Sidebar } from "@/components/Sidebar";
+import { Header } from "@/common/Header";
+import { Sidebar } from "@/common/Sidebar";
 import { ProjectForm, useProjects } from "@/features/app/project";
 import { useMemo, useState } from "react";
 import { Outlet, useLocation } from "react-router";

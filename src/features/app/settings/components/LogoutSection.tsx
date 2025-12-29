@@ -1,4 +1,4 @@
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { ThemeToggle } from "@/common/ThemeToggle";
 import { Loader2, LogOut, Palette } from "lucide-react";
 
 interface LogoutSectionProps {
