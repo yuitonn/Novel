@@ -1,4 +1,4 @@
-import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import { DeleteConfirmModal } from "@/common/DeleteConfirmModal";
 import type { Design, Hobbit, Novel } from "@/types";
 import {
   Calendar,
@@ -96,27 +96,22 @@ export function NovelDetail({
 // Helper Functions
 // ============================================
 
-function getLabelColor(label: string): {
-  bg: string;
-  border: string;
-  text: string;
-} {
-  switch (label) {
-    case "学んだ":
-      return { bg: "#E8F5E9", border: "#A5D6A7", text: "#2E7D32" };
-    case "挑戦":
-      return { bg: "#FFF3E0", border: "#FFCC80", text: "#E65100" };
-    case "リトライ":
-      return { bg: "#FCE4EC", border: "#F48FB1", text: "#C2185B" };
-    case "分析":
-      return { bg: "#E1F5FE", border: "#81D4FA", text: "#0277BD" };
-    case "達成":
-      return { bg: "#F3E5F5", border: "#CE93D8", text: "#6A1B9A" };
-    case "感謝":
-      return { bg: "#FFF9C4", border: "#FFF59D", text: "#F57F17" };
-    default:
-      return { bg: "#F5F5F5", border: "#E0E0E0", text: "#666" };
-  }
+const LABEL_COLORS: Record<
+  string,
+  { bg: string; border: string; text: string }
+> = {
+  学んだ: { bg: "#E8F5E9", border: "#A5D6A7", text: "#2E7D32" },
+  挑戦: { bg: "#FFF3E0", border: "#FFCC80", text: "#E65100" },
+  リトライ: { bg: "#FCE4EC", border: "#F48FB1", text: "#C2185B" },
+  分析: { bg: "#E1F5FE", border: "#81D4FA", text: "#0277BD" },
+  達成: { bg: "#F3E5F5", border: "#CE93D8", text: "#6A1B9A" },
+  感謝: { bg: "#FFF9C4", border: "#FFF59D", text: "#F57F17" },
+};
+
+const DEFAULT_LABEL_COLOR = { bg: "#F5F5F5", border: "#E0E0E0", text: "#666" };
+
+function getLabelColor(label: string) {
+  return LABEL_COLORS[label] || DEFAULT_LABEL_COLOR;
 }
 
 function formatDate(timestamp: number) {

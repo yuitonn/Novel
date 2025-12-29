@@ -1,4 +1,4 @@
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2, X } from "lucide-react";
 import { useFieldArray, useForm } from "react-hook-form";

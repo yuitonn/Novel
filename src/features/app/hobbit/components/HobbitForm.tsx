@@ -1,4 +1,4 @@
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import { HOBBIT_AREAS } from "@/domain";
 import { useTheme } from "@/hooks/useTheme";
 import type { HobbitAreaType } from "@/types";

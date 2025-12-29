@@ -1,5 +1,5 @@
-import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { DeleteConfirmModal } from "@/common/DeleteConfirmModal";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import type { Design, Hobbit } from "@/types";
 import { ArrowRight, CheckCircle, PenTool, Plus, X } from "lucide-react";
 import { useDesignView } from "../hooks/useDesignView";

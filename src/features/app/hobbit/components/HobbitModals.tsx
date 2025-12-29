@@ -1,4 +1,4 @@
-import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import { DeleteConfirmModal } from "@/common/DeleteConfirmModal";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, Novel } from "@/types";
 import { LeaveActionModal } from "./LeaveActionModal";

@@ -1,4 +1,4 @@
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import { getActionAreaConfig } from "@/features/app/action/domain";
 import { NovelLabelModal } from "@/features/app/novel";
 import type { Hobbit, Novel } from "@/types";

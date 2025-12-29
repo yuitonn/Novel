@@ -1,4 +1,4 @@
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import type { Hobbit } from "@/types";
 
 interface LeaveActionModalProps {

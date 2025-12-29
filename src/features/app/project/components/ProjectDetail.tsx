@@ -1,4 +1,4 @@
-import { DeleteConfirmModal } from "@/components/DeleteConfirmModal";
+import { DeleteConfirmModal } from "@/common/DeleteConfirmModal";
 import type { Hobbit, Novel, Project } from "@/types";
 import { Calendar, Edit2, Folder, Trash2, TrendingUp } from "lucide-react";
 import { useState } from "react";

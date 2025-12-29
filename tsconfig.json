@@ -27,5 +27,5 @@
     }
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist", "build", "src/components/ui"]
+  "exclude": ["node_modules", "dist", "build", "src/common/ui"]
 }

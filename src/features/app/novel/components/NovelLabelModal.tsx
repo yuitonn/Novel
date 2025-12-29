@@ -1,4 +1,4 @@
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import { getLabelList } from "@/domain";
 import type { Novel, NovelLabelType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";

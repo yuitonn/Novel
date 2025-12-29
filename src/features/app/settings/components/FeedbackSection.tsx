@@ -1,5 +1,5 @@
-import { Dropdown, type DropdownOption } from "@/components/Dropdown";
-import { ModalContainer, ModalOverlay } from "@/components/Modal";
+import { Dropdown, type DropdownOption } from "@/common/Dropdown";
+import { ModalContainer, ModalOverlay } from "@/common/Modal";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, MessageSquare, Send, X } from "lucide-react";
 import { useState } from "react";
