@@ -1,5 +1,3 @@
-@custom-variant dark (&:is(.dark *));
-
 /* ========================================
    CSS Variables - Light Mode
    ======================================== */
@@ -136,12 +134,25 @@ html.dark,
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Dark mode utility colors */
+  /* Dark Theme Colors (Deep Purple) - 定数として一元管理 */
+  /* DARK_THEME_COLORS.background */
+  --color-dark-main: #1a1525;
+  /* DARK_THEME_COLORS.card */
+  --color-dark-card: #252035;
+  /* DARK_THEME_COLORS.hover */
+  --color-dark-hover: #3a3055;
+  /* DARK_THEME_COLORS.border */
+  --color-dark-border: #3d3358;
+  /* DARK_THEME_COLORS.active */
+  --color-dark-active: #4a4068;
+  /* DARK_TEXT_COLORS.primary */
+  --color-dark-text: #e8e4f0;
+  /* DARK_TEXT_COLORS.secondary */
+  --color-dark-text-secondary: #a8a0c0;
+
+  /* Legacy aliases (for backward compatibility) */
   --color-dark-bg: var(--background);
   --color-dark-sidebar: var(--sidebar);
-  --color-dark-border: var(--border);
-  --color-dark-text: var(--foreground);
-  --color-dark-hover: var(--accent);
 
   /* Radius */
   --radius-sm: calc(var(--radius) - 4px);
@@ -171,12 +182,14 @@ html.dark,
     letter-spacing: 0.01em;
   }
 
-  .dark body,
-  body.dark,
-  :root.dark body,
   html.dark body {
-    background: var(--background);
+    background: #1a1525;
   }
+}
+
+/* Dark mode body background - outside @layer for higher specificity */
+html.dark body {
+  background: #1a1525 !important;
 }
 
 /* ========================================

@@ -1,5 +1,6 @@
 import { ModalContainer, ModalOverlay } from "@/components/Modal";
 import { HOBBIT_AREAS } from "@/domain";
+import { useTheme } from "@/hooks/useTheme";
 import type { HobbitAreaType } from "@/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2, X } from "lucide-react";
@@ -22,6 +23,7 @@ export function HobbitForm({
   onSubmit,
   onCancel,
 }: HobbitFormProps) {
+  const { isDark } = useTheme();
   const {
     register,
     handleSubmit,
@@ -82,12 +84,12 @@ export function HobbitForm({
     <ModalOverlay onClose={onCancel}>
       <ModalContainer size="lg" className="p-10">
         <div className="mb-8 flex items-center justify-between">
-          <h2 className="dark:text-dark-text tracking-tight text-gray-900">
+          <h2 className="tracking-tight text-gray-900 dark:text-gray-100">
             新規Hobbit
           </h2>
           <button
             onClick={onCancel}
-            className="dark:hover:bg-dark-hover rounded-xl p-2.5 transition-colors hover:bg-gray-100/80"
+            className="rounded-xl p-2.5 transition-colors hover:bg-gray-100/80 dark:hover:bg-[#3a3055]"
           >
             <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
           </button>
@@ -105,7 +107,7 @@ export function HobbitForm({
               type="text"
               id="title"
               {...register("title")}
-              className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+              className="w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-blue-300/50 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100"
               placeholder="例: A機能を実装する"
             />
             {errors.title && (
@@ -125,7 +127,7 @@ export function HobbitForm({
             <textarea
               id="description"
               {...register("description")}
-              className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text min-h-[100px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+              className="min-h-[100px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-blue-300/50 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100"
               placeholder="詳細な説明"
             />
           </div>
@@ -135,24 +137,44 @@ export function HobbitForm({
               象限
             </label>
             <div className="grid grid-cols-2 gap-4">
-              {Object.values(HOBBIT_AREAS).map((q) => (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => handleAreaChange(q.id)}
-                  className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${
-                    area === q.id
-                      ? "scale-105 shadow-lg ring-2 ring-offset-2"
-                      : "shadow-sm hover:scale-[1.02]"
-                  }`}
-                  style={{
-                    backgroundColor: area === q.id ? q.colors.bg : "white",
-                    borderColor: q.colors.border,
-                  }}
-                >
-                  <span className="text-base tracking-wide">{q.label}</span>
-                </button>
-              ))}
+              {Object.values(HOBBIT_AREAS).map((q) => {
+                const isSelected = area === q.id;
+                // ダークモード用の背景色
+                const darkBgColors: Record<string, string> = {
+                  design: "rgba(194, 24, 91, 0.15)",
+                  action: "rgba(30, 64, 175, 0.15)",
+                  hold_delete: "rgba(88, 28, 135, 0.15)",
+                  leave_action: "rgba(120, 53, 15, 0.15)",
+                };
+                const bgColor = isSelected
+                  ? isDark
+                    ? darkBgColors[q.id]
+                    : q.colors.bg
+                  : isDark
+                    ? "#3a3055"
+                    : "white";
+
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => handleAreaChange(q.id)}
+                    className={`rounded-2xl border-2 px-6 py-4 transition-all duration-300 ${
+                      isSelected
+                        ? "scale-105 shadow-lg ring-2 ring-offset-2 dark:ring-offset-[#252035]"
+                        : "shadow-sm hover:scale-[1.02]"
+                    }`}
+                    style={{
+                      backgroundColor: bgColor,
+                      borderColor: q.colors.border,
+                    }}
+                  >
+                    <span className="text-base tracking-wide dark:text-gray-100">
+                      {q.label}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -171,7 +193,7 @@ export function HobbitForm({
                 <button
                   type="button"
                   onClick={() => append({ title: "", items: [""] })}
-                  className="dark:bg-dark-bg dark:text-dark-text flex items-center gap-2.5 rounded-xl border border-pink-200/50 bg-white px-5 py-2.5 text-sm tracking-wide shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:border-pink-500/30"
+                  className="flex items-center gap-2.5 rounded-xl border border-pink-200/50 bg-white px-5 py-2.5 text-sm tracking-wide shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:border-pink-500/30 dark:bg-[#1a1525] dark:text-gray-100"
                 >
                   <Plus className="h-4 w-4" />
                   <span>タスクを追加</span>
@@ -208,7 +230,7 @@ export function HobbitForm({
             <button
               type="button"
               onClick={onCancel}
-              className="dark:bg-dark-hover dark:text-dark-text flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
+              className="flex-1 rounded-2xl bg-gray-100 px-8 py-4 text-base tracking-wide text-gray-700 shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md dark:bg-[#3a3055] dark:text-gray-100"
             >
               キャンセル
             </button>
@@ -244,12 +266,12 @@ function DesignItem({
   });
 
   return (
-    <div className="dark:bg-dark-bg/90 rounded-2xl border border-pink-200/50 bg-white/90 p-5 shadow-sm backdrop-blur-sm dark:border-pink-500/30">
+    <div className="rounded-2xl border border-pink-200/50 bg-white/90 p-5 shadow-sm backdrop-blur-sm dark:border-pink-500/30 dark:bg-[#1a1525]/90">
       <div className="mb-4 flex items-center gap-3">
         <input
           type="text"
           {...register(`designs.${designIndex}.title`)}
-          className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-pink-300/50"
+          className="flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-pink-300/50 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100"
           placeholder="タスク (必要な作業)"
         />
         {canRemove && (
@@ -271,7 +293,7 @@ function DesignItem({
               {...register(
                 `designs.${designIndex}.items.${itemIndex}` as const
               )}
-              className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-pink-300/50"
+              className="flex-1 rounded-xl border border-gray-200/50 px-5 py-3 text-base tracking-wide text-gray-900 shadow-sm transition-all focus:ring-2 focus:ring-pink-300/50 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100"
               placeholder="具体的な todo"
             />
             {fields.length > 1 && (

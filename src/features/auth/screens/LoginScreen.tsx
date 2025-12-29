@@ -200,7 +200,7 @@ function FormField({
         id={id}
         type={type}
         {...register}
-        className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
+        className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-gray-900 focus:outline-none"
         placeholder={placeholder}
       />
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}

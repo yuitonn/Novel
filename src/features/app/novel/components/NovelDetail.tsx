@@ -147,17 +147,17 @@ function Header({ novel, hobbit, design, labelColor, onBack }: HeaderProps) {
     <div className="mb-6 md:mb-8">
       <button
         onClick={onBack}
-        className="mb-4 flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 md:mb-6"
+        className="mb-4 flex items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 md:mb-6 dark:text-gray-400 dark:hover:text-gray-100"
       >
         <ChevronLeft className="h-5 w-5" />
         <span className="tracking-wide">一覧に戻る</span>
       </button>
 
-      <div className="mb-4 rounded-2xl border border-purple-200/50 bg-gradient-to-r from-purple-50 to-purple-100/50 p-4 shadow-md backdrop-blur-sm md:mb-6 md:rounded-3xl md:p-8">
+      <div className="mb-4 rounded-2xl border border-purple-200/50 bg-gradient-to-r from-purple-50 to-purple-100/50 p-4 shadow-md backdrop-blur-sm md:mb-6 md:rounded-3xl md:p-8 dark:border-[#3d3358] dark:bg-[#252035] dark:bg-none dark:from-[#252035] dark:to-[#252035]">
         <div className="mb-3 flex flex-col md:mb-4 md:flex-row md:items-start md:justify-between">
           <div className="flex-1">
             <div className="mb-2 flex flex-col gap-2 md:mb-3 md:flex-row md:items-center md:gap-3">
-              <h1 className="text-xl text-gray-900 md:text-3xl">
+              <h1 className="text-xl text-gray-900 md:text-3xl dark:text-gray-100">
                 {hobbit.title}
               </h1>
               <span
@@ -171,18 +171,18 @@ function Header({ novel, hobbit, design, labelColor, onBack }: HeaderProps) {
                 {novel.label}
               </span>
             </div>
-            <h2 className="mb-2 text-base text-gray-700 md:text-xl">
+            <h2 className="mb-2 text-base text-gray-700 md:text-xl dark:text-gray-300">
               {design?.title}
             </h2>
             {hobbit.description && (
-              <p className="text-sm leading-relaxed tracking-wide text-gray-600 md:text-base">
+              <p className="text-sm leading-relaxed tracking-wide text-gray-600 md:text-base dark:text-gray-400">
                 {hobbit.description}
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 text-xs text-gray-600 md:flex-row md:items-center md:gap-6 md:text-sm">
+        <div className="flex flex-col gap-2 text-xs text-gray-600 md:flex-row md:items-center md:gap-6 md:text-sm dark:text-gray-400">
           <div className="flex items-center gap-2">
             <Calendar className="h-3 w-3 md:h-4 md:w-4" />
             <span>作成: {formatDate(novel.createdAt)}</span>
@@ -245,7 +245,7 @@ function ActionButtons({
             className="flex cursor-not-allowed items-center gap-1.5 rounded-xl bg-gradient-to-r from-gray-300 to-gray-200 px-4 py-2.5 text-sm text-gray-500 opacity-60 shadow-md md:gap-2.5 md:rounded-2xl md:px-6 md:py-3.5 md:text-base"
           >
             <Globe className="h-4 w-4 md:h-5 md:w-5" />
-            <span className="whitespace-nowrap tracking-wide">
+            <span className="tracking-wide whitespace-nowrap">
               公開（準備中）
             </span>
           </button>
@@ -281,7 +281,7 @@ function ActionButtons({
             ) : (
               <Eye className="h-4 w-4 md:h-5 md:w-5" />
             )}
-            <span className="whitespace-nowrap tracking-wide">
+            <span className="tracking-wide whitespace-nowrap">
               {showPreview ? "エディタ" : "プレビュー"}
             </span>
           </button>
@@ -307,14 +307,16 @@ function ContentSection({
   onContentChange,
 }: ContentSectionProps) {
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-lg backdrop-blur-sm">
+    <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-lg backdrop-blur-sm dark:border-[#3d3358] dark:bg-[#252035]">
       {novel.note && (
-        <div className="border-b border-yellow-200/50 bg-gradient-to-r from-yellow-50 to-yellow-100/50 p-6">
+        <div className="border-b border-yellow-200/50 bg-gradient-to-r from-yellow-50 to-yellow-100/50 p-6 dark:border-yellow-500/20 dark:from-yellow-900/30 dark:to-yellow-900/20">
           <div className="mb-2 flex items-center gap-2">
-            <Tag className="h-5 w-5 text-yellow-700" />
-            <h3 className="text-yellow-900">振り返りメモ</h3>
+            <Tag className="h-5 w-5 text-yellow-700 dark:text-yellow-400" />
+            <h3 className="text-yellow-900 dark:text-yellow-100">
+              振り返りメモ
+            </h3>
           </div>
-          <p className="leading-relaxed tracking-wide text-gray-700">
+          <p className="leading-relaxed tracking-wide text-gray-700 dark:text-gray-300">
             {novel.note}
           </p>
         </div>
@@ -324,7 +326,7 @@ function ContentSection({
         {isEditing ? (
           <div className="space-y-4">
             {showPreview ? (
-              <div className="prose prose-lg max-w-none">
+              <div className="prose prose-lg dark:prose-invert max-w-none">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {content}
                 </ReactMarkdown>
@@ -333,19 +335,19 @@ function ContentSection({
               <>
                 <div className="mb-4">
                   <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-gray-900">
+                    <h3 className="text-gray-900 dark:text-gray-100">
                       記事を書く（Markdown形式）
                     </h3>
                     <a
                       href="https://zenn.dev/zenn/articles/markdown-guide"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm tracking-wide text-blue-600 underline hover:text-blue-700"
+                      className="text-sm tracking-wide text-blue-600 underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                     >
                       Markdownガイド
                     </a>
                   </div>
-                  <p className="text-sm tracking-wide text-gray-600">
+                  <p className="text-sm tracking-wide text-gray-600 dark:text-gray-400">
                     Markdown記法が使えます。見出し、リスト、コードブロック、リンクなどが利用可能です。
                   </p>
                 </div>
@@ -353,20 +355,20 @@ function ContentSection({
                   value={content}
                   onChange={(e) => onContentChange(e.target.value)}
                   placeholder={MARKDOWN_PLACEHOLDER}
-                  className="min-h-[500px] w-full resize-y rounded-2xl border-2 border-gray-300 p-6 tracking-wide focus:border-purple-400 focus:outline-none"
+                  className="min-h-[500px] w-full resize-y rounded-2xl border-2 border-gray-300 p-6 tracking-wide focus:border-purple-400 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100 dark:placeholder-gray-500 dark:focus:border-purple-500"
                 />
               </>
             )}
           </div>
         ) : (
-          <div className="prose prose-lg max-w-none">
+          <div className="prose prose-lg dark:prose-invert max-w-none">
             {content ? (
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {content}
               </ReactMarkdown>
             ) : (
               <div className="py-20 text-center text-gray-400">
-                <Edit className="mx-auto mb-4 h-16 w-16 text-gray-300" />
+                <Edit className="mx-auto mb-4 h-16 w-16 text-gray-300 dark:text-gray-600" />
                 <p className="tracking-wide">まだ記事が作成されていません</p>
                 <p className="mt-2 text-sm tracking-wide">
                   「編集」ボタンから記事を書き始めましょう

@@ -60,9 +60,9 @@ export function NovelLabelModal({
           role="dialog"
           aria-modal="true"
         >
-          <div className="dark:border-dark-border flex items-center justify-between border-b border-gray-200/50 p-5">
+          <div className="flex items-center justify-between border-b border-gray-200/50 p-5 dark:border-[#3d3358]">
             <div>
-              <h2 className="dark:text-dark-text mb-1 text-gray-900">
+              <h2 className="mb-1 text-gray-900 dark:text-gray-100">
                 振り返りを記録
               </h2>
               <p className="text-sm tracking-wide text-gray-600 dark:text-gray-400">
@@ -71,7 +71,7 @@ export function NovelLabelModal({
             </div>
             <button
               onClick={onClose}
-              className="dark:hover:bg-dark-hover rounded-xl p-2 transition-colors hover:bg-gray-100"
+              className="rounded-xl p-2 transition-colors hover:bg-gray-100 dark:hover:bg-[#3a3055]"
             >
               <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
@@ -102,7 +102,7 @@ export function NovelLabelModal({
                     className={`rounded-xl border px-3 py-2.5 tracking-wide transition-all duration-200 ${
                       selectedLabel === label.id
                         ? "scale-105 border-2 shadow-lg"
-                        : "dark:border-dark-border dark:from-dark-hover dark:to-dark-bg dark:text-dark-text dark:hover:from-dark-border dark:hover:to-dark-hover border-gray-200 bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100"
+                        : "border-gray-200 bg-gradient-to-br from-gray-100 to-gray-50 text-gray-700 hover:scale-105 hover:from-gray-200 hover:to-gray-100 dark:border-[#3d3358] dark:from-[#3a3055] dark:to-[#252035] dark:text-gray-100 dark:hover:from-[#4a4068] dark:hover:to-[#3a3055]"
                     }`}
                   >
                     {label.label}
@@ -126,7 +126,7 @@ export function NovelLabelModal({
               <textarea
                 id="note"
                 {...register("note")}
-                className="dark:border-dark-border dark:bg-dark-bg dark:text-dark-text min-h-[100px] w-full resize-none rounded-xl border border-gray-300 px-4 py-3 tracking-wide focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="min-h-[100px] w-full resize-none rounded-xl border border-gray-300 px-4 py-3 tracking-wide focus:ring-2 focus:ring-blue-500 focus:outline-none dark:border-[#3d3358] dark:bg-[#1a1525] dark:text-gray-100"
                 placeholder="気づきや学びを記録しましょう"
               />
             </div>
@@ -138,7 +138,7 @@ export function NovelLabelModal({
                 className={`w-full rounded-xl px-5 py-3 tracking-wide transition-all duration-200 ${
                   selectedLabel
                     ? "bg-gradient-to-r from-blue-500 to-blue-400 text-white hover:scale-105 hover:shadow-lg"
-                    : "dark:bg-dark-border cursor-not-allowed bg-gray-300 text-gray-500 dark:text-gray-500"
+                    : "cursor-not-allowed bg-gray-300 text-gray-500 dark:bg-[#3d3358] dark:text-gray-500"
                 }`}
               >
                 記録する
@@ -146,7 +146,7 @@ export function NovelLabelModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="dark:border-dark-border dark:bg-dark-hover dark:text-dark-text dark:hover:bg-dark-border w-full rounded-xl border border-gray-300 bg-white px-5 py-2.5 tracking-wide text-gray-600 transition-all duration-200 hover:bg-gray-50"
+                className="w-full rounded-xl border border-gray-300 bg-white px-5 py-2.5 tracking-wide text-gray-600 transition-all duration-200 hover:bg-gray-50 dark:border-[#3d3358] dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-[#4a4068]"
               >
                 後で記録する
               </button>

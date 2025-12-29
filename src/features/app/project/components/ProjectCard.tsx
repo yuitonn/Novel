@@ -51,13 +51,13 @@ export function ProjectCard({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mb-5 w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+              className="mb-5 w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base tracking-wide shadow-sm transition-all focus:ring-2 focus:ring-blue-300/50 focus:outline-none"
               placeholder="プロジェクト名"
             />
             <textarea
               value={doText}
               onChange={(e) => setDoText(e.target.value)}
-              className="min-h-[120px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide shadow-sm transition-all focus:outline-none focus:ring-2 focus:ring-blue-300/50"
+              className="min-h-[120px] w-full rounded-2xl border border-gray-200/50 bg-white px-6 py-4 text-base leading-relaxed tracking-wide shadow-sm transition-all focus:ring-2 focus:ring-blue-300/50 focus:outline-none"
               placeholder="達成したいこと"
             />
           </div>
@@ -91,13 +91,13 @@ export function ProjectCard({
         className="cursor-pointer rounded-3xl border border-white/60 bg-white/90 p-10 shadow-lg backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl"
       >
         {/* Menu */}
-        <div className="absolute right-7 top-7" ref={menuRef}>
+        <div className="absolute top-7 right-7" ref={menuRef}>
           <button
             onClick={(e) => {
               e.stopPropagation();
               setShowMenu(!showMenu);
             }}
-            className="rounded-xl p-3 opacity-0 transition-all duration-300 hover:bg-gray-100/80 group-hover:opacity-100"
+            className="rounded-xl p-3 opacity-0 transition-all duration-300 group-hover:opacity-100 hover:bg-gray-100/80"
           >
             <MoreVertical className="h-5 w-5 text-gray-500" />
           </button>
@@ -154,7 +154,7 @@ export function ProjectCard({
         </div>
 
         {/* Progress bars */}
-        <div className="ml-32 mt-8 flex gap-4">
+        <div className="mt-8 ml-32 flex gap-4">
           <div className="h-2.5 flex-1 rounded-full bg-gradient-to-r from-blue-200 to-blue-100 shadow-sm" />
           <div className="h-2.5 flex-1 rounded-full bg-gradient-to-r from-purple-200 to-purple-100 shadow-sm" />
         </div>

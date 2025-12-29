@@ -5,3 +5,4 @@ export const hobbitScreenshot = "/images/hobbit.png";
 export const novelScreenshot = "/images/novels.png";
 export const designScreenshot = "/images/design.png";
 export const heroImage = "/images/hero.png";
+export const heroImageDark = "/images/dark-demo.png";

@@ -11,7 +11,7 @@ export function ProblemsSection() {
         </div>
 
         <div className="mx-auto max-w-3xl rounded-3xl bg-gradient-to-br from-purple-50 to-pink-50 p-6 text-center md:p-14">
-          <p className="mb-6 text-sm uppercase tracking-wide text-purple-500 md:mb-8 md:text-base">
+          <p className="mb-6 text-sm tracking-wide text-purple-500 uppercase md:mb-8 md:text-base">
             よくあるモヤモヤ
           </p>
           <div className="grid grid-cols-1 gap-4 text-base text-gray-800 md:grid-cols-2 md:gap-6 md:text-xl">

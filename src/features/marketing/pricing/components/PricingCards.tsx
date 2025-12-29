@@ -34,7 +34,7 @@ function MonthlyPlanCard({
   return (
     <button
       onClick={onSelect}
-      className={`border-3 group relative rounded-3xl bg-white/80 p-6 text-left backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] md:rounded-[2rem] md:p-10 ${
+      className={`group relative rounded-3xl border-3 bg-white/80 p-6 text-left backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] md:rounded-[2rem] md:p-10 ${
         selected
           ? "border-purple-500 shadow-2xl shadow-purple-200"
           : "border-gray-200 hover:border-purple-300 hover:shadow-xl"
@@ -72,7 +72,7 @@ function MonthlyPlanCard({
         </p>
       </div>
       {selected && (
-        <div className="absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-purple-500 md:right-6 md:top-6 md:h-8 md:w-8">
+        <div className="absolute top-4 right-4 flex h-6 w-6 items-center justify-center rounded-full bg-purple-500 md:top-6 md:right-6 md:h-8 md:w-8">
           <Check className="h-4 w-4 text-white md:h-5 md:w-5" />
         </div>
       )}
@@ -93,7 +93,7 @@ function LifetimePlanCard({
   return (
     <button
       onClick={onSelect}
-      className={`border-3 group relative rounded-3xl bg-gradient-to-br from-orange-50 to-pink-50 p-6 text-left transition-all duration-300 hover:scale-[1.02] md:rounded-[2rem] md:p-10 ${
+      className={`group relative rounded-3xl border-3 bg-gradient-to-br from-orange-50 to-pink-50 p-6 text-left transition-all duration-300 hover:scale-[1.02] md:rounded-[2rem] md:p-10 ${
         selected
           ? "border-orange-500 shadow-2xl shadow-orange-200"
           : "border-orange-200 hover:border-orange-400 hover:shadow-xl"
@@ -102,7 +102,7 @@ function LifetimePlanCard({
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-4 py-1.5 text-xs text-white shadow-lg md:-top-4 md:px-6 md:py-2 md:text-sm">
         おすすめ
       </div>
-      <div className="mb-6 mt-2 flex items-center gap-2 md:mb-8 md:mt-4">
+      <div className="mt-2 mb-6 flex items-center gap-2 md:mt-4 md:mb-8">
         <div className="rounded-xl bg-gradient-to-r from-orange-500 to-pink-500 p-2.5 text-white md:rounded-2xl md:p-3">
           <Crown className="h-5 w-5 md:h-6 md:w-6" />
         </div>
@@ -135,7 +135,7 @@ function LifetimePlanCard({
         ))}
       </div>
       {selected && (
-        <div className="absolute right-4 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 md:right-6 md:top-6 md:h-8 md:w-8">
+        <div className="absolute top-4 right-4 flex h-6 w-6 items-center justify-center rounded-full bg-orange-500 md:top-6 md:right-6 md:h-8 md:w-8">
           <Check className="h-4 w-4 text-white md:h-5 md:w-5" />
         </div>
       )}

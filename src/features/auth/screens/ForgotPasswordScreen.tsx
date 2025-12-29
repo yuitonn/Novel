@@ -65,7 +65,7 @@ export function ForgotPasswordScreen() {
                 id="email"
                 type="email"
                 {...register("email")}
-                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gray-900"
+                className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 transition-all focus:border-transparent focus:ring-2 focus:ring-gray-900 focus:outline-none"
                 placeholder="example@email.com"
               />
               {errors.email && (

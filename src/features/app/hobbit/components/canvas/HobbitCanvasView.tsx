@@ -1,4 +1,5 @@
 import { HOBBIT_AREAS } from "@/domain";
+import { useTheme } from "@/hooks/useTheme";
 import type { Hobbit, HobbitAreaType, Novel } from "@/types";
 import { ArrowRight, ArrowUp } from "lucide-react";
 import { useCallback, useMemo } from "react";
@@ -63,6 +64,7 @@ export function HobbitCanvasView({
   onDeleteHobbit,
   onCreateNovel,
 }: HobbitCanvasViewProps) {
+  const { isDark } = useTheme();
   const { formState, openForm, closeForm, createHobbit } = useHobbitForm({
     projectId,
     onCreateHobbit,
@@ -90,56 +92,66 @@ export function HobbitCanvasView({
     [openForm]
   );
 
-  const renderArea = useCallback((area: AreaConfig) => {
-    const config = HOBBIT_AREAS[area.id as HobbitAreaType];
+  const renderArea = useCallback(
+    (area: AreaConfig) => {
+      const config = HOBBIT_AREAS[area.id as HobbitAreaType];
 
-    const areaStyles: Record<string, { rotation: string; border: string }> = {
-      design: { rotation: "rotate(-1deg)", border: "border-b border-r" },
-      action: { rotation: "rotate(1deg)", border: "border-b" },
-      hold_delete: { rotation: "rotate(1deg)", border: "border-r" },
-      leave_action: { rotation: "rotate(-1deg)", border: "" },
-    };
+      const areaStyles: Record<string, { rotation: string; border: string }> = {
+        design: { rotation: "rotate(-1deg)", border: "border-b border-r" },
+        action: { rotation: "rotate(1deg)", border: "border-b" },
+        hold_delete: { rotation: "rotate(1deg)", border: "border-r" },
+        leave_action: { rotation: "rotate(-1deg)", border: "" },
+      };
 
-    const { rotation, border } = areaStyles[area.id] ?? {
-      rotation: "",
-      border: "",
-    };
+      const { rotation, border } = areaStyles[area.id] ?? {
+        rotation: "",
+        border: "",
+      };
 
-    return (
-      <div
-        key={area.id}
-        className={`quadrant-bg relative p-3 md:p-10 ${border}`}
-        style={{
-          backgroundColor: config.colors.bg,
-          borderColor: "#e5e7eb",
-          borderStyle: "dashed",
-        }}
-        data-area-id={area.id}
-      >
+      // ダークモード用の背景色
+      const darkBgColors: Record<string, string> = {
+        design: "rgba(194, 24, 91, 0.15)",
+        action: "rgba(30, 64, 175, 0.15)",
+        hold_delete: "rgba(88, 28, 135, 0.15)",
+        leave_action: "rgba(120, 53, 15, 0.15)",
+      };
+
+      return (
         <div
-          className="bg-card/90 inline-block select-none rounded-full px-3 py-1.5 shadow-md backdrop-blur-sm md:px-6 md:py-3"
+          key={area.id}
+          className={`quadrant-bg relative p-2 md:p-4 ${border} ${isDark ? "border-[#3d3358]" : "border-gray-200"}`}
           style={{
-            borderColor: config.colors.border,
-            color: config.colors.text,
-            transform: rotation,
+            backgroundColor: isDark ? darkBgColors[area.id] : config.colors.bg,
+            borderStyle: "dashed",
           }}
+          data-area-id={area.id}
         >
-          <span className="whitespace-nowrap text-xs tracking-wide md:text-base">
-            {area.label}
-          </span>
+          <div
+            className={`inline-block rounded-full px-3 py-1.5 shadow-md backdrop-blur-sm select-none md:px-6 md:py-3 ${isDark ? "bg-[#252035]/90" : "bg-white/90"}`}
+            style={{
+              borderColor: config.colors.border,
+              color: config.colors.text,
+              transform: rotation,
+            }}
+          >
+            <span className="text-xs tracking-wide whitespace-nowrap md:text-base">
+              {area.label}
+            </span>
+          </div>
         </div>
-      </div>
-    );
-  }, []);
+      );
+    },
+    [isDark]
+  );
 
   return (
     <div className="p-4 md:p-14 md:pl-20">
       <div className="mx-auto max-w-6xl">
         <div className="relative overflow-visible" style={{ zIndex: 1 }}>
-          <AxisLabels />
+          <AxisLabels isDark={isDark} />
 
           <div
-            className="border-border/60 bg-card/90 rounded-2xl border shadow-xl backdrop-blur-sm md:rounded-3xl"
+            className={`rounded-2xl border shadow-xl backdrop-blur-sm md:rounded-3xl ${isDark ? "border-[#3d3358] bg-[#252035]/90" : "border-white/60 bg-white/90"}`}
             style={{ minHeight: "500px", overflow: "visible" }}
           >
             <MatrixCanvas
@@ -236,13 +248,15 @@ export function HobbitCanvasView({
   );
 }
 
-function AxisLabels() {
+function AxisLabels({ isDark }: { isDark: boolean }) {
   return (
     <>
-      <div className="absolute -left-16 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex">
-        <ArrowUp className="h-6 w-6 text-orange-500" />
+      <div className="absolute top-1/2 -left-16 hidden -translate-y-1/2 flex-col items-center gap-3 md:flex">
+        <ArrowUp
+          className={`h-6 w-6 ${isDark ? "text-orange-400" : "text-orange-500"}`}
+        />
         <div
-          className="rounded-full border border-orange-200/50 bg-gradient-to-r from-orange-100 to-orange-50 px-4 py-2 text-orange-600 shadow-md [writing-mode:vertical-rl]"
+          className={`rounded-full border px-4 py-2 shadow-md [writing-mode:vertical-rl] ${isDark ? "border-orange-500/30 bg-[#3a3055] text-orange-400" : "border-orange-200/50 bg-orange-100 text-orange-600"}`}
           style={{ transform: "rotate(180deg)" }}
         >
           <span className="text-sm tracking-wide">important</span>
@@ -250,20 +264,36 @@ function AxisLabels() {
       </div>
 
       <div className="absolute -top-16 left-1/2 hidden -translate-x-1/2 items-center gap-3 md:flex">
-        <div className="rounded-full border border-orange-200/50 bg-gradient-to-r from-orange-100 to-orange-50 px-4 py-2 text-orange-600 shadow-md">
+        <div
+          className={`rounded-full border px-4 py-2 shadow-md ${isDark ? "border-orange-500/30 bg-[#3a3055] text-orange-400" : "border-orange-200/50 bg-orange-100 text-orange-600"}`}
+        >
           <span className="text-sm tracking-wide">do quickly</span>
         </div>
-        <ArrowRight className="h-6 w-6 text-orange-500" />
+        <ArrowRight
+          className={`h-6 w-6 ${isDark ? "text-orange-400" : "text-orange-500"}`}
+        />
       </div>
 
       <div className="mb-4 flex items-center justify-between px-2 md:hidden">
         <div className="flex items-center gap-2">
-          <ArrowUp className="h-4 w-4 text-orange-500" />
-          <span className="text-xs text-orange-600">重要度</span>
+          <ArrowUp
+            className={`h-4 w-4 ${isDark ? "text-orange-400" : "text-orange-500"}`}
+          />
+          <span
+            className={`text-xs ${isDark ? "text-orange-400" : "text-orange-600"}`}
+          >
+            重要度
+          </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-orange-600">緊急度</span>
-          <ArrowRight className="h-4 w-4 text-orange-500" />
+          <span
+            className={`text-xs ${isDark ? "text-orange-400" : "text-orange-600"}`}
+          >
+            緊急度
+          </span>
+          <ArrowRight
+            className={`h-4 w-4 ${isDark ? "text-orange-400" : "text-orange-500"}`}
+          />
         </div>
       </div>
     </>

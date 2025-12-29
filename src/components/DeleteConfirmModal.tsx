@@ -17,19 +17,19 @@ export function DeleteConfirmModal({
   return (
     <ModalOverlay onClose={onCancel} zIndex={2000}>
       <ModalContainer size="md">
-        <div className="dark:border-dark-border border-b border-gray-200/50 px-8 pb-6 pt-8">
+        <div className="border-b border-gray-200/50 px-8 pt-8 pb-6 dark:border-[#3d3358]">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-red-100 to-red-50 dark:from-red-900/40 dark:to-red-800/30">
                 <Trash2 className="h-6 w-6 text-red-600 dark:text-red-400" />
               </div>
-              <h3 className="dark:text-dark-text tracking-wide text-gray-900">
+              <h3 className="tracking-wide text-gray-900 dark:text-gray-100">
                 削除確認
               </h3>
             </div>
             <button
               onClick={onCancel}
-              className="dark:hover:bg-dark-hover rounded-xl p-2 transition-colors hover:bg-gray-100"
+              className="rounded-xl p-2 transition-colors hover:bg-gray-100 dark:hover:bg-[#3a3055]"
             >
               <X className="h-5 w-5 text-gray-500 dark:text-gray-400" />
             </button>
@@ -37,7 +37,7 @@ export function DeleteConfirmModal({
         </div>
         <div className="px-8 py-6">
           <p className="leading-relaxed tracking-wide text-gray-700 dark:text-gray-300">
-            <span className="dark:text-dark-text text-gray-900">"{title}"</span>
+            <span className="text-gray-900 dark:text-gray-100">"{title}"</span>
             を削除しますか？
           </p>
           {message && (
@@ -49,7 +49,7 @@ export function DeleteConfirmModal({
         <div className="flex gap-3 px-8 pb-8">
           <button
             onClick={onCancel}
-            className="dark:bg-dark-hover dark:text-dark-text dark:hover:bg-dark-border flex-1 rounded-xl bg-gray-100 px-6 py-3 tracking-wide text-gray-700 transition-all duration-200 hover:bg-gray-200"
+            className="flex-1 rounded-xl bg-gray-100 px-6 py-3 tracking-wide text-gray-700 transition-all duration-200 hover:bg-gray-200 dark:bg-[#3a3055] dark:text-gray-100 dark:hover:bg-[#4a4068]"
           >
             キャンセル
           </button>

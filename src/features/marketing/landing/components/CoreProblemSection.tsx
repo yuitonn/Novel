@@ -3,13 +3,13 @@ export function CoreProblemSection() {
     <section className="relative overflow-hidden bg-gray-900 py-20 md:py-40">
       {/* Curved top and bottom */}
       <div
-        className="absolute left-0 right-0 top-0 h-16 bg-white md:h-32"
+        className="absolute top-0 right-0 left-0 h-16 bg-white md:h-32"
         style={{
           clipPath: "ellipse(75% 100% at 50% 0%)",
         }}
       ></div>
       <div
-        className="absolute bottom-0 left-0 right-0 h-16 bg-pink-50 md:h-32"
+        className="absolute right-0 bottom-0 left-0 h-16 bg-pink-50 md:h-32"
         style={{
           clipPath: "ellipse(75% 100% at 50% 100%)",
         }}

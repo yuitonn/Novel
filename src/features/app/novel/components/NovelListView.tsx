@@ -80,11 +80,13 @@ export function NovelListView({
 function Header() {
   return (
     <div className="mb-12 text-center">
-      <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-purple-200/50 bg-gradient-to-r from-purple-100 to-purple-50 px-8 py-4 shadow-lg">
-        <BookOpen className="h-6 w-6 text-purple-600" />
-        <h2 className="text-purple-900">完了したHobbitの記録</h2>
+      <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-purple-200/50 bg-gradient-to-r from-purple-100 to-purple-50 px-8 py-4 shadow-lg dark:border-purple-500/30 dark:from-purple-900/30 dark:to-purple-900/20">
+        <BookOpen className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+        <h2 className="text-purple-900 dark:text-purple-100">
+          完了したHobbitの記録
+        </h2>
       </div>
-      <p className="tracking-wide text-gray-600">
+      <p className="tracking-wide text-gray-600 dark:text-gray-400">
         あなたの成長の軌跡を振り返りましょう
       </p>
     </div>
@@ -93,12 +95,12 @@ function Header() {
 
 function EmptyState() {
   return (
-    <div className="rounded-3xl border-2 border-dashed border-purple-300 bg-gradient-to-br from-purple-50 to-white py-32 text-center">
+    <div className="rounded-3xl border-2 border-dashed border-purple-300 bg-gradient-to-br from-purple-50 to-white py-32 text-center dark:border-purple-500/30 dark:from-purple-900/20 dark:to-[#252035]">
       <Sparkles className="mx-auto mb-4 h-16 w-16 text-purple-400" />
-      <p className="mb-2 tracking-wide text-gray-500">
+      <p className="mb-2 tracking-wide text-gray-500 dark:text-gray-400">
         まだ完了したHobbitがありません
       </p>
-      <p className="text-sm tracking-wide text-gray-400">
+      <p className="text-sm tracking-wide text-gray-400 dark:text-gray-500">
         タスクを完了させて、成長の記録を残しましょう
       </p>
     </div>
@@ -121,16 +123,15 @@ function HobbitNovelCard({
   const areaColors = getHobbitAreaColors(hobbit.area);
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-lg backdrop-blur-sm transition-all duration-300 hover:shadow-xl">
+    <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/95 shadow-lg backdrop-blur-sm transition-all duration-300 hover:shadow-xl dark:border-[#3d3358] dark:bg-[#252035]">
       {/* Hobbit Header */}
-      <div
-        className="border-b border-gray-200/50 p-6"
-        style={{ backgroundColor: `${areaColors.bg}40` }}
-      >
+      <div className="border-b border-gray-200/50 bg-purple-50/50 p-6 dark:border-[#3d3358] dark:bg-[#3a3055]/50">
         <div className="mb-3 flex items-start justify-between">
           <div className="flex-1">
             <div className="mb-2 flex items-center gap-3">
-              <h3 className="text-gray-900">{hobbit.title}</h3>
+              <h3 className="text-gray-900 dark:text-gray-100">
+                {hobbit.title}
+              </h3>
               <span
                 className="rounded-full px-3 py-1 text-sm tracking-wide"
                 style={{
@@ -143,23 +144,23 @@ function HobbitNovelCard({
               </span>
             </div>
             {hobbit.description && (
-              <p className="leading-relaxed tracking-wide text-gray-600">
+              <p className="leading-relaxed tracking-wide text-gray-600 dark:text-gray-400">
                 {hobbit.description}
               </p>
             )}
           </div>
           {/* 日時と削除ボタン */}
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
               <Calendar className="h-4 w-4" />
               <span>{formatDate(hobbit.updatedAt)}</span>
             </div>
             <button
               onClick={() => onDeleteHobbit(hobbit.id)}
-              className="rounded-lg p-2 transition-colors hover:bg-red-50"
+              className="rounded-lg p-2 transition-colors hover:bg-red-50 dark:hover:bg-red-900/30"
               title="Hobbitを削除"
             >
-              <Trash2 className="h-4 w-4 text-gray-400 transition-colors hover:text-red-500" />
+              <Trash2 className="h-4 w-4 text-gray-400 transition-colors hover:text-red-500 dark:hover:text-red-400" />
             </button>
           </div>
         </div>
@@ -169,8 +170,8 @@ function HobbitNovelCard({
       {novels.length > 0 ? (
         <div className="p-6">
           <div className="mb-4 flex items-center gap-2">
-            <Tag className="h-4 w-4 text-purple-600" />
-            <span className="text-sm tracking-wide text-gray-700">
+            <Tag className="h-4 w-4 text-purple-600 dark:text-purple-400" />
+            <span className="text-sm tracking-wide text-gray-700 dark:text-gray-300">
               振り返り
             </span>
           </div>
@@ -185,7 +186,7 @@ function HobbitNovelCard({
           </div>
         </div>
       ) : (
-        <div className="p-6 text-center text-sm text-gray-500">
+        <div className="p-6 text-center text-sm text-gray-500 dark:text-gray-400">
           振り返りがまだ記録されていません
         </div>
       )}
@@ -204,12 +205,12 @@ function NovelItem({ novel, onSelect }: NovelItemProps) {
 
   return (
     <button
-      className="group relative w-full rounded-xl border border-gray-200/50 bg-gradient-to-r from-white to-gray-50/50 p-4 text-left transition-all duration-300 hover:border-purple-300 hover:bg-purple-50/30 hover:shadow-md"
+      className="group relative w-full rounded-xl border border-gray-200/50 bg-gradient-to-r from-white to-gray-50/50 p-4 text-left transition-all duration-300 hover:border-purple-300 hover:bg-purple-50/30 hover:shadow-md dark:border-[#3d3358] dark:from-[#1a1525] dark:to-[#252035] dark:hover:border-purple-500/50 dark:hover:bg-purple-900/20"
       onClick={onSelect}
     >
       <div className="flex items-start gap-3">
         <span
-          className="flex-shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-sm tracking-wide"
+          className="flex-shrink-0 rounded-full px-3 py-1 text-sm tracking-wide whitespace-nowrap"
           style={{
             backgroundColor: labelColor.bg,
             color: labelColor.text,
@@ -219,11 +220,11 @@ function NovelItem({ novel, onSelect }: NovelItemProps) {
           {novel.label}
         </span>
         {truncatedNote && (
-          <p className="line-clamp-2 flex-1 text-sm leading-relaxed tracking-wide text-gray-700">
+          <p className="line-clamp-2 flex-1 text-sm leading-relaxed tracking-wide text-gray-700 dark:text-gray-300">
             {truncatedNote}
           </p>
         )}
-        <ChevronRight className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-400 transition-colors group-hover:text-purple-600" />
+        <ChevronRight className="mt-0.5 h-5 w-5 flex-shrink-0 text-gray-400 transition-colors group-hover:text-purple-600 dark:group-hover:text-purple-400" />
       </div>
     </button>
   );

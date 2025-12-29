@@ -1,7 +1,6 @@
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
 import { ProjectForm, useProjects } from "@/features/app/project";
-import { useTheme } from "@/hooks/useTheme";
 import { useMemo, useState } from "react";
 import { Outlet, useLocation } from "react-router";
 
@@ -28,12 +27,10 @@ function useCurrentView():
 
 /**
  * AppLayout - アプリケーション用共通レイアウト
- * Sidebar, Header, Outletを配置
  */
 export function AppLayout() {
   const currentView = useCurrentView();
   const [showProjectForm, setShowProjectForm] = useState(false);
-  const { isDark } = useTheme();
 
   const { createProject } = useProjects();
 
@@ -42,19 +39,8 @@ export function AppLayout() {
     setShowProjectForm(false);
   };
 
-  const containerStyle = useMemo(
-    () =>
-      [
-        "flex h-screen overflow-hidden",
-        isDark
-          ? "bg-dark-bg"
-          : "bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50",
-      ].join(" "),
-    [isDark]
-  );
-
   return (
-    <div className={containerStyle}>
+    <div className="flex h-screen overflow-hidden bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 dark:from-[#1a1525] dark:via-[#1a1525] dark:to-[#1a1525]">
       <Sidebar />
 
       <div className="relative z-20 flex flex-1 flex-col overflow-auto">
