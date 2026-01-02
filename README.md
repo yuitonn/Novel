@@ -406,19 +406,3 @@ import { NewFeature } from '@/features/app/new-feature';
 // ルート定義に追加
 { path: 'new-feature', element: <NewFeature /> }
 ```
-
-### コーディング規約
-
-- 🎯 1ファイル150行以下を目安に分割
-- 🪝 ロジックはカスタムフックに分離
-- 📦 コンポーネントは`components/`に切り出し
-- 🏷️ 型は明示的に定義（`type`推奨）
-- 📝 JSXのセクションコメントは残す
-
-## 📜 ライセンス
-
-MIT License
-
----
-
-**Built with ❤️ for dreamers**
